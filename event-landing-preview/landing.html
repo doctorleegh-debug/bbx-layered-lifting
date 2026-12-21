@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>[시안] 이벤트 랜딩 | 뷰티블라썸의원</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="chat/clay.css">
+<style>
+  :root {
+    --ink: #212121; --text: #363636; --muted: #6b6b6b; --line: #e5e5e5; --field: #d5d5d5;
+    --brand: #e9918e; --brand-tint: #fbeceb; --brand-deep: #a8524e; --cream: #f7f0ef; --danger: #c62828; --chat: #c2255c;
+    --dock-h: 64px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 52px; }
+  body { margin: 0; color: var(--text); background: #fff; font-family: 'Pretendard Variable', Pretendard, -apple-system, 'Malgun Gothic', sans-serif; line-height: 1.5; word-break: keep-all; overflow-wrap: break-word; padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom)); }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :focus-visible { outline: 2px solid var(--brand-deep); outline-offset: 2px; }
+
+  /* top bar */
+  .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 8px 0 16px; background: #fff; border-bottom: 1px solid var(--line); }
+  .logo img { height: 15px; width: auto; }
+  .top-icons { display: flex; }
+  .ico-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--ink); text-decoration: none; }
+  .ico-btn svg { width: 22px; height: 22px; }
+  .top-links { display: none; }
+
+  /* title strip */
+  .titlebar { padding: 14px 16px 14px; }
+  .back { display: inline-flex; align-items: center; gap: 2px; min-height: 28px; font-size: 13px; color: var(--muted); text-decoration: none; }
+  .back svg { width: 14px; height: 14px; }
+  .titlebar h1 { margin: 4px 0 0; font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--ink); letter-spacing: -.01em; text-wrap: balance; }
+  .period { display: inline-block; margin: 8px 0 0; padding: 3px 10px; border-radius: 999px; background: var(--brand-tint); color: var(--brand-deep); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* event images */
+  .shot { margin: 0; }
+  .shot img { width: 100%; }
+
+  /* apply section */
+  .apply { background: var(--cream); padding: 28px 16px 32px; }
+  .card { background: #fff; border-radius: 16px; padding: 24px 20px 22px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 28px rgba(33,33,33,.07); }
+  .eyebrow { display: inline-block; margin: 0; padding: 3px 10px; border-radius: 999px; background: var(--brand-tint); color: var(--brand-deep); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+  .card h2 { margin: 10px 0 6px; font-size: 21px; line-height: 1.35; font-weight: 700; color: var(--ink); letter-spacing: -.01em; text-wrap: balance; }
+  .evline { margin: 0 0 18px; padding: 9px 12px; border-left: 3px solid var(--brand); border-radius: 0 10px 10px 0; background: #fdf6f5; font-size: 14px; line-height: 1.45; color: var(--ink); font-weight: 600; }
+  .evline span { display: block; margin-bottom: 1px; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .evline i { font-style: normal; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .sub { margin: 12px 0 0; text-align: center; font-size: 13.5px; color: var(--muted); }
+
+  fieldset { margin: 0 0 20px; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+  legend span { margin-left: 6px; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .glabel { margin: 12px 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .chip span { display: inline-flex; align-items: center; min-height: 42px; padding: 0 14px; border: 1px solid var(--field); border-radius: 999px; font-size: 14.5px; color: var(--text); background: #fff; transition: background-color .15s, color .15s, border-color .15s; }
+  .chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip input:focus-visible + span { outline: 2px solid var(--brand-deep); outline-offset: 2px; }
+
+  .field { margin: 0 0 14px; }
+  .field label { display: block; margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--ink); }
+  .field input, .field select { width: 100%; height: 52px; padding: 0 16px; border: 1px solid var(--field); border-radius: 12px; font: inherit; font-size: 16px; color: var(--ink); background: #fff; }
+  .field select { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23363636' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center / 18px no-repeat; padding-right: 40px; }
+  .field input::placeholder { color: #9a9a9a; }
+  .field [aria-invalid="true"] { border-color: var(--danger); }
+  .tel-row { display: flex; gap: 8px; }
+  .tel-row select { flex: none; width: 112px; }
+  .err { margin: 6px 0 0; font-size: 13px; color: var(--danger); }
+  .err:empty { display: none; }
+
+  .agree { margin: 18px 0 18px; padding: 14px 14px 10px; border-radius: 12px; background: #fafafa; }
+  .check { display: flex; align-items: flex-start; gap: 10px; min-height: 36px; font-size: 14.5px; color: var(--text); cursor: pointer; }
+  .check input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ink); }
+  .check b { color: var(--ink); }
+  details { margin: 0 0 8px 30px; font-size: 13px; color: var(--muted); }
+  summary { display: inline-block; min-height: 28px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  details p { margin: 4px 0 6px; }
+
+  .submit { width: 100%; height: 56px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+  .submit:active { transform: translateY(1px); }
+  .alt { margin: 14px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+  .alt a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+  .chatlink { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin: 12px 0 0; border: 1px solid #f3c9d6; border-radius: 999px; background: #fff5f8; color: var(--chat); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .chatlink svg { width: 20px; height: 20px; }
+
+  .done { text-align: center; padding: 8px 0 2px; }
+  .done .badge { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; background: var(--brand-tint); color: var(--brand-deep); }
+  .done .badge svg { width: 28px; height: 28px; }
+  .done h2 { margin: 0 0 8px; }
+  .done p { margin: 0 0 6px; font-size: 15px; }
+  .done .picked { color: var(--ink); font-weight: 600; }
+  .done .mock { margin: 16px 0 16px; padding: 10px 12px; border-radius: 10px; background: #fafafa; font-size: 13px; color: var(--muted); }
+  .ghost { height: 46px; padding: 0 20px; border: 1px solid var(--field); border-radius: 999px; background: #fff; font: inherit; font-size: 15px; color: var(--ink); cursor: pointer; }
+
+  /* footer */
+  .foot { padding: 24px 16px 28px; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+  .foot strong { color: var(--text); }
+  .foot .mocknote { margin: 12px 0 0; }
+
+  /* fixed bottom dock (mobile / tablet) */
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; gap: 6px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(33,33,33,.06); transition: transform .25s ease; }
+  .dock.is-hidden { transform: translateY(110%); }
+  .d-ico { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 54px; min-height: 48px; padding: 0 4px; font-size: 11.5px; color: var(--text); text-decoration: none; }
+  .d-ico svg { width: 22px; height: 22px; color: var(--ink); }
+  .d-cta { flex: 1; display: grid; place-items: center; height: 48px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; }
+
+  /* live-chat button sits just above the dock, as on every other page of the site */
+  .bbw-root { --bbw-bottom-mobile: calc(var(--dock-h) + 12px + env(safe-area-inset-bottom)); --bbw-bottom-pc: calc(var(--dock-h) + 12px + env(safe-area-inset-bottom)); }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .wrap, .foot { max-width: 620px; margin-left: auto; margin-right: auto; }
+  }
+
+  @media (min-width: 1024px) {
+    html { scroll-padding-top: 92px; }
+    body { padding-bottom: 0; }
+    .top { height: 68px; padding: 0 max(40px, calc((100vw - 1060px) / 2)); }
+    .logo img { height: 18px; }
+    .top-icons { display: none; }
+    .top-links { display: flex; align-items: center; gap: 22px; font-size: 15px; }
+    .top-links a { text-decoration: none; color: var(--text); }
+    .top-links .strong { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .top-links .pill { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); font-weight: 600; }
+    .wrap { display: grid; grid-template-columns: minmax(0, 620px) 400px; gap: 16px 40px; align-items: start; max-width: 1060px; margin: 0 auto; padding-top: 24px; }
+    .titlebar { grid-column: 1; padding: 2px 0 6px; }
+    .titlebar h1 { font-size: 28px; }
+    .shot { grid-column: 1; }
+    .shot img { border-radius: 14px; }
+    /* the form card starts level with the title and stays there; compact spacing so it fits one screen */
+    .apply { grid-column: 2; grid-row: 1 / span var(--rows, 5); position: sticky; top: 92px; padding: 0; background: none; }
+    .card { max-height: calc(100vh - 108px); overflow: auto; padding: 20px 22px 18px; border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(33,33,33,.08); }
+    .card h2 { margin: 8px 0 4px; font-size: 19px; }
+    .evline { margin-bottom: 12px; padding: 7px 12px; font-size: 13.5px; }
+    .evline span { display: inline; margin-right: 6px; }
+    .sub { margin-top: 8px; font-size: 13px; }
+    fieldset { margin-bottom: 14px; }
+    .glabel { margin: 8px 0 6px; }
+    .chips { gap: 6px; }
+    .chip span { min-height: 34px; padding: 0 12px; font-size: 13.5px; }
+    .field { margin-bottom: 10px; }
+    .field label { margin-bottom: 4px; font-size: 14px; }
+    .field input, .field select { height: 46px; font-size: 15px; }
+    .agree { margin: 12px 0; padding: 10px 12px 6px; }
+    .check { min-height: 30px; font-size: 13.5px; }
+    details { margin-bottom: 4px; }
+    .submit { height: 50px; font-size: 16px; }
+    .chatlink { min-height: 42px; margin-top: 8px; font-size: 14.5px; }
+    .alt { display: none; }   /* the same two links are in the header on wide screens */
+    .pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px; align-items: start; }
+    .tel-row { gap: 6px; }
+    .tel-row select { width: 78px; padding: 0 26px 0 10px; background-position: right 8px center; background-size: 14px; }
+    .tel-row input { padding: 0 10px; }
+    /* submit area stays in view even when the card has to scroll on a short screen */
+    .actions { position: sticky; bottom: -18px; margin: 0 -22px -18px; padding: 10px 22px 18px; background: #fff; box-shadow: 0 -12px 14px -10px rgba(255,255,255,.95); }
+    .foot { max-width: 1060px; margin: 0 auto; padding: 40px 0 48px; }
+    .dock { display: none; }
+    .bbw-root { --bbw-bottom-pc: 28px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .dock, .chip span { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top" id="top"></header>
+<main class="wrap" id="wrap"></main>
+<footer class="foot" id="foot"></footer>
+<nav class="dock" id="dock"></nav>
+<div class="bbw-root" id="bbw"></div>
+
+<script src="data/posts-ko.js"></script>
+<script>
+/* Mockup only: page text and event data for the two variants shown (Korea / overseas-English).
+   Images are the real event post images of beautyblossom.kr/22 and en.beautyblossom.kr/22. */
+(function () {
+  var ICON = {
+    tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.7l1.4 3.9-1.9 1.5a12 12 0 0 0 6.3 6.3l1.5-1.9 3.9 1.4v2.7a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>',
+    talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c4.7 0 8.5 3 8.5 6.8s-3.8 6.8-8.5 6.8c-.7 0-1.4-.1-2-.2L6 20.500l.8-3.600c-2-1.200-3.300-3.200-3.300-5.600 0-3.800 3.800-6.800 8.500-6.800z"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    headset: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4.2 14v-2.3a7.8 7.8 0 0 1 15.6 0V14"/><path d="M19.6 17.6c0 2-1.7 3.2-4.2 3.2"/><g fill="currentColor" stroke="none"><rect x="2.4" y="11.8" width="5" height="7.4" rx="2.3"/><rect x="16.6" y="11.8" width="5" height="7.4" rx="2.3"/><rect x="10.6" y="19" width="5.6" height="3.6" rx="1.8"/></g></svg>'
+  };
+
+  var L = {
+    ko: {
+      lang: 'ko', country: '한국', home: 'https://beautyblossom.kr/', list: 'https://beautyblossom.kr/22', listLabel: '이벤트 전체',
+      idx: '176112526', page: '/22/?bmode=view&idx=176112526',
+      title: '연말 산타 특별 선물 12월 리프팅·쁘띠 이벤트', short: '12월 리프팅·쁘띠 이벤트', period: '12.01 – 12.31', periodSr: '이벤트 기간',
+      images: [
+        ['assets/event-1.jpg', '연말 산타의 특별한 선물, 12월 한정 리프팅·쁘띠 시술 혜택 안내'],
+        ['assets/event-2.jpg', '리프팅 시술 혜택: 올타이트, 포트라, 올리지오 XM, 덴서티 알파, 소프웨이브, 바디온다 이벤트가'],
+        ['assets/event-3.jpg', '쁘띠 시술 혜택: 나미카 실리프팅, 유지인대 리프팅, 어깨필러, 주름보톡스, CA 주사 이벤트가'],
+        ['assets/event-4.jpg', '뷰티블라썸의원 소개, 찾아오시는 길(합정역 3번 출구), 진료시간, 예약 안내']
+      ],
+      quick: [
+        { icon: 'tel', label: '전화', aria: '전화 상담 02-336-7511', href: 'tel:02-336-7511', text: '02-336-7511', strong: true },
+        { icon: 'talk', label: '카톡', aria: '카카오톡 상담', href: 'https://pf.kakao.com/_yrHCn', text: '카카오톡 상담', pill: true, blank: true }
+      ],
+      f: {
+        eyebrow: 'EVENT 상담 신청', h2: '관심 있는 시술을 고르고 연락처를 남겨 주세요', h2Plain: '연락처를 남겨 주시면 안내해 드립니다', evLabel: '신청 이벤트', sub: '상담 직원이 확인한 뒤 전화로 안내해 드립니다.',
+        items: '관심 시술', itemsHint: '여러 개 선택 가능', picked: function (n) { return n + '개 선택'; },
+        groups: [['리프팅', ['올타이트', '포트라', '올리지오 XM', '덴서티 알파', '소프웨이브', '바디온다']], ['쁘띠', ['나미카 실리프팅', '유지인대 리프팅', '어깨필러', '주름보톡스', 'CA 주사']]],
+        name: '이름', namePh: '홍길동', phone: '연락처', phonePh: '010-0000-0000',
+        consent: '<b>[필수]</b> 개인정보 수집·이용에 동의합니다', more: '내용 보기',
+        moreBody: '수집 항목: 이름, 연락처, 관심 시술<br>이용 목적: 이벤트 상담 안내<br>보유 기간: 확정 후 기재',
+        marketing: '[선택] 이벤트·혜택 소식을 받겠습니다',
+        submit: '상담 신청하기', altLead: '바로 문의', chat: '실시간 상담으로 바로 묻기',
+        errName: '이름을 입력해 주세요.', errPhone: '휴대폰 번호를 010-0000-0000 형식으로 입력해 주세요.', errConsent: '개인정보 수집·이용에 동의해 주셔야 신청할 수 있습니다.',
+        doneH: '신청이 접수됐습니다', doneP: '상담 직원이 남겨 주신 번호로 연락드리겠습니다.', pickedPrefix: '선택한 시술: ',
+        mock: '이 화면은 시안이라 신청 내용이 실제로 전송되지 않았습니다.', again: '처음부터 다시 해 보기'
+      },
+      dockCta: '이 이벤트 상담 신청', dockAria: '빠른 상담',
+      foot: '<strong>뷰티블라썸의원</strong><br>대표 이건호 · 사업자번호 254-25-01953<br>서울특별시 마포구 양화로 66, 6층·8층 · 02-336-7511<p class="mocknote">이 페이지는 시안입니다. 신청 내용은 어디에도 전송되지 않습니다.</p>',
+      chat: {
+        inbox: '채팅링크 · 한국', unsure: '아직 모르겠어요', chips: ['리프팅 혜택', '쁘띠 혜택', '아직 모르겠어요'],
+        msgr: [['kakao', '카카오톡', 'https://pf.kakao.com/_yrHCn']],
+        copy: {
+          brand: '뷰티블라썸', title: '실시간 상담', status: '온라인 상담', launcher: '실시간 상담',
+          hello: ['안녕하세요, 뷰티블라썸입니다 🌸', '무엇이든 편하게 물어보세요'], ask: '어떤 시술이 궁금하세요?',
+          start: '대화 시작', or: '메신저로 문의하기', hint: '확인하는 대로 답변드립니다',
+          greet: '안녕하세요, 뷰티블라썸🌸입니다.\n온라인 상담을 이용해 주셔서 감사합니다😊',
+          placeholder: '메시지를 입력해 주세요', send: '보내기',
+          privacy: '보내 주신 내용은 상담 답변을 위해 저장됩니다.', privacyLink: '개인정보처리방침',
+          reply: '문의 주셔서 감사합니다.\n확인하는 대로 안내드리겠습니다 🌸', replyTag: '목업용 자동 문구',
+          interest: '관심 시술', eventLabel: '보고 있는 이벤트', close: '닫기'
+        }
+      }
+    },
+    en: {
+      lang: 'en', country: '영어', home: 'https://en.beautyblossom.kr/', list: 'https://en.beautyblossom.kr/22', listLabel: 'All offers',
+      idx: '176112705', page: '/22/?bmode=view&idx=176112705',
+      title: "Santa's Special Year-End Gift", short: "Santa's Special Year-End Gift", period: '12.01 – 12.31', periodSr: 'Offer period',
+      images: [
+        ['assets/event-en-1.jpg', "Santa's Special Year-End Gift: December lifting and petit treatment offers"],
+        ['assets/event-en-2.jpg', 'Lifting offers: ALLTITE, Fortra, Oligio XM, Density Alpha, Sofwave, Body ONDA'],
+        ['assets/event-en-3.jpg', 'Petit treatment offers: NAMICA thread lifting, ligament lifting, shoulder filler, wrinkle Botox, CA injection'],
+        ['assets/event-en-4.jpg', 'About Beauty Blossom Clinic, location, opening hours and booking']
+      ],
+      quick: [
+        { icon: 'talk', label: 'WhatsApp', aria: 'Chat on WhatsApp', href: 'https://wa.me/821072157511', text: 'WhatsApp', pill: true, blank: true }
+      ],
+      f: {
+        eyebrow: 'EVENT INQUIRY', h2: 'Pick what interests you and leave your contact', h2Plain: 'Leave your contact and we will get back to you', evLabel: 'Offer', sub: 'Our team will message you on WhatsApp.',
+        items: "I'm interested in", itemsHint: 'Choose any', picked: function (n) { return n + ' selected'; },
+        groups: [['Lifting', ['ALLTITE', 'Fortra', 'Oligio XM', 'Density Alpha', 'Sofwave', 'Body ONDA']], ['Petit', ['NAMICA thread lifting', 'Ligament lifting', 'Shoulder filler', 'Wrinkle Botox', 'CA injection']]],
+        name: 'Name', namePh: 'Your name', phone: 'WhatsApp number', phonePh: 'Phone number',
+        cc: ['+1', '+44', '+61', '+65', '+60', '+62', '+63', '+971', '+82'], ccAria: 'Country code',
+        visit: 'When are you planning to visit Korea?', visitOptions: [['now', "I'm in Korea now"], ['1m', 'Within 1 month'], ['1-3m', '1–3 months'], ['research', 'Just researching']],
+        consent: 'I agree to be contacted by Beauty Blossom Clinic via WhatsApp about my inquiry.', more: 'Privacy details',
+        moreBody: 'Collected: name, WhatsApp number, visit timing, treatments of interest<br>Purpose: answering this inquiry<br>Retention: to be confirmed',
+        marketing: '',
+        submit: 'Send inquiry', altLead: 'Message us directly', chat: 'Chat with our team now',
+        errName: 'Please enter your name.', errPhone: 'Please enter a valid phone number.', errConsent: 'Please agree so we can contact you.',
+        doneH: 'Thank you!', doneP: 'Our team will reach out on WhatsApp.', pickedPrefix: 'You selected: ',
+        mock: 'This is a mockup. Nothing was actually sent.', again: 'Start over'
+      },
+      dockCta: 'Leave your contact', dockAria: 'Quick contact',
+      foot: '<strong>Beauty Blossom Clinic</strong><br>6F &amp; 8F, 66 Yanghwa-ro, Mapo-gu, Seoul · Hapjeong Station Exit 3<p class="mocknote">This page is a mockup. Nothing you enter is sent anywhere.</p>',
+      chat: {
+        inbox: '채팅링크 · 영어', unsure: 'Not sure yet', chips: ['Lifting offers', 'Petit offers', 'Not sure yet'],
+        msgr: [['whatsapp', 'WhatsApp', 'https://wa.me/821072157511']],
+        copy: {
+          brand: 'Beauty Blossom', title: 'Live Chat', status: 'Online consultation', launcher: 'Live chat',
+          hello: ['Hello, this is Beauty Blossom 🌸', 'Ask us anything'], ask: 'What are you interested in?',
+          start: 'Start chat', or: 'Or message us on', hint: 'We reply as soon as we can · English available',
+          greet: 'Hello, this is Beauty Blossom🌸\nThank you for using our online consultation service!',
+          placeholder: 'Type your message', send: 'Send',
+          privacy: 'Messages you send are stored to answer your inquiry.', privacyLink: 'Privacy Policy',
+          reply: "Thank you for your message.\nWe'll get back to you shortly 🌸", replyTag: 'mockup auto-text',
+          interest: 'Interested in', eventLabel: 'Viewing', close: 'Close'
+        }
+      }
+    }
+  };
+
+  var q = new URLSearchParams(location.search);
+  var T = L[q.get('lang')] || L.ko, F = T.f;
+  /* Auto mode: nothing below is written per post. Title, period and images come from the post that staff uploaded,
+     exactly as the real page code would read them from the board's post view. */
+  var P = (window.BB_POSTS || []).filter(function (p) { return p.idx === q.get('post'); })[0];
+  if (T.lang === 'ko' && P && P.idx !== T.idx) {
+    var per = /\((\d{1,2}\.\d{1,2})\s*[–—~-]\s*(\d{1,2}\.\d{1,2})\)/.exec(P.rawTitle);
+    var name = P.rawTitle.replace(per ? per[0] : '', '').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim();
+    T.idx = P.idx; T.page = '/22/?bmode=view&idx=' + P.idx; T.title = name; T.short = name; T.period = per ? per[1] + ' – ' + per[2] : '';
+    T.images = P.images.map(function (im) { return [im.src, im.alt]; }); T.auto = true;
+    F.groups = [];
+    T.chat.chips = ['울쎄라', '써마지', '리쥬란', '보톡스', '필러', '아직 모르겠어요'];   // the widget's standard buttons
+  }
+  document.documentElement.lang = T.lang;
+  document.title = '[시안] ' + T.short + ' | Beauty Blossom';
+  var $ = function (id) { return document.getElementById(id); };
+  var attrBlank = function (o) { return o.blank ? ' target="_blank" rel="noopener"' : ''; };
+
+  /* ── render ── */
+  $('top').innerHTML =
+    '<a class="logo" href="' + T.home + '" aria-label="Beauty Blossom"><img src="assets/logo.webp" alt="Beauty Blossom"></a>' +
+    '<div class="top-icons">' + T.quick.map(function (o) { return '<a class="ico-btn" href="' + o.href + '"' + attrBlank(o) + ' aria-label="' + o.aria + '">' + ICON[o.icon] + '</a>'; }).join('') + '</div>' +
+    '<nav class="top-links" aria-label="' + T.dockAria + '"><a href="' + T.list + '">' + T.listLabel + '</a>' +
+      T.quick.map(function (o) { return '<a class="' + (o.pill ? 'pill' : 'strong') + '" href="' + o.href + '"' + attrBlank(o) + '>' + o.text + '</a>'; }).join('') + '</nav>';
+
+  var titlebar = '<div class="titlebar"><a class="back" href="' + T.list + '">' + ICON.back + T.listLabel + '</a>' +
+    '<h1>' + T.title + '</h1>' + (T.period ? '<p class="period"><span class="sr">' + T.periodSr + ' </span>' + T.period + '</p>' : '') + '</div>';
+
+  var shot = function (i) { var im = T.images[i]; return '<figure class="shot"><img src="' + im[0] + '"' + (T.auto ? '' : ' width="1080" height="1350"') + ' alt="' + im[1] + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '></figure>'; };
+  var chips = F.groups.map(function (g, gi) {
+    return '<p class="glabel" id="g' + gi + '">' + g[0] + '</p><div class="chips" role="group" aria-labelledby="g' + gi + '">' +
+      g[1].map(function (v) { return '<label class="chip"><input type="checkbox" name="items" value="' + v + '"><span>' + v + '</span></label>'; }).join('') + '</div>';
+  }).join('');
+  var phoneField = F.cc
+    ? '<div class="tel-row"><select name="cc" aria-label="' + F.ccAria + '">' + F.cc.map(function (c) { return '<option>' + c + '</option>'; }).join('') + '</select>' +
+      '<input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="' + F.phonePh + '" aria-describedby="e-phone"></div>'
+    : '<input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="' + F.phonePh + '" aria-describedby="e-phone">';
+  var visitField = F.visit
+    ? '<div class="field"><label for="f-visit">' + F.visit + '</label><select id="f-visit" name="visit">' + F.visitOptions.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select></div>'
+    : '';
+
+  // the form goes just before the last image (the clinic / location card that closes every post)
+  var n = T.images.length, lead = '', k;
+  for (k = 0; k < Math.max(1, n - 1); k++) lead += shot(k);
+  $('wrap').innerHTML = titlebar + lead +
+    '<section class="apply" id="apply" aria-labelledby="apply-h"><div class="card">' +
+      '<form id="lead" novalidate>' +
+        '<p class="eyebrow">' + F.eyebrow + '</p><h2 id="apply-h">' + (F.groups.length ? F.h2 : F.h2Plain) + '</h2>' +
+        '<p class="evline"><span>' + F.evLabel + '</span>' + T.title + (T.period ? ' <i>· ' + T.period + '</i>' : '') + '</p>' +
+        (F.groups.length ? '<fieldset><legend>' + F.items + '<span id="pick-count">' + F.itemsHint + '</span></legend>' + chips + '</fieldset>' : '') +
+        '<div class="pair"><div class="field"><label for="f-name">' + F.name + '</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="40" placeholder="' + F.namePh + '" aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>' +
+        '<div class="field"><label for="f-phone">' + F.phone + '</label>' + phoneField + '<p class="err" id="e-phone" role="alert"></p></div></div>' +
+        visitField +
+        '<div class="agree">' +
+          '<label class="check"><input type="checkbox" name="consent" id="f-consent" aria-describedby="e-consent"><span>' + F.consent + '</span></label>' +
+          '<details><summary>' + F.more + '</summary><p>' + F.moreBody + '</p></details>' +
+          (F.marketing ? '<label class="check"><input type="checkbox" name="marketing"><span>' + F.marketing + '</span></label>' : '') +
+          '<p class="err" id="e-consent" role="alert"></p>' +
+        '</div>' +
+        '<div class="actions"><button class="submit" type="submit">' + F.submit + '</button><p class="sub">' + F.sub + '</p>' +
+        '<button class="chatlink" type="button" id="open-chat">' + ICON.headset + F.chat + '</button>' +
+        '<p class="alt">' + F.altLead + ' ' + T.quick.map(function (o) { return '<a href="' + o.href + '"' + attrBlank(o) + '>' + o.text + '</a>'; }).join(' · ') + '</p></div>' +
+      '</form>' +
+      '<div class="done" id="done" hidden><div class="badge">' + ICON.check + '</div><h2 id="done-h" tabindex="-1">' + F.doneH + '</h2><p>' + F.doneP + '</p><p class="picked" id="done-picked"></p><p class="mock">' + F.mock + '</p><button class="ghost" type="button" id="again">' + F.again + '</button></div>' +
+    '</div></section>' + (n > 1 ? shot(n - 1) : '');
+  document.getElementById('apply').style.setProperty('--rows', n + 1);
+
+  $('foot').innerHTML = T.foot;
+  $('dock').setAttribute('aria-label', T.dockAria);
+  $('dock').innerHTML = T.quick.map(function (o) { return '<a class="d-ico" href="' + o.href + '"' + attrBlank(o) + '>' + ICON[o.icon] + o.label + '</a>'; }).join('') +
+    '<a class="d-cta" href="#apply" id="dock-cta">' + T.dockCta + '</a>';
+
+  /* ── form ── */
+  var form = $('lead'), done = $('done'), nameEl = $('f-name'), phoneEl = $('f-phone'), consentEl = $('f-consent'), apply = $('apply'), dock = $('dock');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var picked = function () { return Array.prototype.map.call(form.querySelectorAll('input[name="items"]:checked'), function (i) { return i.value; }); };
+
+  if (!F.cc) phoneEl.addEventListener('input', function () {
+    var d = phoneEl.value.replace(/\D/g, '').slice(0, 11);
+    phoneEl.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  });
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'items') { var c = picked().length; $('pick-count').textContent = c ? F.picked(c) : F.itemsHint; }
+  });
+  // a message goes away as soon as its field is corrected
+  nameEl.addEventListener('input', function () { if (nameEl.value.trim()) setErr(nameEl, 'e-name', ''); });
+  phoneEl.addEventListener('input', function () { if ($('e-phone').textContent) setErr(phoneEl, 'e-phone', ''); });
+  consentEl.addEventListener('change', function () { if (consentEl.checked) setErr(null, 'e-consent', ''); });
+  function setErr(input, id, msg) { $(id).textContent = msg; if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = nameEl.value.trim(), phone = phoneEl.value.trim();
+    var phoneOk = F.cc ? /^[\d\s-]{6,15}$/.test(phone) : /^01[016789]-\d{3,4}-\d{4}$/.test(phone);
+    var okName = setErr(nameEl, 'e-name', name ? '' : F.errName);
+    var okPhone = setErr(phoneEl, 'e-phone', phoneOk ? '' : F.errPhone);
+    var okConsent = setErr(null, 'e-consent', consentEl.checked ? '' : F.errConsent);
+    if (!okName) { nameEl.focus(); return; }
+    if (!okPhone) { phoneEl.focus(); return; }
+    if (!okConsent) { consentEl.focus(); return; }
+    var items = picked();
+    var row = {
+      at: new Date().toLocaleString('ko-KR', { hour12: false }), lang: T.country, name: name,
+      phone: (F.cc ? form.elements.cc.value + ' ' : '') + phone,
+      visit: F.visit ? form.elements.visit.options[form.elements.visit.selectedIndex].text : '',
+      items: items, marketing: form.elements.marketing ? form.elements.marketing.checked : null,
+      event: T.title + ' (' + T.period + ')', idx: T.idx,
+      utm: [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean).join(' / '),
+      device: innerWidth < 1024 ? '모바일' : 'PC'
+    };
+    $('done-picked').textContent = items.length ? F.pickedPrefix + items.join(', ') : '';
+    form.hidden = true; done.hidden = false;
+    $('done-h').focus({ preventScroll: true });
+    apply.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    // Shown on the comparison page as "one stored row". Nothing leaves the browser.
+    if (window.parent !== window) window.parent.postMessage({ type: 'bb-mock-lead', row: row }, '*');
+  });
+  $('again').addEventListener('click', function () {
+    form.reset(); if ($('pick-count')) $('pick-count').textContent = F.itemsHint;
+    ['e-name', 'e-phone', 'e-consent'].forEach(function (id) { $(id).textContent = ''; });
+    done.hidden = true; form.hidden = false; nameEl.focus({ preventScroll: true });
+  });
+
+  /* ── bottom bar and live chat ── */
+  $('dock-cta').addEventListener('click', function (e) { e.preventDefault(); apply.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+  $('open-chat').addEventListener('click', function () { if (window.bbChat) window.bbChat.open({ picks: picked() }); });
+  // While the form is on screen (phone / tablet) the bar and the floating chat button step aside,
+  // so nothing covers the fields; the form itself carries the chat entry.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      var on = entries[0].isIntersecting && innerWidth < 1024;
+      dock.classList.toggle('is-hidden', on);
+      if (window.bbChat) window.bbChat.hold(on);
+    }, { rootMargin: '-25% 0px -25% 0px' }).observe(apply);
+  }
+
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  window.BB_CHAT = {
+    copy: T.chat.copy, chips: T.chat.chips, unsure: T.chat.unsure, msgr: T.chat.msgr, inbox: T.chat.inbox,
+    event: { title: T.title + ' (' + T.period + ')', short: T.short, page: T.page },
+    getFormPicks: picked,
+    contactName: function () { var d = new Date(); return T.country + ' ' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' · 이벤트'; }
+  };
+})();
+</script>
+<script src="chat/widget-mock.js"></script>
+</body>
+</html>

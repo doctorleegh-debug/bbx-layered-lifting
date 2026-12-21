@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>이벤트 글 상세 → 랜딩형 시안 | 뷰티블라썸</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --ink: #1f1d1c; --text: #3a3736; --muted: #6d6866; --line: #e3dedb; --bg: #f4f1ee; --card: #fff; --accent: #a8524e; --accent-tint: #fbeceb; --chat: #c2255c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Pretendard Variable', Pretendard, -apple-system, 'Malgun Gothic', sans-serif; line-height: 1.55; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .page { max-width: 1400px; margin: 0 auto; padding: 24px 24px 56px; }
+
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; margin-bottom: 20px; }
+  .head h1 { margin: 0; font-size: 24px; line-height: 1.3; color: var(--ink); letter-spacing: -.01em; }
+  .head p { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); }
+  .tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: #e7e2de; }
+  .seg button { height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 14.5px; font-weight: 600; color: var(--muted); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(31,29,28,.14); }
+  .open { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border: 1px solid #cfc8c4; border-radius: 999px; background: #fff; font-size: 14.5px; font-weight: 600; color: var(--ink); text-decoration: none; }
+
+  .grid { display: grid; grid-template-columns: 390px 390px minmax(320px, 1fr); gap: 28px; align-items: start; }
+  .col h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 15px; color: var(--ink); }
+  .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .tag.now { background: #e7e2de; color: var(--muted); }
+  .tag.new { background: var(--accent-tint); color: var(--accent); }
+  .phone { position: relative; width: 390px; height: min(800px, calc(100vh - 170px)); min-height: 560px; border-radius: 30px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #d6cfcb, 0 0 0 9px #fff, 0 0 0 10px #d6cfcb, 0 24px 48px -18px rgba(31,29,28,.35); margin: 10px; }
+  .col.device { width: 410px; }
+  .scroller { height: 100%; overflow-y: auto; scrollbar-width: none; }
+  .scroller::-webkit-scrollbar { display: none; }
+  .scroller img { display: block; width: 390px; height: auto; }
+  .scroller .bar { position: sticky; bottom: 0; }
+  .phone iframe { display: block; width: 390px; height: 100%; border: 0; }
+  .cap { margin: 14px 10px 0; font-size: 13.5px; color: var(--muted); }
+
+  .notes { display: grid; gap: 16px; padding-top: 34px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .box h3 { margin: 0 0 12px; font-size: 16px; color: var(--ink); }
+  .box ol { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 11px; }
+  .box ol li { counter-increment: n; position: relative; padding-left: 34px; font-size: 14.5px; }
+  .box ol li::before { content: counter(n); position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-tint); color: var(--accent); font-size: 12.5px; font-weight: 700; }
+  .box li b, .box p b { color: var(--ink); }
+  .box .small { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+  .box .lead { margin: 0 0 12px; font-size: 14.5px; }
+  .posts { display: grid; gap: 6px; }
+  .posts button { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: inherit; font-size: 13.5px; text-align: left; color: var(--ink); cursor: pointer; }
+  .posts button span { flex: none; font-size: 12px; color: var(--muted); }
+  .posts button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-tint); font-weight: 600; }
+
+  .flow { display: grid; gap: 12px; }
+  .res { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .res h4 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; padding: 10px 14px; background: #faf8f6; font-size: 13.5px; color: var(--ink); }
+  .res h4 span { font-weight: 500; color: var(--muted); font-size: 12.5px; }
+  .res .empty { margin: 0; padding: 14px; font-size: 13.5px; color: var(--muted); }
+  .res dl { margin: 0; padding: 6px 14px 10px; display: grid; grid-template-columns: 92px 1fr; gap: 0 12px; font-size: 13.5px; }
+  .res dt { padding: 6px 0; color: var(--muted); border-top: 1px solid #f1edea; }
+  .res dd { margin: 0; padding: 6px 0; color: var(--ink); border-top: 1px solid #f1edea; overflow-wrap: anywhere; }
+  .res dt:first-of-type, .res dd:first-of-type { border-top: 0; }
+  .res.chat h4 { background: #fff5f8; color: var(--chat); }
+
+  .tbl { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 8px 10px 8px 0; text-align: left; border-top: 1px solid #f1edea; vertical-align: top; white-space: nowrap; }
+  thead th { border-top: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  tbody th { font-weight: 700; color: var(--ink); }
+  tr.on th, tr.on td { background: var(--accent-tint); }
+  tr.on th { box-shadow: inset 3px 0 0 var(--accent); padding-left: 8px; }
+
+  @media (max-width: 1239px) {
+    .grid { grid-template-columns: repeat(2, 410px); justify-content: center; }
+    .notes { grid-column: 1 / -1; padding-top: 0; }
+  }
+  @media (max-width: 899px) {
+    .page { padding: 16px 12px 40px; }
+    .grid { grid-template-columns: 1fr; justify-items: center; }
+    .col.device { width: 100%; max-width: 410px; }
+    .phone { width: auto; margin: 10px; }
+    .scroller img, .phone iframe { width: 100%; }
+    .notes { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="head">
+    <div>
+      <h1>이벤트 글 상세 → 랜딩형 시안</h1>
+      <p id="sub"></p>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="보는 나라">
+        <button type="button" data-lang="ko" aria-pressed="true">한국</button>
+        <button type="button" data-lang="en" aria-pressed="false">해외 (영어)</button>
+      </div>
+      <a class="open" id="open-pc" href="landing.html" target="_blank" rel="noopener">랜딩형만 크게 보기 (PC)</a>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="col device" aria-labelledby="h-now">
+      <h2 id="h-now"><span class="tag now">지금</span> 이벤트 글을 눌렀을 때</h2>
+      <div class="phone"><div class="scroller" id="now"><img id="now-page" alt="지금 운영 중인 이벤트 글 화면"><img class="bar" id="now-bar" alt=""></div></div>
+      <p class="cap" id="cap-now"></p>
+    </section>
+
+    <section class="col device" aria-labelledby="h-new">
+      <h2 id="h-new"><span class="tag new">시안</span> 랜딩형 — 눌러 볼 수 있습니다</h2>
+      <div class="phone"><iframe id="frame" title="랜딩형 시안 (휴대폰 화면)"></iframe></div>
+      <p class="cap" id="cap-new"></p>
+    </section>
+
+    <aside class="notes" aria-label="설명">
+      <div class="box">
+        <h3>달라지는 점</h3>
+        <ol>
+          <li><b>이벤트 이미지가 첫 화면에 바로</b> 보입니다. <span id="n-first"></span></li>
+          <li>이미지 사이에 <b>상담 신청 칸</b>이 생깁니다. 관심 시술을 고르고 <span id="n-fields"></span>만 남기면 됩니다.</li>
+          <li>화면 아래 <b>신청 버튼이 따라다니고</b>, 누르면 신청 칸으로 갑니다.</li>
+          <li><b>실시간 상담 버튼</b>은 다른 페이지와 같은 자리(하단 메뉴 바로 위)에 뜹니다. 어떤 이벤트를 보다가 물었는지가 상담에 함께 넘어갑니다.</li>
+          <li>글은 지금처럼 <b>게시판에 올리면</b> 됩니다. 글 주소도 그대로라 광고 주소로 바로 쓸 수 있습니다.</li>
+        </ol>
+      </div>
+
+      <div class="box">
+        <h3>새 글을 올리면 자동으로 적용됩니다</h3>
+        <p class="lead" id="auto-lead"></p>
+        <div class="posts" id="posts"></div>
+        <p class="small" id="auto-small"></p>
+      </div>
+
+      <div class="box">
+        <h3>신청이 들어오면</h3>
+        <div class="flow">
+          <div class="res" id="res-lead">
+            <h4>연락처를 남긴 경우 <span>상담 DB 시트에 한 줄</span></h4>
+            <p class="empty">시안 화면에서 신청해 보면 여기에 한 줄이 생깁니다.</p>
+          </div>
+          <div class="res chat" id="res-chat">
+            <h4>실시간 상담을 시작한 경우 <span>상담 목록(Chatwoot)에 새 대화</span></h4>
+            <p class="empty">시안 화면에서 실시간 상담을 눌러 대화를 시작해 보면 여기에 표시됩니다.</p>
+          </div>
+        </div>
+        <p class="small">시안이라 실제로는 아무것도 전송·저장되지 않습니다.</p>
+      </div>
+
+      <div class="box">
+        <h3>나라별로 달라지는 것</h3>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>나라</th><th>앞에 세우는 상담</th><th>신청 칸에서 받는 연락처</th><th>상담창의 메신저 버튼</th></tr></thead>
+            <tbody>
+              <tr data-row="ko"><th>한국</th><td>연락처 남기기 (전화 안내)</td><td>휴대폰 번호</td><td>카카오톡</td></tr>
+              <tr data-row="en"><th>영어</th><td>실시간 상담</td><td>WhatsApp 번호 · 방문 시기</td><td>WhatsApp</td></tr>
+              <tr><th>일본</th><td>실시간 상담</td><td>LINE ID · 방문 시기</td><td>LINE</td></tr>
+              <tr><th>중국</th><td>실시간 상담</td><td>위챗 ID · 방문 시기</td><td>위챗 (ID 복사)</td></tr>
+              <tr><th>대만</th><td>실시간 상담</td><td>LINE ID · 방문 시기</td><td>LINE</td></tr>
+              <tr><th>태국</th><td>실시간 상담</td><td>LINE ID · 방문 시기</td><td>LINE</td></tr>
+              <tr><th>홍콩</th><td>실시간 상담</td><td>WhatsApp 번호 · 방문 시기</td><td>WhatsApp</td></tr>
+              <tr><th>베트남</th><td>실시간 상담</td><td>Zalo · WhatsApp 번호 · 방문 시기</td><td>WhatsApp · Zalo</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small">화면 틀과 신청 칸은 8개국이 같고, 문구·이미지·연락처 칸만 나라에 맞춥니다.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="data/posts-ko.js"></script>
+<script>
+(function () {
+  var V = {
+    ko: { sub: '한국 홈페이지 「12월 리프팅·쁘띠 이벤트」 글 기준 · 실제 이벤트 이미지 사용 · 입력한 내용은 전송되지 않습니다',
+          page: 'assets/current-390.jpg', bar: 'assets/current-bar.jpg',
+          capNow: '메뉴·검색·제목을 지나야 이벤트 이미지가 나오고, 신청할 곳이 없습니다.',
+          capNew: '아래 버튼 「이 이벤트 상담 신청」과 「실시간 상담」을 눌러 보세요.',
+          first: '지금은 화면 위에서 660px 내려간 곳에서 시작하고, 시안은 {NEW}px에서 시작합니다.', fields: '이름·휴대폰 번호' },
+    en: { sub: '영어 홈페이지 「Santa\'s Special Year-End Gift」 글 기준 · 실제 이벤트 이미지 사용 · 입력한 내용은 전송되지 않습니다',
+          page: 'assets/current-en-390.jpg', bar: 'assets/current-en-bar.jpg',
+          capNow: '해외 방문자는 전화가 어려운데, 지금 화면에는 물어볼 곳이 아래 메뉴의 WhatsApp뿐입니다.',
+          capNew: '「Live chat」과 「Leave your contact」를 눌러 보세요.',
+          first: '지금은 화면 위에서 574px 내려간 곳에서 시작하고, 시안은 {NEW}px에서 시작합니다.', fields: '이름·WhatsApp 번호·방문 시기' }
+  };
+  var NEW_TOP = { ko: 171, en: 171 };   // filled in from the measured layout (tools/verify.cjs)
+  var $ = function (id) { return document.getElementById(id); };
+  var lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko';
+  var POSTS = (window.BB_POSTS || []).map(function (p) {
+    var per = /\((\d{1,2}\.\d{1,2})\s*[–—~-]\s*(\d{1,2}\.\d{1,2})\)/.exec(p.rawTitle);
+    return { idx: p.idx, count: p.images.length, name: p.rawTitle.replace(per ? per[0] : '', '').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim() };
+  });
+  var post = POSTS.length ? POSTS[0].idx : '';
+  var AUTO = {
+    ko: ['틀은 글마다 만드는 것이 아니라 이벤트 게시판 화면에 한 번만 넣습니다. 아래는 지금 올라와 있는 실제 글입니다. 누르면 가운데 화면이 그 글로 바뀝니다. 글마다 따로 만든 것은 없습니다.',
+         '글에서 자동으로 가져오는 것은 제목, 기간, 이미지 전부입니다. 신청 칸, 실시간 상담, 어느 글에서 신청했는지 기록도 자동입니다. 관심 시술 버튼만 목록을 적어 준 글에 뜹니다(첫 번째 글이 그 예). 한국·영어·일본(아임웹)은 이벤트 게시판 화면에 코드를 한 번 넣고, 중국·대만·태국·홍콩·베트남(Cloudflare)은 이벤트 글 화면 틀 한 곳을 고치면 그 뒤로 올리는 글에 모두 적용됩니다.'],
+    en: ['영어·일본어 홈페이지도 한국과 같은 게시판 구조라 같은 방식으로 적용됩니다. 글을 바꿔 보는 시연은 「한국」에서 볼 수 있습니다.', '']
+  };
+  function frameSrc() { return 'landing.html?lang=' + lang + (lang === 'ko' && POSTS.length && post !== POSTS[0].idx ? '&post=' + post : '') + '&utm_source=meta&utm_medium=cpc&utm_campaign=dec-event'; }
+  function drawPosts() {
+    var box = $('posts'); box.textContent = '';
+    $('auto-lead').textContent = AUTO[lang][0]; $('auto-small').textContent = AUTO[lang][1];
+    if (lang !== 'ko') return;
+    POSTS.forEach(function (p) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(p.idx === post));
+      var t = document.createElement('b'); t.style.fontWeight = 'inherit'; t.textContent = p.name;
+      var c = document.createElement('span'); c.textContent = '이미지 ' + p.count + '장';
+      b.append(t, c); b.addEventListener('click', function () { post = p.idx; apply(); }); box.append(b);
+    });
+  }
+  function apply() {
+    var v = V[lang], src = frameSrc(), other = lang === 'ko' && POSTS.length && post !== POSTS[0].idx;
+    $('frame').src = src; $('open-pc').href = src;
+    $('cap-now').textContent = other ? '왼쪽 캡처는 첫 번째 글(12월 리프팅·쁘띠) 기준입니다. 다른 글도 지금은 같은 모양입니다.' : v.capNow;
+    empty($('res-lead'), '시안 화면에서 신청해 보면 여기에 한 줄이 생깁니다.');
+    empty($('res-chat'), '시안 화면에서 실시간 상담을 눌러 대화를 시작해 보면 여기에 표시됩니다.');
+    drawPosts();
+  }
+
+  function empty(box, text) { var old = box.querySelector('dl, .empty'); var p = document.createElement('p'); p.className = 'empty'; p.textContent = text; old.replaceWith(p); }
+  function fill(box, rows) {
+    var dl = document.createElement('dl');
+    rows.forEach(function (r) { if (!r[1]) return; var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.append(dt, dd); });
+    box.querySelector('dl, .empty').replaceWith(dl);
+  }
+
+  function show(l) {
+    lang = l; var v = V[l];
+    document.querySelectorAll('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
+    document.querySelectorAll('tr[data-row]').forEach(function (r) { r.classList.toggle('on', r.dataset.row === l); });
+    $('sub').textContent = v.sub;
+    $('now-page').src = v.page; $('now-bar').src = v.bar; $('now').scrollTop = 0;
+    post = POSTS.length ? POSTS[0].idx : '';
+    $('cap-new').textContent = v.capNew;
+    $('n-first').textContent = NEW_TOP[l] ? v.first.replace('{NEW}', NEW_TOP[l]) : '';
+    $('n-fields').textContent = v.fields;
+    apply();
+  }
+  document.querySelector('.seg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.dataset.lang); });
+
+  addEventListener('message', function (e) {
+    if (e.source !== $('frame').contentWindow || !e.data) return;
+    var d = e.data;
+    if (d.type === 'bb-mock-lead') {
+      var r = d.row;
+      fill($('res-lead'), [['접수 시각', r.at], ['나라', r.lang], ['이름', r.name], ['연락처', r.phone], ['방문 시기', r.visit], ['관심 시술', r.items.join(', ') || '(선택 안 함)'],
+        ['이벤트 글', r.event + ' · 글 번호 ' + r.idx], ['광고 유입', r.utm || '(없음)'], ['기기', r.device], ['소식 수신', r.marketing === null ? '' : r.marketing ? '동의' : '미동의']]);
+    } else if (d.type === 'bb-mock-chat') {
+      fill($('res-chat'), [['받은편지함', d.inbox], ['연락처 이름', d.contact], ['보고 있던 이벤트', d.event], ['관심 시술', d.interest || '(선택 안 함)'], ['첫 글', d.text || '(아직 입력 전)'], ['페이지', d.page]]);
+    }
+  });
+  show(lang);
+})();
+</script>
+</body>
+</html>
