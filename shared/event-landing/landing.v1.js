@@ -21,7 +21,8 @@
     'hk.beautyblossom.kr': 'hk', 'vn.beautyblossom.kr': 'vn', 'www.beautyblossomth.kr': 'th', 'beautyblossomth.kr': 'th' };
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'jp', 'zh-cn': 'cn', 'zh-tw': 'tw', 'zh-hk': 'hk', th: 'th', vi: 'vn' };
   var doc = document, root = doc.documentElement;
-  var reveal = function () { root.classList.remove('bbl-pre'); };
+  /* State is kept in attributes on <html>, not classes: the Japanese site rewrites html.className while it loads, which dropped the marker. */
+  var reveal = function () { root.removeAttribute('data-bbl-pre'); root.classList.remove('bbl-pre'); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function langOf(explicit) {
@@ -202,7 +203,7 @@
     });
   }
   function addStyle(cssText) { var s = doc.createElement('style'); s.id = 'bbl-style'; s.textContent = cssText; doc.head.appendChild(s); return s; }
-  var BASE_CSS = 'html.bbl-on .bbl-hide{display:none!important}@media (max-width:1023px){html.bbl-on body{padding-bottom:64px}}';
+  var BASE_CSS = 'html[data-bbl-on] .bbl-hide{display:none!important}@media (max-width:1023px){html[data-bbl-on] body{padding-bottom:64px}}';
 
   /* ───────── Imweb: read the post view of the event board ───────── */
   function mountImweb() {
@@ -225,22 +226,22 @@
     var quick = quickLinks();
 
     addStyle(BASE_CSS +
-      'html.bbl-on .bbl-sec{padding-top:52px!important}' +
-      'html.bbl-on .bbl-sec .board_view,html.bbl-on .bbl-sec .board_txt_area{padding:0!important;margin:0!important}' +
+      'html[data-bbl-on] .bbl-sec{padding-top:52px!important}' +
+      'html[data-bbl-on] .bbl-sec .board_view,html[data-bbl-on] .bbl-sec .board_txt_area{padding:0!important;margin:0!important}' +
       /* the English site styles a generic ".header" class as its fixed page header, which also catches this title block: reset it */
-      'html.bbl-on .bbl-sec .board-title{display:block!important;position:static!important;top:auto!important;left:auto!important;width:auto!important;height:auto!important;min-height:0!important;z-index:auto!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;margin:0!important;padding:14px 16px!important;border:0!important;text-align:left!important}' +
-      'html.bbl-on .bbl-sec h1.view_tit{display:block!important;margin:4px 0 0!important;padding:0!important;font-size:19px!important;line-height:1.35!important;font-weight:700!important;color:#212121!important;letter-spacing:-.01em!important;word-break:keep-all;text-align:left!important}' +
-      'html.bbl-on .bbl-back{display:inline-flex;align-items:center;gap:2px;min-height:28px;font-size:13px;color:#6b6b6b;text-decoration:none}html.bbl-on .bbl-back svg{width:14px;height:14px}' +
-      'html.bbl-on .bbl-period{display:inline-block;margin:8px 0 0;padding:3px 10px;border-radius:999px;background:#fbeceb;color:#a8524e;font-size:13px;font-weight:600;line-height:1.5}' +
-      'html.bbl-on .bbl-body{margin:0!important;padding:0!important}' +
-      'html.bbl-on .bbl-body>.bbl-shot{margin:0!important;padding:0!important;line-height:0!important;text-align:center}' +
-      'html.bbl-on .bbl-body>.bbl-shot img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;margin:0!important}' +
-      '@media (max-width:1023px){html.bbl-on .bbl-sec .inside,html.bbl-on .bbl-sec .doz_row,html.bbl-on .bbl-sec .col-dz{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;max-width:none!important}}' +
-      '@media (min-width:640px) and (max-width:1023px){html.bbl-on .bbl-sec .board-title,html.bbl-on .bbl-body{max-width:620px;margin-left:auto!important;margin-right:auto!important}}' +
-      '@media (min-width:1024px){html.bbl-on .bbl-sec{padding-top:92px!important}' +
-        'html.bbl-on .bbl-sec .board-title{max-width:1060px;margin:0 auto!important;padding:2px 0 16px!important}html.bbl-on .bbl-sec h1.view_tit{font-size:28px!important}' +
-        'html.bbl-on .bbl-body{display:grid!important;grid-template-columns:minmax(0,620px) 400px;column-gap:40px;row-gap:16px;align-items:start;justify-content:center;max-width:1060px;margin:0 auto 48px!important}' +
-        'html.bbl-on .bbl-body>*{grid-column:1}html.bbl-on .bbl-body>.bbl-form{grid-column:2;grid-row:1 / span var(--bbl-rows,5);position:sticky;top:92px}html.bbl-on .bbl-body>.bbl-shot img{border-radius:14px}}');
+      'html[data-bbl-on] .bbl-sec .board-title{display:block!important;position:static!important;top:auto!important;left:auto!important;width:auto!important;height:auto!important;min-height:0!important;z-index:auto!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;margin:0!important;padding:14px 16px!important;border:0!important;text-align:left!important}' +
+      'html[data-bbl-on] .bbl-sec h1.view_tit{display:block!important;margin:4px 0 0!important;padding:0!important;font-size:19px!important;line-height:1.35!important;font-weight:700!important;color:#212121!important;letter-spacing:-.01em!important;word-break:keep-all;text-align:left!important}' +
+      'html[data-bbl-on] .bbl-back{display:inline-flex;align-items:center;gap:2px;min-height:28px;font-size:13px;color:#6b6b6b;text-decoration:none}html[data-bbl-on] .bbl-back svg{width:14px;height:14px}' +
+      'html[data-bbl-on] .bbl-period{display:inline-block;margin:8px 0 0;padding:3px 10px;border-radius:999px;background:#fbeceb;color:#a8524e;font-size:13px;font-weight:600;line-height:1.5}' +
+      'html[data-bbl-on] .bbl-body{margin:0!important;padding:0!important}' +
+      'html[data-bbl-on] .bbl-body>.bbl-shot{margin:0!important;padding:0!important;line-height:0!important;text-align:center}' +
+      'html[data-bbl-on] .bbl-body>.bbl-shot img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;margin:0!important}' +
+      '@media (max-width:1023px){html[data-bbl-on] .bbl-sec .inside,html[data-bbl-on] .bbl-sec .doz_row,html[data-bbl-on] .bbl-sec .col-dz{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;max-width:none!important}}' +
+      '@media (min-width:640px) and (max-width:1023px){html[data-bbl-on] .bbl-sec .board-title,html[data-bbl-on] .bbl-body{max-width:620px;margin-left:auto!important;margin-right:auto!important}}' +
+      '@media (min-width:1024px){html[data-bbl-on] .bbl-sec{padding-top:92px!important}' +
+        'html[data-bbl-on] .bbl-sec .board-title{max-width:1060px;margin:0 auto!important;padding:2px 0 16px!important}html[data-bbl-on] .bbl-sec h1.view_tit{font-size:28px!important}' +
+        'html[data-bbl-on] .bbl-body{display:grid!important;grid-template-columns:minmax(0,620px) 400px;column-gap:40px;row-gap:16px;align-items:start;justify-content:center;max-width:1060px;margin:0 auto 48px!important}' +
+        'html[data-bbl-on] .bbl-body>*{grid-column:1}html[data-bbl-on] .bbl-body>.bbl-form{grid-column:2;grid-row:1 / span var(--bbl-rows,5);position:sticky;top:92px}html[data-bbl-on] .bbl-body>.bbl-shot img{border-radius:14px}}');
 
     var hidden = [], hide = function (el) { if (el) { el.classList.add('bbl-hide'); hidden.push(el); } };
     for (var s = section.previousElementSibling; s; s = s.previousElementSibling) if (s.classList.contains('section_wrap')) hide(s);
@@ -252,8 +253,13 @@
     if (ctx.listLabel === '←') back.setAttribute('aria-label', 'Back');
     h1.parentNode.insertBefore(back, h1);
     if (ctx.period) { var chip = doc.createElement('p'); chip.className = 'bbl-period'; chip.textContent = ctx.period; h1.parentNode.insertBefore(chip, h1.nextSibling); }
-    root.classList.add('bbl-on');
+    root.setAttribute('data-bbl-on', '1');
     sweep(hidden);
+    // Where <html> and <body> both set overflow, <body> becomes a scroll box that never scrolls and position:sticky stops working
+    // (Japanese site). Keep the horizontal clipping but let the page itself be the scroller.
+    if (getComputedStyle(root).overflowY !== 'visible' && getComputedStyle(doc.body).overflowY !== 'visible' && doc.body.scrollHeight <= doc.body.clientHeight + 1) {
+      doc.body.style.setProperty('overflow-x', 'clip', 'important'); doc.body.style.setProperty('overflow-y', 'visible', 'important');
+    }
 
     var formHost = doc.createElement('div'); formHost.className = 'bbl-form';
     var last = shots[shots.length - 1];
@@ -286,7 +292,7 @@
     live.hidden.forEach(function (el) { el.classList.remove('bbl-hide'); });
     if (live.style) live.style.remove();
     if (live.main) live.main.style.marginTop = '';
-    root.classList.remove('bbl-on'); live = null;
+    root.removeAttribute('data-bbl-on'); live = null;
   }
   function mountSlot(slot) {
     var main = slot.closest('main') || slot.parentElement, hidden = [];
@@ -294,8 +300,8 @@
     var ctx = { lang: langOf(slot.getAttribute('data-lang')), id: (slot.getAttribute('data-id') || '').slice(0, 40), title: slot.getAttribute('data-title') || doc.title, period: '',
       url: location.origin + location.pathname, logo: logo ? (logo.currentSrc || logo.src) : '', privacy: privacyHref(), listHref: slot.getAttribute('data-list') || '', listLabel: slot.getAttribute('data-list-label') || '' };
     var quick = quickLinks();
-    var style = addStyle(BASE_CSS + 'html.bbl-on .bbl-main{padding-top:52px!important}@media (min-width:1024px){html.bbl-on .bbl-main{padding-top:68px!important}}');
-    root.classList.add('bbl-on');
+    var style = addStyle(BASE_CSS + 'html[data-bbl-on] .bbl-main{padding-top:52px!important}@media (min-width:1024px){html[data-bbl-on] .bbl-main{padding-top:68px!important}}');
+    root.setAttribute('data-bbl-on', '1');
     sweep(hidden);
     var formRoot = slot.shadowRoot ? null : buildForm(slot, ctx, 'plain');
     var go = function () { scrollToForm(slot); };
