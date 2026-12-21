@@ -59,7 +59,7 @@
   var iconOf = function (k) { return k === 'tel' ? ICON.tel : ICON.talk; };
 
   var SHADOW_CSS =
-    ':host{all:initial;display:block;font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans",sans-serif;color:#363636;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;--ink:#212121;--muted:#6b6b6b;--line:#e5e5e5;--field:#d5d5d5;--tint:#fbeceb;--deep:#a8524e;--danger:#c62828}' +
+    ':host{all:initial;display:block;font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans",sans-serif;color:#363636;line-height:1.5;word-break:normal;overflow-wrap:anywhere;--ink:#212121;--muted:#6b6b6b;--line:#e5e5e5;--field:#d5d5d5;--tint:#fbeceb;--deep:#a8524e;--danger:#c62828}' +
     '*{box-sizing:border-box}a{color:inherit}:focus-visible{outline:2px solid var(--deep);outline-offset:2px}[hidden]{display:none!important}' +
     '.top{position:fixed;top:0;left:0;right:0;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:12px;height:52px;padding:0 8px 0 16px;background:#fff;border-bottom:1px solid var(--line)}' +
     '.logo{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--ink);text-decoration:none}.logo img{display:block;height:15px;width:auto;max-width:220px}' +
@@ -85,7 +85,8 @@
       '.side .apply{padding:0;background:none}.side .card{max-height:calc(100vh - 108px);overflow:auto;padding:20px 22px 18px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(33,33,33,.08)}.side h2{font-size:19px}.side .ev{margin-bottom:12px;padding:7px 12px;font-size:13.5px}' +
       '.side .field{margin-bottom:10px}.side .field label{margin-bottom:4px;font-size:14px}.side .field input,.side .field select{height:46px;font-size:15px}.side .check{margin:12px 0;padding:10px 12px;font-size:13.5px}.side .submit{height:50px;font-size:16px}.dock{display:none}}' +
     '@media (prefers-reduced-motion:reduce){.dock{transition:none}}';
-  var mountShadow = function (host, html) { var r = host.attachShadow({ mode: 'open' }); r.innerHTML = '<style>' + SHADOW_CSS + '</style>' + html; return r; };
+  var KOREAN = (HOSTS[location.hostname] || HTML_LANG[(root.lang || '').toLowerCase()]) === 'ko';   // keep-all suits Korean only: it stops Japanese / Chinese sentences from wrapping
+  var mountShadow = function (host, html) { var r = host.attachShadow({ mode: 'open' }); r.innerHTML = '<style>' + SHADOW_CSS + (KOREAN ? ':host{word-break:keep-all;overflow-wrap:break-word}' : '') + '</style>' + html; return r; };
 
   /* ── the form (same fields, wording and consent text as the live landing form) ── */
   function buildForm(host, ctx, variant) {
@@ -181,8 +182,14 @@
     var dock = r.querySelector('.dock');
     r.querySelector('.cta').addEventListener('click', function (e) { e.preventDefault(); onCta(); });
     var io = null;
-    if ('IntersectionObserver' in window) { io = new IntersectionObserver(function (en) { dock.classList.toggle('off', en[0].isIntersecting); }, { rootMargin: '-25% 0px -25% 0px' }); io.observe(formHost); }
-    host.__stop = function () { if (io) io.disconnect(); };
+    var chatAside = function (on) {
+      doc.querySelectorAll('bb-home-chat').forEach(function (w) {
+        var open = w.shadowRoot && w.shadowRoot.querySelector('.is-open');
+        w.style.visibility = on && !open && window.innerWidth < 1024 ? 'hidden' : '';
+      });
+    };
+    if ('IntersectionObserver' in window) { io = new IntersectionObserver(function (en) { dock.classList.toggle('off', en[0].isIntersecting); chatAside(en[0].isIntersecting); }, { rootMargin: '-25% 0px -25% 0px' }); io.observe(formHost); }
+    host.__stop = function () { if (io) io.disconnect(); chatAside(false); };
     return host;
   }
   var scrollToForm = function (formHost) { var y = formHost.getBoundingClientRect().top + window.scrollY - (window.innerWidth >= 1024 ? 84 : 60); window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); };
@@ -230,7 +237,7 @@
       'html[data-bbl-on] .bbl-sec .board_view,html[data-bbl-on] .bbl-sec .board_txt_area{padding:0!important;margin:0!important}' +
       /* the English site styles a generic ".header" class as its fixed page header, which also catches this title block: reset it */
       'html[data-bbl-on] .bbl-sec .board-title{display:block!important;position:static!important;top:auto!important;left:auto!important;width:auto!important;height:auto!important;min-height:0!important;z-index:auto!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;margin:0!important;padding:14px 16px!important;border:0!important;text-align:left!important}' +
-      'html[data-bbl-on] .bbl-sec h1.view_tit{display:block!important;margin:4px 0 0!important;padding:0!important;font-size:19px!important;line-height:1.35!important;font-weight:700!important;color:#212121!important;letter-spacing:-.01em!important;word-break:keep-all;text-align:left!important}' +
+      'html[data-bbl-on] .bbl-sec h1.view_tit{display:block!important;margin:4px 0 0!important;padding:0!important;font-size:19px!important;line-height:1.35!important;font-weight:700!important;color:#212121!important;letter-spacing:-.01em!important;word-break:' + (KOREAN ? 'keep-all' : 'normal') + ';overflow-wrap:anywhere;text-align:left!important}' +
       'html[data-bbl-on] .bbl-back{display:inline-flex;align-items:center;gap:2px;min-height:28px;font-size:13px;color:#6b6b6b;text-decoration:none}html[data-bbl-on] .bbl-back svg{width:14px;height:14px}' +
       'html[data-bbl-on] .bbl-period{display:inline-block;margin:8px 0 0;padding:3px 10px;border-radius:999px;background:#fbeceb;color:#a8524e;font-size:13px;font-weight:600;line-height:1.5}' +
       'html[data-bbl-on] .bbl-body{margin:0!important;padding:0!important}' +
