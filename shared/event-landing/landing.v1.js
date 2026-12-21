@@ -1,0 +1,338 @@
+/*! Beauty Blossom — event post as a landing page (v1, 2026-12-21).
+    One file for all country homepages. It turns an EVENT POST page into a landing layout and adds the
+    consultation request form; nothing is configured per post.
+      Imweb sites (ko / en / jp):  the post view of the event board (?bmode=view on the board path) is read
+                                   from the page itself: title, period, images.
+      Next.js sites (cn / tw / th / hk / vn): the page template renders <div data-bb-event-lead ...> on event
+                                   posts and this file fills it.
+    Requests go to the landing intake (same database and sheet as the global landing), marked homepage-event.
+    If a page does not look the way this file expects, it returns without touching it.
+    Built from imweb/src/event-landing.src.js + the landing's own form wording (tools/build_event_landing.mjs). */
+(function () {
+  'use strict';
+  if (window.__bbEventLanding) return;
+  window.__bbEventLanding = { v: '1' };
+
+  var DATA = {"locales":{"en":{"html":"en","host":"global.beautyblossom.kr","defaultIso":"","messenger":"none","t":{"formTitle":"Leave your contact details","phName":"Name","phWhatsApp":"WhatsApp number","phMessenger":"","visitLabel":"When are you planning to visit Korea?","visitPlaceholder":"When are you planning to visit Korea?","visitOptions":{"now":"I'm in Korea now","1m":"Within 1 month","1-3m":"1–3 months","research":"Just researching"},"consentShort":"I agree to be contacted by Beauty Blossom Clinic via WhatsApp about my inquiry.","consentLink":"Privacy Policy","formSubmit":"Send request","formSending":"Sending…","doneTitle":"Thank you!","doneBody":"Our English-speaking coordinator will contact you on WhatsApp within 24 hours.","formDoneClose":"OK","formFailTitle":"Submission failed","formFail":"Sending failed. Please try again in a moment — your entries have been kept.","formFailRate":"Up to 3 requests per 5 minutes. Please try again shortly.","formFailPhone":"Please check the WhatsApp number (8–15 digits, include your country code)."}},"ko":{"html":"ko","host":"ko.global.beautyblossom.kr","defaultIso":"KR","messenger":"none","t":{"formTitle":"연락처를 남겨주세요","phName":"이름","phWhatsApp":"휴대폰 번호","phMessenger":"","visitLabel":"방문 예정 시기","visitPlaceholder":"언제 방문 예정이신가요?","visitOptions":{"now":"지금 한국에 있어요","1m":"1개월 이내","1-3m":"1~3개월","research":"알아보는 중"},"consentShort":"문의 내용에 대해 뷰티블라썸의원이 카카오톡 또는 전화로 연락하는 것에 동의합니다.","consentLink":"개인정보처리방침","formSubmit":"상담 신청","formSending":"전송 중…","doneTitle":"감사합니다!","doneBody":"담당자가 24시간 이내에 카카오톡 또는 전화로 연락드립니다.","formDoneClose":"확인","formFailTitle":"전송 실패","formFail":"전송에 실패했습니다. 잠시 후 다시 시도해주세요. 입력한 내용은 그대로 남아 있습니다.","formFailRate":"5분에 최대 3회까지 신청할 수 있습니다. 잠시 후 다시 시도해주세요.","formFailPhone":"휴대폰 번호를 확인해주세요 (국가번호 포함 8~15자리)."}},"jp":{"html":"ja","host":"jp.global.beautyblossom.kr","defaultIso":"JP","messenger":"line","t":{"formTitle":"ご連絡先をお知らせください","phName":"お名前","phWhatsApp":"携帯電話番号","phMessenger":"LINE ID（任意）","visitLabel":"韓国へのご訪問予定は？","visitPlaceholder":"韓国へのご訪問予定は？","visitOptions":{"now":"いま韓国にいます","1m":"1か月以内","1-3m":"1〜3か月","research":"情報収集中"},"consentShort":"お問い合わせ内容について、ビューティーブロッサムからLINEまたは電話で連絡を受けることに同意します。","consentLink":"プライバシーポリシー","formSubmit":"送信する","formSending":"送信中…","doneTitle":"ありがとうございます！","doneBody":"日本語担当コーディネーターが24時間以内にLINEまたはお電話でご連絡します。","formDoneClose":"OK","formFailTitle":"送信できませんでした","formFail":"送信に失敗しました。しばらくしてからもう一度お試しください。入力内容はそのまま残っています。","formFailRate":"送信は5分間に3回までです。しばらくしてからもう一度お試しください。","formFailPhone":"電話番号をご確認ください（国番号を含む8〜15桁）。"}},"cn":{"html":"zh-CN","host":"cn.global.beautyblossom.kr","defaultIso":"CN","messenger":"wechat","t":{"formTitle":"留下您的联系方式","phName":"姓名","phWhatsApp":"手机号码","phMessenger":"微信号（选填）","visitLabel":"您计划何时来韩国？","visitPlaceholder":"您计划何时来韩国？","visitOptions":{"now":"现在在韩国","1m":"1个月内","1-3m":"1–3个月","research":"先了解看看"},"consentShort":"我同意丽朵皮肤科通过微信或电话就本次咨询与我联系。","consentLink":"隐私政策","formSubmit":"提交咨询","formSending":"提交中…","doneTitle":"感谢您的咨询！","doneBody":"中文客服将在24小时内通过微信或电话与您联系。","formDoneClose":"确定","formFailTitle":"提交失败","formFail":"提交失败，请稍后再试。您填写的内容已保留。","formFailRate":"每5分钟最多提交3次，请稍后再试。","formFailPhone":"请检查手机号码（含国家代码，8–15位数字）。"}},"tw":{"html":"zh-TW","host":"tw.global.beautyblossom.kr","defaultIso":"TW","messenger":"line","t":{"formTitle":"留下您的聯絡方式","phName":"姓名","phWhatsApp":"手機號碼","phMessenger":"LINE ID（選填）","visitLabel":"您預計什麼時候來韓國？","visitPlaceholder":"您預計什麼時候來韓國？","visitOptions":{"now":"現在人在韓國","1m":"1個月內","1-3m":"1–3個月","research":"先了解看看"},"consentShort":"我同意麗朵皮膚科透過LINE、Email或電話就本次諮詢與我聯繫。","consentLink":"隱私權政策","formSubmit":"送出諮詢","formSending":"傳送中…","doneTitle":"感謝您的諮詢！","doneBody":"中文客服將於24小時內透過LINE或電話與您聯繫。","formDoneClose":"確定","formFailTitle":"送出失敗","formFail":"送出失敗，請稍後再試。您填寫的內容已保留。","formFailRate":"每5分鐘最多送出3次，請稍後再試。","formFailPhone":"請確認手機號碼（含國碼，8–15位數字）。"}},"th":{"html":"th","host":"th.global.beautyblossom.kr","defaultIso":"TH","messenger":"line","t":{"formTitle":"ฝากข้อมูลติดต่อของคุณ","phName":"ชื่อ","phWhatsApp":"เบอร์โทรศัพท์","phMessenger":"LINE ID (ไม่บังคับ)","visitLabel":"คุณวางแผนมาเกาหลีเมื่อไหร่?","visitPlaceholder":"คุณวางแผนมาเกาหลีเมื่อไหร่?","visitOptions":{"now":"ตอนนี้อยู่เกาหลี","1m":"ภายใน 1 เดือน","1-3m":"1–3 เดือน","research":"กำลังหาข้อมูล"},"consentShort":"ฉันยินยอมให้ Beauty Blossom Clinic ติดต่อกลับทาง LINE หรือ WhatsApp เกี่ยวกับการสอบถามของฉัน","consentLink":"นโยบายความเป็นส่วนตัว","formSubmit":"ส่งคำขอ","formSending":"กำลังส่ง…","doneTitle":"ขอบคุณค่ะ!","doneBody":"เจ้าหน้าที่ภาษาไทยจะติดต่อกลับทาง LINE หรือ WhatsApp ภายใน 24 ชั่วโมง","formDoneClose":"ตกลง","formFailTitle":"ส่งไม่สำเร็จ","formFail":"ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้งในอีกสักครู่ — ข้อมูลที่กรอกไว้ยังคงอยู่","formFailRate":"ส่งคำขอได้ไม่เกิน 3 ครั้งต่อ 5 นาที กรุณาลองใหม่อีกสักครู่","formFailPhone":"กรุณาตรวจสอบเบอร์โทรศัพท์ (8–15 หลัก รวมรหัสประเทศ)"}},"hk":{"html":"zh-HK","host":"hk.global.beautyblossom.kr","defaultIso":"HK","messenger":"none","t":{"formTitle":"留下你的聯絡資料","phName":"姓名","phWhatsApp":"WhatsApp 號碼","phMessenger":"","visitLabel":"你預計何時到訪韓國？","visitPlaceholder":"你預計何時到訪韓國？","visitOptions":{"now":"現在人在韓國","1m":"1個月內","1-3m":"1–3個月","research":"先了解看看"},"consentShort":"我同意 Beauty Blossom 醫學美容診所透過WhatsApp或電話就本次查詢聯絡我。","consentLink":"私隱政策","formSubmit":"提交查詢","formSending":"提交中…","doneTitle":"多謝你的查詢！","doneBody":"中文客服將於24小時內透過WhatsApp或電話聯絡你。","formDoneClose":"確定","formFailTitle":"提交失敗","formFail":"提交失敗，請稍後再試。你填寫的資料已保留。","formFailRate":"每5分鐘最多提交3次，請稍後再試。","formFailPhone":"請檢查WhatsApp號碼（含國家區號，8–15位數字）。"}},"vn":{"html":"vi","host":"vn.global.beautyblossom.kr","defaultIso":"VN","messenger":"none","t":{"formTitle":"Để lại thông tin liên hệ","phName":"Họ tên","phWhatsApp":"Số WhatsApp / Zalo","phMessenger":"","visitLabel":"Bạn dự định đến Hàn Quốc khi nào?","visitPlaceholder":"Khi nào đến Hàn Quốc?","visitOptions":{"now":"Tôi đang ở Hàn Quốc","1m":"Trong vòng 1 tháng","1-3m":"1–3 tháng nữa","research":"Đang tìm hiểu"},"consentShort":"Tôi đồng ý để Beauty Blossom Clinic liên hệ với tôi qua WhatsApp hoặc Zalo về yêu cầu tư vấn của mình.","consentLink":"Chính sách bảo mật","formSubmit":"Gửi yêu cầu","formSending":"Đang gửi…","doneTitle":"Cảm ơn bạn!","doneBody":"Điều phối viên nói tiếng Việt của chúng tôi sẽ liên hệ với bạn qua WhatsApp hoặc Zalo trong vòng 24 giờ.","formDoneClose":"OK","formFailTitle":"Gửi không thành công","formFail":"Gửi không thành công. Vui lòng thử lại sau giây lát — thông tin bạn đã nhập vẫn được giữ nguyên.","formFailRate":"Tối đa 3 yêu cầu trong 5 phút. Vui lòng thử lại sau ít phút.","formFailPhone":"Vui lòng kiểm tra lại số điện thoại (8–15 chữ số, gồm cả mã quốc gia)."}}},"countries":[["AU","Australia","61"],["AT","Austria","43"],["BH","Bahrain","973"],["BD","Bangladesh","880"],["BE","Belgium","32"],["BR","Brazil","55"],["BN","Brunei","673"],["KH","Cambodia","855"],["CA","Canada","1"],["CL","Chile","56"],["CN","China","86"],["CO","Colombia","57"],["CZ","Czechia","420"],["DK","Denmark","45"],["EG","Egypt","20"],["FI","Finland","358"],["FR","France","33"],["DE","Germany","49"],["GR","Greece","30"],["HK","Hong Kong","852"],["HU","Hungary","36"],["IN","India","91"],["ID","Indonesia","62"],["IE","Ireland","353"],["IL","Israel","972"],["IT","Italy","39"],["JP","Japan","81"],["KZ","Kazakhstan","7"],["KW","Kuwait","965"],["LA","Laos","856"],["MO","Macao","853"],["MY","Malaysia","60"],["MX","Mexico","52"],["MN","Mongolia","976"],["MM","Myanmar","95"],["NP","Nepal","977"],["NL","Netherlands","31"],["NZ","New Zealand","64"],["NG","Nigeria","234"],["NO","Norway","47"],["OM","Oman","968"],["PK","Pakistan","92"],["PE","Peru","51"],["PH","Philippines","63"],["PL","Poland","48"],["PT","Portugal","351"],["QA","Qatar","974"],["RO","Romania","40"],["RU","Russia","7"],["SA","Saudi Arabia","966"],["SG","Singapore","65"],["ZA","South Africa","27"],["KR","South Korea","82"],["ES","Spain","34"],["LK","Sri Lanka","94"],["SE","Sweden","46"],["CH","Switzerland","41"],["TW","Taiwan","886"],["TH","Thailand","66"],["TR","Türkiye","90"],["UA","Ukraine","380"],["AE","United Arab Emirates","971"],["GB","United Kingdom","44"],["US","United States","1"],["UZ","Uzbekistan","998"],["VN","Vietnam","84"]]};                                  // { locales: { ko: { html, host, defaultIso, messenger, t } ... }, countries: [[iso, name, dial] ...] }
+  var API = 'https://global.beautyblossom.kr/api/lead';
+  var me = document.currentScript;
+  var PATHS = ((me && me.getAttribute('data-paths')) || '/22').split(',').map(function (s) { return s.trim().replace(/\/+$/, ''); });
+  var HOSTS = { 'beautyblossom.kr': 'ko', 'www.beautyblossom.kr': 'ko', 'en.beautyblossom.kr': 'en', 'jp.beautyblossom.kr': 'jp', 'cn.beautyblossom.kr': 'cn', 'tw.beautyblossom.kr': 'tw',
+    'hk.beautyblossom.kr': 'hk', 'vn.beautyblossom.kr': 'vn', 'www.beautyblossomth.kr': 'th', 'beautyblossomth.kr': 'th' };
+  var HTML_LANG = { ko: 'ko', en: 'en', ja: 'jp', 'zh-cn': 'cn', 'zh-tw': 'tw', 'zh-hk': 'hk', th: 'th', vi: 'vn' };
+  var doc = document, root = doc.documentElement;
+  var reveal = function () { root.classList.remove('bbl-pre'); };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function langOf(explicit) {
+    var l = explicit || HOSTS[location.hostname] || HTML_LANG[(root.lang || '').toLowerCase()] || HTML_LANG[(root.lang || '').slice(0, 2).toLowerCase()];
+    return DATA.locales[l] ? l : 'en';
+  }
+
+  var ICON = {
+    tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.7l1.4 3.9-1.9 1.5a12 12 0 0 0 6.3 6.3l1.5-1.9 3.9 1.4v2.7a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>',
+    talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c4.7 0 8.5 3 8.5 6.8s-3.8 6.8-8.5 6.8c-.7 0-1.4-.1-2-.2L6 20.5l.8-3.6c-2-1.2-3.3-3.2-3.3-5.6 0-3.800 3.800-6.800 8.500-6.800z"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+  };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+  /* contact buttons come from the site's own bottom menu, so each country keeps its own channel */
+  var KIND = [[/^tel:/i, 'tel'], [/kakao\.com/i, 'kakao'], [/wa\.me|whatsapp/i, 'whatsapp'], [/line\.me|lin\.ee/i, 'line'], [/zalo/i, 'zalo']];
+  function quickLinks() {
+    var out = [];
+    doc.querySelectorAll('.custom-fixed-bottom-menu a[href]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      for (var i = 0; i < KIND.length; i++) if (KIND[i][0].test(href) && !out.some(function (x) { return x.kind === KIND[i][1]; })) {
+        out.push({ kind: KIND[i][1], href: a.href, label: a.textContent.replace(/\s+/g, ' ').trim() || KIND[i][1] });
+      }
+    });
+    return out;
+  }
+  function privacyHref() {
+    var re = /개인정보|privacy|プライバシー|隐私|隱私|私隱|ความเป็นส่วนตัว|bảo mật/i, found = '';
+    doc.querySelectorAll('a[href]').forEach(function (a) { if (!found && re.test(a.textContent) && !/^(#|javascript:)/i.test(a.getAttribute('href'))) found = a.href; });
+    return found;
+  }
+  var blank = function (k) { return k === 'tel' ? '' : ' target="_blank" rel="noopener"'; };
+  var iconOf = function (k) { return k === 'tel' ? ICON.tel : ICON.talk; };
+
+  var SHADOW_CSS =
+    ':host{all:initial;display:block;font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans",sans-serif;color:#363636;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;--ink:#212121;--muted:#6b6b6b;--line:#e5e5e5;--field:#d5d5d5;--tint:#fbeceb;--deep:#a8524e;--danger:#c62828}' +
+    '*{box-sizing:border-box}a{color:inherit}:focus-visible{outline:2px solid var(--deep);outline-offset:2px}[hidden]{display:none!important}' +
+    '.top{position:fixed;top:0;left:0;right:0;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:12px;height:52px;padding:0 8px 0 16px;background:#fff;border-bottom:1px solid var(--line)}' +
+    '.logo{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--ink);text-decoration:none}.logo img{display:block;height:15px;width:auto;max-width:220px}' +
+    '.icons{display:flex}.ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink);text-decoration:none}.ico svg{width:22px;height:22px}.links{display:none}' +
+    '.apply{background:#f7f0ef;padding:28px 16px 32px}.card{background:#fff;border-radius:16px;padding:24px 20px 22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px rgba(33,33,33,.07)}' +
+    'h2{margin:0 0 12px;font-size:21px;line-height:1.35;font-weight:700;color:var(--ink);letter-spacing:-.01em}' +
+    '.ev{margin:0 0 18px;padding:9px 12px;border-left:3px solid #e9918e;border-radius:0 10px 10px 0;background:#fdf6f5;font-size:14px;line-height:1.45;color:var(--ink);font-weight:600}.ev i{font-style:normal;font-weight:500;color:var(--muted)}' +
+    '.field{margin:0 0 14px}.field label{display:block;margin:0 0 6px;font-size:15px;font-weight:700;color:var(--ink)}.field label small{font-size:13px;font-weight:500;color:var(--muted)}' +
+    '.field input,.field select{width:100%;height:52px;padding:0 16px;border:1px solid var(--field);border-radius:12px;font:inherit;font-size:16px;color:var(--ink);background:#fff}' +
+    '.field select{-webkit-appearance:none;appearance:none;padding-right:36px;background:#fff url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23363636\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M6 9l6 6 6-6\'/%3E%3C/svg%3E") right 12px center/16px no-repeat}' +
+    '.field [aria-invalid="true"]{border-color:var(--danger)}.row{display:flex;gap:8px}.row select{flex:none;width:132px;padding-left:12px}.row input{min-width:0}' +
+    '.err,.fail{margin:6px 0 0;font-size:13px;color:var(--danger)}.err:empty{display:none}.fail{margin:12px 0 0;text-align:center;font-size:14px}' +
+    '.check{display:flex;align-items:flex-start;gap:10px;margin:18px 0;padding:14px;border-radius:12px;background:#fafafa;font-size:14.5px;cursor:pointer}.check input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink)}.check a{text-decoration:underline;text-underline-offset:3px}.check.bad{box-shadow:inset 0 0 0 1px var(--danger)}' +
+    '.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
+    '.submit{width:100%;height:56px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}.submit[disabled]{opacity:.6;cursor:default}' +
+    '.done{text-align:center;padding:8px 0 2px}.badge{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--tint);color:var(--deep)}.badge svg{width:28px;height:28px}.done p{margin:0 0 18px;font-size:15px}' +
+    '.ghost{height:46px;padding:0 24px;border:1px solid var(--field);border-radius:999px;background:#fff;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}' +
+    '.dock{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(33,33,33,.06);transition:transform .25s ease}' +
+    '.dock.off{transform:translateY(110%)}.dico{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:54px;min-height:48px;padding:0 4px;font-size:11.5px;color:#363636;text-decoration:none;white-space:nowrap}.dico svg{width:22px;height:22px;color:var(--ink)}' +
+    '.cta{flex:1;display:grid;place-items:center;height:48px;border-radius:999px;background:var(--ink);color:#fff;font-size:16px;font-weight:700;text-decoration:none}' +
+    '.plain .apply{background:none;padding:24px 16px 8px}.plain .card{max-width:560px;margin:0 auto;border:1px solid var(--line)}' +
+    '@media (min-width:1024px){.top{height:68px;padding:0 max(40px,calc((100vw - 1060px)/2))}.logo img{height:18px}.icons{display:none}.links{display:flex;align-items:center;gap:22px;font-size:15px}.links a{text-decoration:none;color:#363636}.links .strong{font-weight:700;color:var(--ink)}.links .pill{display:inline-flex;align-items:center;height:40px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:600}.links .go{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700}' +
+      '.side .apply{padding:0;background:none}.side .card{max-height:calc(100vh - 108px);overflow:auto;padding:20px 22px 18px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(33,33,33,.08)}.side h2{font-size:19px}.side .ev{margin-bottom:12px;padding:7px 12px;font-size:13.5px}' +
+      '.side .field{margin-bottom:10px}.side .field label{margin-bottom:4px;font-size:14px}.side .field input,.side .field select{height:46px;font-size:15px}.side .check{margin:12px 0;padding:10px 12px;font-size:13.5px}.side .submit{height:50px;font-size:16px}.dock{display:none}}' +
+    '@media (prefers-reduced-motion:reduce){.dock{transition:none}}';
+  var mountShadow = function (host, html) { var r = host.attachShadow({ mode: 'open' }); r.innerHTML = '<style>' + SHADOW_CSS + '</style>' + html; return r; };
+
+  /* ── the form (same fields, wording and consent text as the live landing form) ── */
+  function buildForm(host, ctx, variant) {
+    var L = DATA.locales[ctx.lang], t = L.t, openedAt = Date.now(), eventId = '';
+    var iso = L.defaultIso || (function () { var m = /-([A-Za-z]{2})$/.exec(navigator.language || ''); var g = m ? m[1].toUpperCase() : ''; return DATA.countries.some(function (c) { return c[0] === g; }) ? g : 'US'; })();
+    var msgrLabel = L.messenger === 'wechat' ? 'WeChat ID' : 'LINE ID';
+    var domestic = ctx.lang === 'ko';                           // Korea: mobile number only, no country code, no visit timing
+    var privacy = ctx.privacy || ('https://' + L.host + '/privacy');
+    var rootEl = mountShadow(host, '<div class="' + variant + '"><section class="apply"><div class="card"><form novalidate>' +
+      '<h2>' + esc(t.formTitle) + '</h2><p class="ev"></p>' +
+      '<div class="field"><label for="n">' + esc(t.phName) + '</label><input id="n" name="name" type="text" autocomplete="name" maxlength="80"></div>' +
+      (domestic
+        ? '<div class="field"><label for="p">' + esc(t.phWhatsApp) + '</label><input id="p" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"><p class="err" id="ep" role="alert"></p></div>'
+        : '<div class="field"><label for="p">' + esc(t.phWhatsApp) + '</label><div class="row"><select name="cc" aria-label="' + esc(t.phWhatsApp) + '">' +
+          DATA.countries.map(function (c) { return '<option value="' + c[2] + '" data-iso="' + c[0] + '"' + (c[0] === iso ? ' selected' : '') + '>+' + c[2] + ' ' + esc(c[1]) + '</option>'; }).join('') +
+          '</select><input id="p" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20"></div><p class="err" id="ep" role="alert"></p></div>') +
+      (L.messenger !== 'none' ? '<div class="field"><label for="m">' + msgrLabel + '</label><input id="m" name="messenger" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="' + esc(t.phMessenger || msgrLabel) + '"></div>' : '') +
+      (domestic ? '' : '<div class="field"><label for="v">' + esc(t.visitLabel) + '</label><select id="v" name="visit"><option value="">' + esc(t.visitPlaceholder) + '</option>' +
+        ['now', '1m', '1-3m', 'research'].map(function (k) { return '<option value="' + k + '">' + esc(t.visitOptions[k]) + '</option>'; }).join('') + '</select></div>') +
+      '<label class="check"><input type="checkbox" name="consent" id="c"><span>' + esc(t.consentShort) + ' <a href="' + esc(privacy) + '" target="_blank" rel="noopener">' + esc(t.consentLink) + '</a></span></label>' +
+      '<div class="hp" aria-hidden="true"><label>Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>' +
+      '<button class="submit" type="submit">' + esc(t.formSubmit) + '</button><p class="fail" role="alert" hidden></p>' +
+      '</form><div class="done" hidden><div class="badge">' + ICON.check + '</div><h2 tabindex="-1">' + esc(t.doneTitle) + '</h2><p>' + esc(t.doneBody) + '</p><button class="ghost" type="button">' + esc(t.formDoneClose) + '</button></div></div></section></div>');
+    var ev = rootEl.querySelector('.ev'); ev.appendChild(doc.createTextNode(ctx.title)); if (ctx.period) { var pi = doc.createElement('i'); pi.textContent = ' · ' + ctx.period; ev.appendChild(pi); }
+
+    var form = rootEl.querySelector('form'), done = rootEl.querySelector('.done'), fail = rootEl.querySelector('.fail'), btn = rootEl.querySelector('.submit');
+    var nameEl = rootEl.getElementById('n'), phoneEl = rootEl.getElementById('p'), visitEl = rootEl.getElementById('v'), consentEl = rootEl.getElementById('c'), checkEl = rootEl.querySelector('.check');
+    var mark = function (el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); };
+    var phoneOf = function () {                                   // same rule as the landing (lib/phone.ts composePhone)
+      var s = phoneEl.value.trim(); if (s.charAt(0) === '+') return '+' + s.replace(/\D/g, '');
+      var d = s.replace(/\D/g, '').replace(/^0+/, ''); return d ? '+' + (domestic ? '82' : form.elements.cc.value) + d : '';
+    };
+    nameEl.addEventListener('input', function () { if (nameEl.value.trim()) mark(nameEl, false); });
+    var phoneMsg = domestic ? '휴대폰 번호를 010-0000-0000 형식으로 입력해 주세요.' : t.formFailPhone;
+    phoneEl.addEventListener('input', function () {
+      if (domestic) { var d = phoneEl.value.replace(/\D/g, '').slice(0, 11); phoneEl.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7); }
+      mark(phoneEl, false); rootEl.getElementById('ep').textContent = '';
+    });
+    if (visitEl) visitEl.addEventListener('change', function () { if (visitEl.value) mark(visitEl, false); });
+    consentEl.addEventListener('change', function () { if (consentEl.checked) checkEl.classList.remove('bad'); });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); if (btn.disabled) return;
+      var name = nameEl.value.trim(), phone = phoneOf();
+      var okName = !!name, okPhone = domestic ? /^\+8210\d{7,8}$|^\+821[16789]\d{7,8}$/.test(phone) : /^\+?\d{8,15}$/.test(phone), okVisit = !visitEl || !!visitEl.value, okConsent = consentEl.checked;
+      mark(nameEl, !okName); mark(phoneEl, !okPhone); if (visitEl) mark(visitEl, !okVisit); checkEl.classList.toggle('bad', !okConsent);
+      rootEl.getElementById('ep').textContent = okPhone ? '' : phoneMsg;
+      fail.hidden = true;
+      if (!okName) return nameEl.focus(); if (!okPhone) return phoneEl.focus(); if (!okVisit) return visitEl.focus(); if (!okConsent) return consentEl.focus();
+      var q = new URLSearchParams(location.search), g = function (k) { return (q.get(k) || '').slice(0, 150); };
+      eventId = eventId || (window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'ev-' + Date.now() + '-' + Math.random().toString(16).slice(2, 10));
+      var payload = {
+        name: name.slice(0, 80), phone: phone, visit: visitEl ? visitEl.value : '', messenger: form.elements.messenger ? form.elements.messenger.value.trim().slice(0, 80) : '', email: '',
+        consent: true, lang: ctx.lang, treatment: 'general', page_slug: (ctx.lang + '-event-' + ctx.id).slice(0, 32), source: 'homepage-event',
+        event_id: eventId, elapsed_ms: Date.now() - openedAt, items: [], company: form.elements.company.value,
+        message: ('[Event] ' + ctx.title + (ctx.period ? ' (' + ctx.period + ')' : '') + ' | ' + ctx.url).slice(0, 1000),
+        utm_source: g('utm_source'), utm_medium: g('utm_medium'), utm_campaign: g('utm_campaign'), utm_content: g('utm_content'), utm_term: g('utm_term'),
+        fbclid: (q.get('fbclid') || '').slice(0, 200), referrer: (doc.referrer || '').slice(0, 300), page: location.href.slice(0, 500)
+      };
+      btn.disabled = true; btn.textContent = t.formSending;
+      var restore = function (msg) { btn.disabled = false; btn.textContent = t.formSubmit; if (msg) { fail.textContent = msg; fail.hidden = false; } };
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
+        .then(function (res) {
+          if (res.j && res.j.ok) {
+            form.hidden = true; done.hidden = false; done.querySelector('h2').focus({ preventScroll: true }); restore('');
+            try { if (typeof window.gtag === 'function') window.gtag('event', 'lead_submit', { source: 'homepage_event', lang: ctx.lang }); } catch (x) { /* analytics must never break the form */ }
+          } else if (res.status === 429) restore(t.formFailRate);
+          else if (res.j && res.j.error === 'bad_phone') { restore(''); mark(phoneEl, true); rootEl.getElementById('ep').textContent = phoneMsg; phoneEl.focus(); }
+          else restore(t.formFail);
+        })
+        .catch(function () { restore(t.formFail); });
+    });
+    done.querySelector('.ghost').addEventListener('click', function () { form.reset(); eventId = ''; openedAt = Date.now(); done.hidden = true; form.hidden = false; });
+    return rootEl;
+  }
+
+  function buildTop(ctx, quick, withCta, onCta) {
+    var host = doc.createElement('div'); host.className = 'bbl-top'; doc.body.insertBefore(host, doc.body.firstChild);
+    var t = DATA.locales[ctx.lang].t;
+    var r = mountShadow(host, '<header class="top"><a class="logo" href="/" aria-label="Beauty Blossom">' + (ctx.logo ? '<img src="' + esc(ctx.logo) + '" alt="Beauty Blossom">' : 'BEAUTY BLOSSOM') + '</a>' +
+      '<div class="icons">' + quick.map(function (o) { return '<a class="ico" href="' + esc(o.href) + '"' + blank(o.kind) + ' aria-label="' + esc(o.label) + '">' + iconOf(o.kind) + '</a>'; }).join('') + '</div>' +
+      '<nav class="links">' + (ctx.listHref ? '<a href="' + esc(ctx.listHref) + '">' + esc(ctx.listLabel) + '</a>' : '') +
+        quick.map(function (o) { return '<a class="' + (o.kind === 'tel' ? 'strong' : 'pill') + '" href="' + esc(o.href) + '"' + blank(o.kind) + '>' + esc(o.kind === 'tel' ? o.href.replace(/^tel:/i, '') : o.label) + '</a>'; }).join('') +
+        (withCta ? '<a class="go" href="#">' + esc(t.formSubmit) + '</a>' : '') + '</nav></header>');
+    var go = r.querySelector('.go'); if (go) go.addEventListener('click', function (e) { e.preventDefault(); onCta(); });
+    return host;
+  }
+  function buildDock(ctx, quick, formHost, onCta) {
+    var host = doc.createElement('div'); host.className = 'bbl-dock'; doc.body.appendChild(host);
+    var t = DATA.locales[ctx.lang].t;
+    var r = mountShadow(host, '<nav class="dock">' + quick.map(function (o) { return '<a class="dico" href="' + esc(o.href) + '"' + blank(o.kind) + '>' + iconOf(o.kind) + esc(o.label) + '</a>'; }).join('') + '<a class="cta" href="#">' + esc(t.formSubmit) + '</a></nav>');
+    var dock = r.querySelector('.dock');
+    r.querySelector('.cta').addEventListener('click', function (e) { e.preventDefault(); onCta(); });
+    var io = null;
+    if ('IntersectionObserver' in window) { io = new IntersectionObserver(function (en) { dock.classList.toggle('off', en[0].isIntersecting); }, { rootMargin: '-25% 0px -25% 0px' }); io.observe(formHost); }
+    host.__stop = function () { if (io) io.disconnect(); };
+    return host;
+  }
+  var scrollToForm = function (formHost) { var y = formHost.getBoundingClientRect().top + window.scrollY - (window.innerWidth >= 1024 ? 84 : 60); window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); };
+
+  /* the site's own fixed bars (announcement strip, header, bottom menu, side buttons) are found by where they sit,
+     not by name: the country sites use different class names for the same parts. Widgets with their own shadow
+     root or custom elements (the live-chat widget) are never touched. */
+  function sweep(hidden) {
+    Array.prototype.forEach.call(doc.body.children, function (el) {
+      if (el.shadowRoot || el.tagName.indexOf('-') > 0 || /^bbl-/.test(el.className) || el.classList.contains('bbl-hide') || el.classList.contains('section_wrap') || el.classList.contains('bb-page')) return;
+      var cs = getComputedStyle(el); if ((cs.position !== 'fixed' && cs.position !== 'sticky') || cs.display === 'none' || cs.visibility === 'hidden') return;
+      var r = el.getBoundingClientRect(); if (!r.width || !r.height) return;
+      var wide = r.width >= window.innerWidth * 0.8;
+      var topBar = wide && r.top <= 60 && r.height <= 320;
+      var bottomBar = cs.position === 'fixed' && wide && r.bottom >= window.innerHeight - 4 && r.height <= 140;
+      var sideRail = cs.position === 'fixed' && r.width <= 90 && r.height >= 150 && (r.right >= window.innerWidth - 40 || r.left <= 40);
+      if (topBar || bottomBar || sideRail) { el.classList.add('bbl-hide'); hidden.push(el); }
+    });
+  }
+  function addStyle(cssText) { var s = doc.createElement('style'); s.id = 'bbl-style'; s.textContent = cssText; doc.head.appendChild(s); return s; }
+  var BASE_CSS = 'html.bbl-on .bbl-hide{display:none!important}@media (max-width:1023px){html.bbl-on body{padding-bottom:64px}}';
+
+  /* ───────── Imweb: read the post view of the event board ───────── */
+  function mountImweb() {
+    var q = new URLSearchParams(location.search);
+    if (q.get('bmode') !== 'view' || PATHS.indexOf(location.pathname.replace(/\/+$/, '')) < 0) return false;
+    var board = doc.querySelector('.widget.board'), view = board && board.querySelector('.board_view');
+    var h1 = view && view.querySelector('h1.view_tit'), body = view && view.querySelector('.board_txt_area [class*="_comment_body"]');
+    var shots = body ? Array.prototype.filter.call(body.children, function (el) { return el.querySelector('img'); }) : [];
+    var section = board && board.closest('.section_wrap');
+    if (!h1 || !shots.length || !section) return false;
+
+    var raw = h1.textContent.replace(/\s+/g, ' ').trim();
+    var per = /\((\d{1,2}\.\d{1,2})\s*[–—~-]\s*(\d{1,2}\.\d{1,2})\)/.exec(raw);
+    var listHref = location.pathname.replace(/\/+$/, '') || '/';
+    var listLink = doc.querySelector('a[href="' + listHref + '"], a[href="' + listHref + '/"]');
+    var logo = doc.querySelector('[class*="mobile-logo"] img, [class*="logo"] img');
+    var idx = (q.get('idx') || '').replace(/\D/g, '');
+    var ctx = { lang: langOf(), id: idx, title: raw.replace(per ? per[0] : '', '').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim(), period: per ? per[1] + ' – ' + per[2] : '',
+      url: location.origin + listHref + '/?bmode=view&idx=' + idx, logo: logo ? logo.src : '', privacy: privacyHref(), listHref: listHref, listLabel: (listLink && listLink.textContent.replace(/\s+/g, ' ').trim().slice(0, 30)) || '←' };
+    var quick = quickLinks();
+
+    addStyle(BASE_CSS +
+      'html.bbl-on .bbl-sec{padding-top:52px!important}' +
+      'html.bbl-on .bbl-sec .board_view,html.bbl-on .bbl-sec .board_txt_area{padding:0!important;margin:0!important}' +
+      /* the English site styles a generic ".header" class as its fixed page header, which also catches this title block: reset it */
+      'html.bbl-on .bbl-sec .board-title{display:block!important;position:static!important;top:auto!important;left:auto!important;width:auto!important;height:auto!important;min-height:0!important;z-index:auto!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;margin:0!important;padding:14px 16px!important;border:0!important;text-align:left!important}' +
+      'html.bbl-on .bbl-sec h1.view_tit{display:block!important;margin:4px 0 0!important;padding:0!important;font-size:19px!important;line-height:1.35!important;font-weight:700!important;color:#212121!important;letter-spacing:-.01em!important;word-break:keep-all;text-align:left!important}' +
+      'html.bbl-on .bbl-back{display:inline-flex;align-items:center;gap:2px;min-height:28px;font-size:13px;color:#6b6b6b;text-decoration:none}html.bbl-on .bbl-back svg{width:14px;height:14px}' +
+      'html.bbl-on .bbl-period{display:inline-block;margin:8px 0 0;padding:3px 10px;border-radius:999px;background:#fbeceb;color:#a8524e;font-size:13px;font-weight:600;line-height:1.5}' +
+      'html.bbl-on .bbl-body{margin:0!important;padding:0!important}' +
+      'html.bbl-on .bbl-body>.bbl-shot{margin:0!important;padding:0!important;line-height:0!important;text-align:center}' +
+      'html.bbl-on .bbl-body>.bbl-shot img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;margin:0!important}' +
+      '@media (max-width:1023px){html.bbl-on .bbl-sec .inside,html.bbl-on .bbl-sec .doz_row,html.bbl-on .bbl-sec .col-dz{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;max-width:none!important}}' +
+      '@media (min-width:640px) and (max-width:1023px){html.bbl-on .bbl-sec .board-title,html.bbl-on .bbl-body{max-width:620px;margin-left:auto!important;margin-right:auto!important}}' +
+      '@media (min-width:1024px){html.bbl-on .bbl-sec{padding-top:92px!important}' +
+        'html.bbl-on .bbl-sec .board-title{max-width:1060px;margin:0 auto!important;padding:2px 0 16px!important}html.bbl-on .bbl-sec h1.view_tit{font-size:28px!important}' +
+        'html.bbl-on .bbl-body{display:grid!important;grid-template-columns:minmax(0,620px) 400px;column-gap:40px;row-gap:16px;align-items:start;justify-content:center;max-width:1060px;margin:0 auto 48px!important}' +
+        'html.bbl-on .bbl-body>*{grid-column:1}html.bbl-on .bbl-body>.bbl-form{grid-column:2;grid-row:1 / span var(--bbl-rows,5);position:sticky;top:92px}html.bbl-on .bbl-body>.bbl-shot img{border-radius:14px}}');
+
+    var hidden = [], hide = function (el) { if (el) { el.classList.add('bbl-hide'); hidden.push(el); } };
+    for (var s = section.previousElementSibling; s; s = s.previousElementSibling) if (s.classList.contains('section_wrap')) hide(s);
+    view.querySelectorAll('.board_summary, .comment_section').forEach(hide);
+    section.classList.add('bbl-sec'); body.classList.add('bbl-body');
+    shots.forEach(function (el) { el.classList.add('bbl-shot'); });
+    h1.setAttribute('data-bbl-original', raw); h1.textContent = ctx.title;
+    var back = doc.createElement('a'); back.className = 'bbl-back'; back.href = listHref; back.innerHTML = ICON.back + esc(ctx.listLabel === '←' ? '' : ctx.listLabel);
+    if (ctx.listLabel === '←') back.setAttribute('aria-label', 'Back');
+    h1.parentNode.insertBefore(back, h1);
+    if (ctx.period) { var chip = doc.createElement('p'); chip.className = 'bbl-period'; chip.textContent = ctx.period; h1.parentNode.insertBefore(chip, h1.nextSibling); }
+    root.classList.add('bbl-on');
+    sweep(hidden);
+
+    var formHost = doc.createElement('div'); formHost.className = 'bbl-form';
+    var last = shots[shots.length - 1];
+    body.insertBefore(formHost, shots.length > 1 ? last : last.nextSibling);   // just before the last image
+    body.style.setProperty('--bbl-rows', body.children.length + 1);
+    buildForm(formHost, ctx, 'side');
+    var go = function () { scrollToForm(formHost); };
+    var bars = [buildTop(ctx, quick, false, go), buildDock(ctx, quick, formHost, go)];
+    var refreshBars = function () {                              // the site's bottom menu (source of the contact buttons) and the policy link come at the end of the page
+      var q2 = quickLinks(), p2 = privacyHref();
+      if (p2 && !ctx.privacy) { ctx.privacy = p2; var a = formHost.shadowRoot.querySelector('.check a'); if (a) a.href = p2; }
+      if (q2.length === quick.length) return;
+      quick = q2; bars.forEach(function (h) { if (h.__stop) h.__stop(); h.remove(); });
+      bars = [buildTop(ctx, quick, false, go), buildDock(ctx, quick, formHost, go)];
+    };
+    // the site keeps room above the page for its own fixed header: close whatever that room is on this site
+    var snap = function () { section.style.marginTop = ''; var off = Math.round(section.getBoundingClientRect().top + window.scrollY); if (off) section.style.marginTop = -off + 'px'; };
+    var settle = function () { sweep(hidden); snap(); };
+    var late = function () { settle(); refreshBars(); };
+    snap(); window.addEventListener('resize', settle); window.addEventListener('load', late);
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', late);
+    return true;
+  }
+
+  /* ───────── Next.js sites: the template marks event posts with <div data-bb-event-lead> ───────── */
+  var live = null;                                              // what is mounted now (these sites change page without a reload)
+  function unmountSlot() {
+    if (!live) return;
+    live.hosts.forEach(function (h) { if (h.__stop) h.__stop(); h.remove(); });
+    live.hidden.forEach(function (el) { el.classList.remove('bbl-hide'); });
+    if (live.style) live.style.remove();
+    if (live.main) live.main.style.marginTop = '';
+    root.classList.remove('bbl-on'); live = null;
+  }
+  function mountSlot(slot) {
+    var main = slot.closest('main') || slot.parentElement, hidden = [];
+    var logo = doc.querySelector('header [class*="logo"] img, [class*="logo"] img');
+    var ctx = { lang: langOf(slot.getAttribute('data-lang')), id: (slot.getAttribute('data-id') || '').slice(0, 40), title: slot.getAttribute('data-title') || doc.title, period: '',
+      url: location.origin + location.pathname, logo: logo ? (logo.currentSrc || logo.src) : '', privacy: privacyHref(), listHref: slot.getAttribute('data-list') || '', listLabel: slot.getAttribute('data-list-label') || '' };
+    var quick = quickLinks();
+    var style = addStyle(BASE_CSS + 'html.bbl-on .bbl-main{padding-top:52px!important}@media (min-width:1024px){html.bbl-on .bbl-main{padding-top:68px!important}}');
+    root.classList.add('bbl-on');
+    sweep(hidden);
+    var formRoot = slot.shadowRoot ? null : buildForm(slot, ctx, 'plain');
+    var go = function () { scrollToForm(slot); };
+    var top = buildTop(ctx, quick, true, go), dock = buildDock(ctx, quick, slot, go);
+    main.classList.add('bbl-main');
+    var snap = function () { main.style.marginTop = ''; var off = Math.round(main.getBoundingClientRect().top + window.scrollY); if (off) main.style.marginTop = -off + 'px'; };
+    snap();
+    live = { slot: slot, hosts: [top, dock], hidden: hidden, style: style, main: main, snap: snap, formRoot: formRoot };
+  }
+  function scanSlots() {
+    var slot = doc.querySelector('[data-bb-event-lead]');
+    if (live && (!slot || slot !== live.slot || !live.slot.isConnected)) { if (live.main) live.main.classList.remove('bbl-main'); unmountSlot(); }
+    if (slot && !live) mountSlot(slot);
+  }
+
+  function start() {
+    var done = false;
+    try { done = mountImweb(); } catch (e) { done = false; }
+    reveal();
+    if (done || doc.readyState === 'loading') return;           // early pass on a page that is not an event post: wait for the full page
+    if (doc.querySelector('.widget.board')) return;            // an Imweb page that is not an event post: nothing to do
+    var timer = 0, kick = function () { clearTimeout(timer); timer = setTimeout(function () { try { scanSlots(); } catch (e) { /* leave the page as it is */ } }, 80); };
+    kick();
+    if ('MutationObserver' in window) new MutationObserver(kick).observe(doc.body, { childList: true, subtree: true });
+    window.addEventListener('resize', function () { if (live) { sweep(live.hidden); live.snap(); } });
+  }
+  /* Run as soon as the post block has been parsed (its section has a next sibling), not at the end of the page:
+     the visitor should not see the old header first. DOMContentLoaded is the fallback. */
+  var started = false, once = function () { if (started) return; started = true; start(); };
+  if (doc.readyState !== 'loading') once();
+  else {
+    doc.addEventListener('DOMContentLoaded', function () { if (!started) once(); else if (!window.__bbEventLanding.on && !doc.querySelector('.bbl-top')) { started = false; once(); } });
+    (function poll() {
+      if (started) return;
+      var v = doc.querySelector('.widget.board .board_view'), sec = v && v.closest('.section_wrap');
+      if (sec && sec.nextElementSibling) return once();
+      window.requestAnimationFrame(poll);
+    })();
+  }
+})();
