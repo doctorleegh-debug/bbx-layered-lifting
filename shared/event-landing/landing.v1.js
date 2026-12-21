@@ -3,8 +3,8 @@
     consultation request form; nothing is configured per post.
       Imweb sites (ko / en / jp):  the post view of the event board (?bmode=view on the board path) is read
                                    from the page itself: title, period, images.
-      Next.js sites (cn / tw / th / hk / vn): the page template renders <div data-bb-event-lead ...> on event
-                                   posts and this file fills it.
+      Next.js sites (cn / tw / th / hk / vn): an event post (/events/<slug>) is read from the page itself too;
+                                   nothing is added inside the part of the page React owns.
     Requests go to the landing intake (same database and sheet as the global landing), marked homepage-event.
     If a page does not look the way this file expects, it returns without touching it.
     Built from imweb/src/event-landing.src.js + the landing's own form wording (tools/build_event_landing.mjs). */
@@ -22,8 +22,12 @@
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'jp', 'zh-cn': 'cn', 'zh-tw': 'tw', 'zh-hk': 'hk', th: 'th', vi: 'vn' };
   var doc = document, root = doc.documentElement;
   /* State is kept in attributes on <html>, not classes: the Japanese site rewrites html.className while it loads, which dropped the marker. */
-  var reveal = function () { root.removeAttribute('data-bbl-pre'); root.classList.remove('bbl-pre'); };
+  var reveal = function () { if (root.hasAttribute('data-bbl-pre')) root.style.removeProperty('opacity'); root.removeAttribute('data-bbl-pre'); root.classList.remove('bbl-pre'); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TAGS = false;                                             // Next.js sites: our elements are custom elements, see mountNext
+  var mk = function (name) { var el = doc.createElement(TAGS ? name : 'div'); el.className = name; return el; };
+  var PERIOD = /\((\d{1,2}\.\d{1,2})\s*[–—~-]\s*(\d{1,2}\.\d{1,2})\)/;
+  var titleOf = function (raw, per) { return raw.replace(per ? per[0] : '', '').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim(); };
 
   function langOf(explicit) {
     var l = explicit || HOSTS[location.hostname] || HTML_LANG[(root.lang || '').toLowerCase()] || HTML_LANG[(root.lang || '').slice(0, 2).toLowerCase()];
@@ -39,13 +43,13 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
   /* contact buttons come from the site's own bottom menu, so each country keeps its own channel */
-  var KIND = [[/^tel:/i, 'tel'], [/kakao\.com/i, 'kakao'], [/wa\.me|whatsapp/i, 'whatsapp'], [/line\.me|lin\.ee/i, 'line'], [/zalo/i, 'zalo']];
+  var KIND = [[/^tel:/i, 'tel'], [/kakao\.com/i, 'kakao'], [/wa\.me|whatsapp/i, 'whatsapp'], [/line\.me|lin\.ee/i, 'line'], [/zalo/i, 'zalo'], [/^#wechat|weixin/i, 'wechat']];
   function quickLinks() {
     var out = [];
     doc.querySelectorAll('.custom-fixed-bottom-menu a[href]').forEach(function (a) {
       var href = a.getAttribute('href');
       for (var i = 0; i < KIND.length; i++) if (KIND[i][0].test(href) && !out.some(function (x) { return x.kind === KIND[i][1]; })) {
-        out.push({ kind: KIND[i][1], href: a.href, label: a.textContent.replace(/\s+/g, ' ').trim() || KIND[i][1] });
+        out.push({ kind: KIND[i][1], href: a.href, label: a.textContent.replace(/\s+/g, ' ').trim() || KIND[i][1], el: a });
       }
     });
     return out;
@@ -53,10 +57,22 @@
   function privacyHref() {
     var re = /개인정보|privacy|プライバシー|隐私|隱私|私隱|ความเป็นส่วนตัว|bảo mật/i, found = '';
     doc.querySelectorAll('a[href]').forEach(function (a) { if (!found && re.test(a.textContent) && !/^(#|javascript:)/i.test(a.getAttribute('href'))) found = a.href; });
+    // a site that words the link differently (Taiwan: 個人資料處理政策): take the link to its /privacy page
+    if (!found) doc.querySelectorAll('a[href]').forEach(function (a) { if (!found && /^\/privacy\/?$/.test(a.getAttribute('href'))) found = a.href; });
     return found;
   }
   var blank = function (k) { return k === 'tel' ? '' : ' target="_blank" rel="noopener"'; };
   var iconOf = function (k) { return k === 'tel' ? ICON.tel : ICON.talk; };
+  /* Next.js sites: a contact button presses the site's own button instead of following the link itself. The site
+     opens its own WeChat / Zalo QR window there and counts the click; this keeps both. */
+  var press = function (o) { if (o.el && o.el.isConnected) o.el.click(); else window.open(o.href, '_blank', 'noopener'); };
+  function wire(scope, quick) {
+    if (!TAGS) return;
+    scope.querySelectorAll('a[data-k]').forEach(function (a) {
+      var o = quick.filter(function (x) { return x.kind === a.getAttribute('data-k'); })[0];
+      if (o) a.addEventListener('click', function (e) { e.preventDefault(); press(o); });
+    });
+  }
 
   var SHADOW_CSS =
     ':host{all:initial;display:block;font-family:Pretendard,"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans",sans-serif;color:#363636;line-height:1.5;word-break:normal;overflow-wrap:anywhere;--ink:#212121;--muted:#6b6b6b;--line:#e5e5e5;--field:#d5d5d5;--tint:#fbeceb;--deep:#a8524e;--danger:#c62828}' +
@@ -80,7 +96,7 @@
     '.dock{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(33,33,33,.06);transition:transform .25s ease}' +
     '.dock.off{transform:translateY(110%)}.dico{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:54px;min-height:48px;padding:0 4px;font-size:11.5px;color:#363636;text-decoration:none;white-space:nowrap}.dico svg{width:22px;height:22px;color:var(--ink)}' +
     '.cta{flex:1;display:grid;place-items:center;height:48px;border-radius:999px;background:var(--ink);color:#fff;font-size:16px;font-weight:700;text-decoration:none}' +
-    '.plain .apply{background:none;padding:24px 16px 8px}.plain .card{max-width:560px;margin:0 auto;border:1px solid var(--line)}' +
+    '.submit.link{display:grid;place-items:center;text-decoration:none}.tel{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:10px 0 0;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}.tel svg{width:18px;height:18px}' +
     '@media (min-width:1024px){.top{height:68px;padding:0 max(40px,calc((100vw - 1060px)/2))}.logo img{height:18px}.icons{display:none}.links{display:flex;align-items:center;gap:22px;font-size:15px}.links a{text-decoration:none;color:#363636}.links .strong{font-weight:700;color:var(--ink)}.links .pill{display:inline-flex;align-items:center;height:40px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:600}.links .go{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700}' +
       '.side .apply{padding:0;background:none}.side .card{max-height:calc(100vh - 108px);overflow:auto;padding:20px 22px 18px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(33,33,33,.08)}.side h2{font-size:19px}.side .ev{margin-bottom:12px;padding:7px 12px;font-size:13.5px}' +
       '.side .field{margin-bottom:10px}.side .field label{margin-bottom:4px;font-size:14px}.side .field input,.side .field select{height:46px;font-size:15px}.side .check{margin:12px 0;padding:10px 12px;font-size:13.5px}.side .submit{height:50px;font-size:16px}.dock{display:none}}' +
@@ -164,22 +180,36 @@
     return rootEl;
   }
 
+  /* where the page leads to a messenger instead of a form: the event, the channel button, the phone number */
+  function buildContact(host, ctx, quick, onCta) {
+    var tel = quick.filter(function (o) { return o.kind === 'tel'; })[0];
+    var r = mountShadow(host, '<div class="side"><section class="apply"><div class="card"><p class="ev"></p><a class="submit link" href="#">' + esc(ctx.ctaLabel) + '</a>' +
+      (tel ? '<a class="tel" data-k="tel" href="' + esc(tel.href) + '">' + ICON.tel + esc(tel.href.replace(/^tel:/i, '')) + '</a>' : '') + '</div></section></div>');
+    var ev = r.querySelector('.ev'); ev.appendChild(doc.createTextNode(ctx.title)); if (ctx.period) { var pi = doc.createElement('i'); pi.textContent = ' · ' + ctx.period; ev.appendChild(pi); }
+    r.querySelector('.link').addEventListener('click', function (e) { e.preventDefault(); onCta(); });
+    wire(r, quick);
+    return r;
+  }
+
   function buildTop(ctx, quick, withCta, onCta) {
-    var host = doc.createElement('div'); host.className = 'bbl-top'; doc.body.insertBefore(host, doc.body.firstChild);
+    var host = mk('bbl-top'); if (TAGS) doc.body.appendChild(host); else doc.body.insertBefore(host, doc.body.firstChild);
     var t = DATA.locales[ctx.lang].t;
     var r = mountShadow(host, '<header class="top"><a class="logo" href="/" aria-label="Beauty Blossom">' + (ctx.logo ? '<img src="' + esc(ctx.logo) + '" alt="Beauty Blossom">' : 'BEAUTY BLOSSOM') + '</a>' +
-      '<div class="icons">' + quick.map(function (o) { return '<a class="ico" href="' + esc(o.href) + '"' + blank(o.kind) + ' aria-label="' + esc(o.label) + '">' + iconOf(o.kind) + '</a>'; }).join('') + '</div>' +
+      /* phone screens: one phone icon and one messenger icon (the first of the site's menu); the bottom bar lists every channel by name */
+      '<div class="icons">' + quick.filter(function (o) { return o.kind === 'tel' || o === quick.filter(function (x) { return x.kind !== 'tel'; })[0]; }).map(function (o) { return '<a class="ico" data-k="' + o.kind + '" href="' + esc(o.href) + '"' + blank(o.kind) + ' aria-label="' + esc(o.label) + '">' + iconOf(o.kind) + '</a>'; }).join('') + '</div>' +
       '<nav class="links">' + (ctx.listHref ? '<a href="' + esc(ctx.listHref) + '">' + esc(ctx.listLabel) + '</a>' : '') +
-        quick.map(function (o) { return '<a class="' + (o.kind === 'tel' ? 'strong' : 'pill') + '" href="' + esc(o.href) + '"' + blank(o.kind) + '>' + esc(o.kind === 'tel' ? o.href.replace(/^tel:/i, '') : o.label) + '</a>'; }).join('') +
-        (withCta ? '<a class="go" href="#">' + esc(t.formSubmit) + '</a>' : '') + '</nav></header>');
+        quick.filter(function (o) { return o.kind !== ctx.ctaKind; }).map(function (o) { return '<a class="' + (o.kind === 'tel' ? 'strong' : 'pill') + '" data-k="' + o.kind + '" href="' + esc(o.href) + '"' + blank(o.kind) + '>' + esc(o.kind === 'tel' ? o.href.replace(/^tel:/i, '') : o.label) + '</a>'; }).join('') +
+        (withCta ? '<a class="go" href="#">' + esc(ctx.ctaLabel || t.formSubmit) + '</a>' : '') + '</nav></header>');
     var go = r.querySelector('.go'); if (go) go.addEventListener('click', function (e) { e.preventDefault(); onCta(); });
+    wire(r, quick);
     return host;
   }
   function buildDock(ctx, quick, formHost, onCta) {
-    var host = doc.createElement('div'); host.className = 'bbl-dock'; doc.body.appendChild(host);
+    var host = mk('bbl-dock'); doc.body.appendChild(host);
     var t = DATA.locales[ctx.lang].t;
-    var r = mountShadow(host, '<nav class="dock">' + quick.map(function (o) { return '<a class="dico" href="' + esc(o.href) + '"' + blank(o.kind) + '>' + iconOf(o.kind) + esc(o.label) + '</a>'; }).join('') + '<a class="cta" href="#">' + esc(t.formSubmit) + '</a></nav>');
+    var r = mountShadow(host, '<nav class="dock">' + quick.filter(function (o) { return o.kind !== ctx.ctaKind; }).map(function (o) { return '<a class="dico" data-k="' + o.kind + '" href="' + esc(o.href) + '"' + blank(o.kind) + '>' + iconOf(o.kind) + esc(o.label) + '</a>'; }).join('') + '<a class="cta" href="#">' + esc(ctx.ctaLabel || t.formSubmit) + '</a></nav>');
     var dock = r.querySelector('.dock');
+    wire(r, quick);
     r.querySelector('.cta').addEventListener('click', function (e) { e.preventDefault(); onCta(); });
     var io = null;
     var chatAside = function (on) {
@@ -209,7 +239,12 @@
       if (topBar || bottomBar || sideRail) { el.classList.add('bbl-hide'); hidden.push(el); }
     });
   }
-  function addStyle(cssText) { var s = doc.createElement('style'); s.id = 'bbl-style'; s.textContent = cssText; doc.head.appendChild(s); return s; }
+  /* Next.js sites: the sheet sits inside a custom element under <body>. A bare <style> in <head> could be taken by React for one of its own. */
+  function addStyle(cssText) {
+    var s = doc.createElement('style'); s.id = 'bbl-style'; s.textContent = cssText;
+    if (!TAGS) { doc.head.appendChild(s); return s; }
+    var holder = mk('bbl-css'); holder.hidden = true; holder.appendChild(s); doc.body.appendChild(holder); return holder;
+  }
   var BASE_CSS = 'html[data-bbl-on] .bbl-hide{display:none!important}@media (max-width:1023px){html[data-bbl-on] body{padding-bottom:64px}}';
 
   /* ───────── Imweb: read the post view of the event board ───────── */
@@ -291,52 +326,103 @@
     return true;
   }
 
-  /* ───────── Next.js sites: the template marks event posts with <div data-bb-event-lead> ───────── */
-  var live = null;                                              // what is mounted now (these sites change page without a reload)
-  function unmountSlot() {
-    if (!live) return;
-    live.hosts.forEach(function (h) { if (h.__stop) h.__stop(); h.remove(); });
-    live.hidden.forEach(function (el) { el.classList.remove('bbl-hide'); });
-    if (live.style) live.style.remove();
-    if (live.main) live.main.style.marginTop = '';
-    root.removeAttribute('data-bbl-on'); live = null;
-  }
-  function mountSlot(slot) {
-    var main = slot.closest('main') || slot.parentElement, hidden = [];
-    var logo = doc.querySelector('header [class*="logo"] img, [class*="logo"] img');
-    var ctx = { lang: langOf(slot.getAttribute('data-lang')), id: (slot.getAttribute('data-id') || '').slice(0, 40), title: slot.getAttribute('data-title') || doc.title, period: '',
-      url: location.origin + location.pathname, logo: logo ? (logo.currentSrc || logo.src) : '', privacy: privacyHref(), listHref: slot.getAttribute('data-list') || '', listLabel: slot.getAttribute('data-list-label') || '' };
-    var quick = quickLinks();
-    var style = addStyle(BASE_CSS + 'html[data-bbl-on] .bbl-main{padding-top:52px!important}@media (min-width:1024px){html[data-bbl-on] .bbl-main{padding-top:68px!important}}');
-    root.setAttribute('data-bbl-on', '1');
-    sweep(hidden);
-    var formRoot = slot.shadowRoot ? null : buildForm(slot, ctx, 'plain');
-    var go = function () { scrollToForm(slot); };
-    var top = buildTop(ctx, quick, true, go), dock = buildDock(ctx, quick, slot, go);
-    main.classList.add('bbl-main');
-    var snap = function () { main.style.marginTop = ''; var off = Math.round(main.getBoundingClientRect().top + window.scrollY); if (off) main.style.marginTop = -off + 'px'; };
-    snap();
-    live = { slot: slot, hosts: [top, dock], hidden: hidden, style: style, main: main, snap: snap, formRoot: formRoot };
-  }
-  function scanSlots() {
-    var slot = doc.querySelector('[data-bb-event-lead]');
-    if (live && (!slot || slot !== live.slot || !live.slot.isConnected)) { if (live.main) live.main.classList.remove('bbl-main'); unmountSlot(); }
-    if (slot && !live) mountSlot(slot);
+  /* ───────── Next.js sites (cn / tw / th / hk / vn): an event post is /events/<slug> ─────────
+     Nothing is added, moved or rewritten inside the part of the page that React owns. The bars and the form are
+     custom elements placed directly under <body> and the style sheet goes into <head>: React skips tags it does
+     not expect there when it attaches to the page (a <div> would be mistaken for one of the site's own). The post
+     itself (title, images) is only restyled, so its text and markup stay exactly as the server sent them. */
+  var NOFORM = { th: 'line' };                                  // Thailand: consultations run on LINE, so the page leads to LINE instead of a form
+  var NEXT_CSS =
+    'html[data-bbl-on] body>.banner-container,html[data-bbl-on] body>header.header,html[data-bbl-on] body>.full-menu,html[data-bbl-on] body>.menu-overlay,html[data-bbl-on] body>.mobile-header,html[data-bbl-on] body>.side-menu,html[data-bbl-on] body>.floating-banner,html[data-bbl-on] body>.custom-fixed-bottom-menu{display:none!important}' +
+    'html[data-bbl-on] .bb-page{padding-top:0!important;margin-top:var(--bbl-snap,0px)!important}' +
+    'html[data-bbl-on] main.bb-event-post{max-width:620px!important;margin:0 auto!important;padding:66px 0 0!important}' +
+    'html[data-bbl-on] main.bb-event-post>.bb-t-hero{display:block!important;min-height:0!important;margin:0!important;padding:0 16px 14px!important;text-align:left!important}' +
+    'html[data-bbl-on] main.bb-event-post .bb-event-post-board{margin:0!important}' +
+    'html[data-bbl-on] main.bb-event-post .bb-event-post-board a{display:inline-flex!important;align-items:center;min-height:28px;font-size:13px!important;font-weight:400!important;letter-spacing:0!important;color:#6b6b6b!important;text-decoration:none!important}' +
+    'html[data-bbl-on] main.bb-event-post .bb-event-post-board a::before{content:"";width:7px;height:7px;margin:0 7px 0 3px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}' +
+    'html[data-bbl-on] main.bb-event-post h1{display:block!important;margin:4px 0 0!important;padding:0!important;font-size:19px!important;line-height:1.35!important;font-weight:700!important;color:#212121!important;letter-spacing:-.01em!important;text-align:left!important;word-break:normal;overflow-wrap:anywhere}' +
+    'html[data-bbl-on] main.bb-event-post .bb-event-post-date,html[data-bbl-on] main.bb-event-post>.bb-event-post-nav{display:none!important}' +
+    'html[data-bbl-on] main.bb-event-post>figure.bb-t-imagefull{margin:0!important;padding:0!important;line-height:0}' +
+    'html[data-bbl-on] main.bb-event-post>figure.bb-t-imagefull img{display:block!important;width:100%!important;height:auto!important;border-radius:0!important}' +
+    'html[data-bbl-on] main.bb-event-post>section:not(.bb-t-hero){margin-top:0!important;margin-bottom:0!important}' +
+    '@media (min-width:640px) and (max-width:1023px){html[data-bbl-on] .bbl-form{max-width:620px;margin:0 auto}}' +
+    '@media (min-width:1024px){html[data-bbl-on]{--bbl-w:min(1060px,calc(100vw - 96px));--bbl-x:calc((100vw - var(--bbl-w))/2)}' +
+      'html[data-bbl-on] main.bb-event-post{max-width:none!important;width:calc(var(--bbl-w) - 440px)!important;margin:0 0 48px var(--bbl-x)!important;padding:92px 0 0!important}' +
+      'html[data-bbl-on] main.bb-event-post>.bb-t-hero{padding:2px 0 16px!important}html[data-bbl-on] main.bb-event-post h1{font-size:28px!important}' +
+      'html[data-bbl-on] main.bb-event-post>figure.bb-t-imagefull{margin:0 0 16px!important}html[data-bbl-on] main.bb-event-post>figure.bb-t-imagefull img{border-radius:14px!important}' +
+      'html[data-bbl-on] .bbl-form{position:fixed;top:92px;left:calc(var(--bbl-x) + var(--bbl-w) - 400px);width:400px;z-index:40}}';
+
+  function mountNext() {
+    var m = /^\/events\/([^\/]+)\/?$/.exec(location.pathname); if (!m) return false;
+    var main = doc.querySelector('main.bb-event-post'), page = main && main.closest('.bb-page'), h1 = main && main.querySelector('h1');
+    if (!h1 || !page || page.parentNode !== doc.body || !main.querySelector('img, .bb-t-code')) return false;
+    var lang = langOf(), mode = NOFORM[lang] || '';
+    TAGS = true;
+    var quick = quickLinks(), ctaLink = mode ? quick.filter(function (o) { return o.kind === mode; })[0] : null;
+    if (mode && !ctaLink) return false;                         // no such channel on this page: leave it as it is
+    var raw = h1.textContent.replace(/\s+/g, ' ').trim(), per = PERIOD.exec(raw);
+    var boardLink = main.querySelector('.bb-event-post-board a');
+    var logo = doc.querySelector('.mobile-header [class*="logo"] img, header.header [class*="logo"] img');
+    var id = m[1]; try { id = decodeURIComponent(id); } catch (e) { /* keep the raw segment */ }
+    var ctx = { lang: lang, id: id.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60), title: titleOf(raw, per), period: per ? per[1] + ' – ' + per[2] : '',
+      url: location.origin + location.pathname, logo: logo ? (logo.currentSrc || logo.src) : '', privacy: privacyHref(),
+      listHref: boardLink ? boardLink.getAttribute('href') : '/events', listLabel: (boardLink && boardLink.textContent.replace(/\s+/g, ' ').trim().slice(0, 30)) || '←' };
+    if (ctaLink) {                                              // wording of the site's own side button for that channel, e.g. "ปรึกษาผ่าน LINE"
+      var same = Array.prototype.filter.call(doc.querySelectorAll('.floating-banner a[href]'), function (a) { return a.getAttribute('href') === ctaLink.el.getAttribute('href'); })[0];
+      ctx.ctaKind = mode; ctx.ctaLabel = (same && same.textContent.replace(/\s+/g, ' ').trim().slice(0, 40)) || ctaLink.label;
+    }
+
+    var style = null, hosts = [], formHost = null, keep = null;
+    try {
+      style = addStyle(BASE_CSS + NEXT_CSS);
+      root.setAttribute('data-bbl-on', '1');
+      // the site keeps room above the page for its fixed header: close whatever is left of it
+      var snap = function () { root.style.setProperty('--bbl-snap', '0px'); var off = Math.round(page.getBoundingClientRect().top + window.scrollY); root.style.setProperty('--bbl-snap', (off ? -off : 0) + 'px'); };
+      snap();
+      formHost = mk('bbl-form'); doc.body.insertBefore(formHost, page.nextSibling);
+      var go;
+      if (ctaLink) { go = function () { press(ctaLink); }; buildContact(formHost, ctx, quick, go); }
+      else { go = function () { scrollToForm(formHost); }; buildForm(formHost, ctx, 'side'); }
+      hosts = [formHost, buildTop(ctx, quick, !!ctaLink, go), buildDock(ctx, quick, formHost, go)];
+      // wide screens: the form is fixed beside the post; lift it when the site footer comes up so the two never overlap
+      var footer = doc.querySelector('footer.bb-site-footer'), tick = 0;
+      var clamp = function () {
+        tick = 0;
+        if (!footer || window.innerWidth < 1024) { formHost.style.transform = ''; return; }
+        var over = 92 + formHost.offsetHeight + 24 - footer.getBoundingClientRect().top;
+        formHost.style.transform = over > 0 ? 'translateY(' + -Math.round(over) + 'px)' : '';
+      };
+      window.addEventListener('scroll', function () { if (!tick) tick = window.requestAnimationFrame(clamp); }, { passive: true });
+      var settle = function () { snap(); clamp(); };
+      window.addEventListener('resize', settle); window.addEventListener('load', settle);
+      if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', settle);
+      // if the site rebuilds <html> (it drops attributes it does not know), put the marker back
+      if ('MutationObserver' in window) {
+        keep = new MutationObserver(function () {
+          if (!root.hasAttribute('data-bbl-on')) root.setAttribute('data-bbl-on', '1');
+          if (!root.style.getPropertyValue('--bbl-snap')) snap();
+        });
+        keep.observe(root, { attributes: true, attributeFilter: ['data-bbl-on', 'style'] });
+      }
+      return true;
+    } catch (e) {                                               // anything unexpected: give the page back untouched
+      if (keep) keep.disconnect();
+      hosts.concat(formHost ? [formHost] : []).forEach(function (h) { if (h && h.__stop) h.__stop(); if (h && h.parentNode) h.parentNode.removeChild(h); });
+      if (style && style.parentNode) style.parentNode.removeChild(style);
+      root.removeAttribute('data-bbl-on'); root.style.removeProperty('--bbl-snap');
+      return false;
+    }
   }
 
   function start() {
     var done = false;
-    try { done = mountImweb(); } catch (e) { done = false; }
+    try { done = mountImweb() || mountNext(); } catch (e) { done = false; }
+    if (done) window.__bbEventLanding.on = true;
     reveal();
-    if (done || doc.readyState === 'loading') return;           // early pass on a page that is not an event post: wait for the full page
-    if (doc.querySelector('.widget.board')) return;            // an Imweb page that is not an event post: nothing to do
-    var timer = 0, kick = function () { clearTimeout(timer); timer = setTimeout(function () { try { scanSlots(); } catch (e) { /* leave the page as it is */ } }, 80); };
-    kick();
-    if ('MutationObserver' in window) new MutationObserver(kick).observe(doc.body, { childList: true, subtree: true });
-    window.addEventListener('resize', function () { if (live) { sweep(live.hidden); live.snap(); } });
   }
-  /* Run as soon as the post block has been parsed (its section has a next sibling), not at the end of the page:
-     the visitor should not see the old header first. DOMContentLoaded is the fallback. */
+  /* Run as soon as the post has been parsed, not at the end of the page: the visitor should not see the old header
+     first. Imweb: the board section has a next sibling. Next.js: the site's bottom menu (source of the contact
+     buttons) is in. DOMContentLoaded is the fallback. */
   var started = false, once = function () { if (started) return; started = true; start(); };
   if (doc.readyState !== 'loading') once();
   else {
@@ -345,6 +431,8 @@
       if (started) return;
       var v = doc.querySelector('.widget.board .board_view'), sec = v && v.closest('.section_wrap');
       if (sec && sec.nextElementSibling) return once();
+      var menu = doc.querySelector('main.bb-event-post') && doc.querySelector('body>.custom-fixed-bottom-menu');
+      if (menu && menu.nextElementSibling) return once();
       window.requestAnimationFrame(poll);
     })();
   }
