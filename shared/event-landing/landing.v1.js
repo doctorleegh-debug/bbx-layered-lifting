@@ -212,12 +212,8 @@
     wire(r, quick);
     r.querySelector('.cta').addEventListener('click', function (e) { e.preventDefault(); onCta(); });
     var io = null;
-    var chatAside = function (on) {
-      doc.querySelectorAll('bb-home-chat').forEach(function (w) {
-        var open = w.shadowRoot && w.shadowRoot.querySelector('.is-open');
-        w.style.visibility = on && !open && window.innerWidth < 1024 ? 'hidden' : '';
-      });
-    };
+    // phone widths: while the form is on screen the live-chat widget's closed button steps aside (rule in BASE_CSS); its open window stays
+    var chatAside = function (on) { root.toggleAttribute('data-bbl-form-visible', !!on); };
     if ('IntersectionObserver' in window) { io = new IntersectionObserver(function (en) { dock.classList.toggle('off', en[0].isIntersecting); chatAside(en[0].isIntersecting); }, { rootMargin: '-25% 0px -25% 0px' }); io.observe(formHost); }
     host.__stop = function () { if (io) io.disconnect(); chatAside(false); };
     return host;
@@ -245,7 +241,8 @@
     if (!TAGS) { doc.head.appendChild(s); return s; }
     var holder = mk('bbl-css'); holder.hidden = true; holder.appendChild(s); doc.body.appendChild(holder); return holder;
   }
-  var BASE_CSS = 'html[data-bbl-on] .bbl-hide{display:none!important}@media (max-width:1023px){html[data-bbl-on] body{padding-bottom:64px}}';
+  var BASE_CSS = '@media (max-width:1023.98px){html[data-bbl-on][data-bbl-form-visible] bb-home-chat:not([data-open]){visibility:hidden!important}}' +
+    'html[data-bbl-on] .bbl-hide{display:none!important}@media (max-width:1023px){html[data-bbl-on] body{padding-bottom:64px}}';
 
   /* ───────── Imweb: read the post view of the event board ───────── */
   function mountImweb() {
