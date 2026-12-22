@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>Beauty Blossom — event landing mock-up page</title>
+<!--
+  One event post rebuilt with the same page structure the live sites send (Imweb board view for en / jp,
+  Next.js event post for tw / hk / cn / th / vn), using the live post's own title, posters and contact buttons.
+  ?c=<country>&v=current  runs the script that is live today (landing.current.js, unchanged file)
+  ?c=<country>&v=after    runs the GDN variant (landing.gdn.js)
+  Nothing is sent anywhere: the request, analytics and outside links are caught on this page and shown instead.
+-->
+<style>
+  html,body{margin:0;padding:0}
+  body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans",sans-serif;color:#363636;background:#fff;-webkit-text-size-adjust:100%}
+  img{max-width:100%}
+  /* stand-ins for the parts of the site the landing script hides or leaves alone */
+  .bbm-sitehead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;height:82px;background:#f3f3f3;border-bottom:1px solid #ddd;color:#888;font-size:13px}
+  .bbm-sitehead a{color:#555;margin-left:14px}
+  .bbm-foot{padding:36px 20px 44px;background:#2b2b2b;color:#bdbdbd;font-size:13px;line-height:1.7}
+  .bbm-foot b{display:block;margin-bottom:8px;color:#fff;font-size:15px;letter-spacing:.08em}
+  .bbm-foot a{color:#e3e3e3}
+  .bbm-foot i{display:inline-block;margin-top:10px;padding:2px 8px;border:1px dashed #777;border-radius:6px;font-style:normal;font-size:12px;color:#aaa}
+  .custom-fixed-bottom-menu{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;height:58px;background:#fff;border-top:1px solid #ddd}
+  .custom-fixed-bottom-menu a{flex:1;display:grid;place-items:center;font-size:12px;color:#444;text-decoration:none}
+  .floating-banner{position:fixed;right:10px;top:40%;z-index:30;display:flex;flex-direction:column;gap:6px;width:64px}
+  .floating-banner a{display:grid;place-items:center;min-height:44px;padding:4px;border-radius:10px;background:#fff;border:1px solid #ddd;font-size:11px;color:#444;text-decoration:none;text-align:center}
+  /* Imweb board view, bare */
+  .widget.board{margin-top:7.5px}@media (min-width:1024px){.widget.board{margin-top:15px}}
+  .board_view h1.view_tit{margin:0;font-size:22px}
+  .board_summary{padding:8px 16px;color:#999;font-size:12px}
+  .board_txt_area p{margin:0}
+  /* Next.js event post, bare */
+  .bb-page{padding-top:120px}
+  main.bb-event-post{max-width:760px;margin:0 auto}
+  main.bb-event-post .bb-t-hero{padding:24px 16px;text-align:center}
+  main.bb-event-post figure{margin:0 0 12px}
+  .bb-event-post-nav{padding:16px;color:#999;font-size:12px}
+  /* notes of this mock-up */
+  .bbm-toast{position:fixed;left:50%;top:64px;z-index:2147483600;transform:translateX(-50%);max-width:min(340px,calc(100vw - 24px));padding:9px 14px;border-radius:12px;background:rgba(33,33,33,.94);color:#fff;font-size:13px;line-height:1.45;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .2s;pointer-events:none}
+  .bbm-toast.on{opacity:1}
+  .bbm-toast b{color:#ffd0cd;font-weight:600}
+</style>
+</head>
+<body>
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var P = new URLSearchParams(location.search);
+  var c = (P.get('c') || 'hk').toLowerCase(), v = P.get('v') === 'current' ? 'current' : 'after';
+  var D = window.BBM_DATA[c] || window.BBM_DATA.hk;
+  var base = new URL('.', location.href).href;            // where this mock-up lives, before the address is changed below
+  var doc = document, body = doc.body;
+  doc.documentElement.lang = D.lang;
+  var tell = function (m) { m.bbm = 1; m.c = D.c; m.v = v; try { parent.postMessage(m, '*'); } catch (e) { /* opened on its own */ } };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); };
+  var el = function (html) { var t = doc.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+
+  /* ── the page, in the structure the live site sends ── */
+  var links = function (list) { return list.map(function (a) { return '<a href="' + esc(a.href) + '">' + esc(a.text) + '</a>'; }).join(''); };
+  var foot = '<b>BEAUTY BLOSSOM</b>사이트 하단 정보(상호 · 주소 · 대표번호 등)는 지금 그대로 둡니다.<br>' +
+    (D.privacy ? '<a href="' + esc(D.privacy) + '">' + ({ en: 'Privacy Policy', 'zh-HK': '私隱政策', 'zh-CN': '隐私政策', vi: 'Chính sách bảo mật' }[D.lang] || 'Privacy Policy') + '</a><br>' : '') + '<i>목업 표시: 실제 하단 대신 자리만 잡아 둔 칸</i>';
+  var posters = D.imgs.map(function (src, i) { return '<img src="' + esc(src) + '" alt=""' + (i > 1 ? ' loading="lazy"' : '') + ' width="1080" height="1350" style="height:auto">'; });
+  if (D.platform === 'imweb') {
+    body.appendChild(el('<div class="section_wrap bbm-sitehead"><span class="mobile-logo"><img src="' + esc(D.logo) + '" alt="Beauty Blossom" style="height:16px"></span><span>사이트 원래 머리글' + (D.back ? '<a href="' + esc(D.back.href) + '">' + esc(D.back.text) + '</a>' : '') + '</span></div>'));
+    body.appendChild(el('<div class="section_wrap"><div class="inside"><div class="doz_row"><div class="col-dz col-dz-12"><div class="widget board _list_wrap"><div class="board_view">' +
+      '<div class="board-title holder header"><h1 class="view_tit">' + esc(D.title) + '</h1></div><div class="board_summary">Beauty Blossom · 2026.12.01</div>' +
+      '<div class="board_txt_area"><div class="margin-top-xxl _comment_body_1">' + posters.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div></div><div class="comment_section"></div>' +
+      '</div></div></div></div></div></div>'));
+    body.appendChild(el('<div class="section_wrap bbm-foot">' + foot + '</div>'));
+  } else {
+    body.appendChild(el('<header class="header bbm-sitehead"><span class="logo"><img src="' + esc(D.logo) + '" alt="Beauty Blossom" style="height:16px"></span><span>사이트 원래 머리글</span></header>'));
+    body.appendChild(el('<div class="mobile-header" hidden><span class="mobile-logo"><img src="' + esc(D.logo) + '" alt="Beauty Blossom"></span></div>'));
+    body.appendChild(el('<div class="bb-page"><main class="bb-event-post"><section class="bb-t-hero">' + (D.back ? '<p class="bb-event-post-board"><a href="' + esc(D.back.href) + '">' + esc(D.back.text) + '</a></p>' : '') +
+      '<h1>' + esc(D.title) + '</h1><p class="bb-event-post-date">2026.12.01</p></section>' + posters.map(function (p) { return '<figure class="bb-t-imagefull">' + p + '</figure>'; }).join('') +
+      '<nav class="bb-event-post-nav">이전 글 · 다음 글</nav></main></div>'));
+    body.appendChild(el('<footer class="bb-site-footer bbm-foot">' + foot + '</footer>'));
+    body.appendChild(el('<div class="floating-banner">' + links(D.floating.filter(function (a) { return a.href !== '#'; })) + '</div>'));
+  }
+  body.appendChild(el('<div class="custom-fixed-bottom-menu">' + links(D.quick) + '</div>'));
+
+  /* ── the live-chat button of the site, as a stand-in with the same outer contract (element name, first button opens it, data-open while open) ── */
+  var CHAT = { en: ['Live chat', 'Hello! Ask us anything about this event.', 'Type a message'], jp: ['チャット相談', 'こんにちは。イベントについてお気軽にご質問ください。', 'メッセージを入力'], tw: ['即時諮詢', '您好！歡迎詢問本次活動內容。', '輸入訊息'], hk: ['即時對話', '您好！歡迎查詢今次活動內容。', '輸入訊息'], cn: ['在线咨询', '您好！欢迎咨询本次活动内容。', '输入消息'], th: ['แชตสด', 'สวัสดีค่ะ สอบถามรายละเอียดกิจกรรมได้เลยค่ะ', 'พิมพ์ข้อความ'], vn: ['Chat trực tiếp', 'Xin chào! Bạn cần tư vấn gì về ưu đãi này?', 'Nhập tin nhắn'] }[D.c];
+  var chat = doc.createElement('bb-home-chat'), cr = chat.attachShadow({ mode: 'open' });
+  cr.innerHTML = '<style>:host{position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:2147482980;font-family:inherit}' +
+    'button{font:inherit;cursor:pointer}.launch{display:grid;place-items:center;width:54px;height:54px;border:0;border-radius:50%;background:#ad1e56;color:#fff;box-shadow:0 8px 22px rgba(173,30,86,.35)}.launch svg{width:26px;height:26px}' +
+    '.panel{display:none;flex-direction:column;position:fixed;right:10px;bottom:74px;width:min(360px,calc(100vw - 20px));height:min(500px,calc(100vh - 150px));border-radius:18px;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden}' +
+    ':host([data-open]) .panel{display:flex}:host([data-open]) .launch{display:none}' +
+    '.head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#ad1e56;color:#fff;font-weight:700;font-size:15px}.head button{border:0;background:none;color:#fff;font-size:20px;line-height:1}' +
+    '.body{flex:1;overflow:auto;padding:14px;background:#faf6f6;font-size:14px;line-height:1.5}.b{max-width:82%;margin:0 0 8px;padding:9px 12px;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06)}.b.me{margin-left:auto;background:#ad1e56;color:#fff}' +
+    '.note{margin:10px 0 0;padding:8px 10px;border:1px dashed #d7b9c3;border-radius:10px;font-size:12px;color:#7a5a64;word-break:break-all}.note b{display:block;color:#ad1e56}' +
+    '.send{display:flex;gap:8px;padding:10px;border-top:1px solid #eee}.send input{flex:1;min-width:0;height:42px;padding:0 12px;border:1px solid #d5d5d5;border-radius:999px;font:inherit;font-size:15px}.send button{height:42px;padding:0 16px;border:0;border-radius:999px;background:#212121;color:#fff;font-weight:700}' +
+    '@media (min-width:1024px){:host{right:24px;bottom:24px}.panel{right:24px;bottom:24px}}</style>' +
+    '<button class="launch" type="button" aria-label="' + esc(CHAT[0]) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c4.7 0 8.5 3 8.5 6.8s-3.8 6.8-8.5 6.8c-.7 0-1.4-.1-2-.2L6 20.5l.8-3.600c-2-1.200-3.300-3.200-3.300-5.600 0-3.800 3.800-6.800 8.500-6.800z"/></svg></button>' +
+    '<div class="panel" role="dialog" aria-label="' + esc(CHAT[0]) + '"><div class="head"><span>Beauty Blossom · ' + esc(CHAT[0]) + '</span><button type="button" class="x" aria-label="Close">×</button></div>' +
+    '<div class="body"><p class="b">' + esc(CHAT[1]) + '</p><p class="note"></p></div><form class="send"><input type="text" placeholder="' + esc(CHAT[2]) + '" maxlength="200"><button type="submit">↑</button></form></div>';
+  body.appendChild(chat);
+  var chatNote = cr.querySelector('.note');
+  var openChatPanel = function () {
+    chat.setAttribute('data-open', '');
+    var dock = doc.querySelector('.bbl-dock'), a = dock && dock.shadowRoot && dock.shadowRoot.querySelector('a.chat');
+    chatNote.innerHTML = '<b>목업 안내</b>실제 사이트에서는 이 자리에 실시간 상담 창(chat.beautyblossom.kr 위젯)이 열립니다.' + (a ? '<br>새 창으로 열 때의 주소(광고 값 포함): ' + esc(a.href) : '');
+    tell({ kind: 'chat', href: a ? a.href : '' });
+  };
+  cr.querySelector('.launch').addEventListener('click', openChatPanel);
+  cr.querySelector('.x').addEventListener('click', function () { chat.removeAttribute('data-open'); });
+  cr.querySelector('.send').addEventListener('submit', function (e) {
+    e.preventDefault(); var i = cr.querySelector('.send input'), t = i.value.trim(); if (!t) return; i.value = '';
+    var me = doc.createElement('p'); me.className = 'b me'; me.textContent = t; cr.querySelector('.body').insertBefore(me, chatNote);
+    var r = doc.createElement('p'); r.className = 'b'; r.textContent = '(목업) 실제로는 이 메시지가 상담원에게 전달됩니다. 여기서는 보내지 않습니다.'; cr.querySelector('.body').insertBefore(r, chatNote);
+  });
+
+  /* ── nothing leaves this page: the request, analytics and outside links are shown instead ── */
+  var toastEl = el('<div class="bbm-toast" role="status"></div>'), toastTimer = 0; body.appendChild(toastEl);
+  var toast = function (html) { toastEl.innerHTML = html; toastEl.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2600); };
+  var realFetch = window.fetch;
+  window.fetch = function (u, o) {
+    if (String(u).indexOf('/api/lead') < 0) return realFetch.apply(this, arguments);
+    var sent = {}; try { sent = JSON.parse(o.body); } catch (e) { /* shown as empty */ }
+    tell({ kind: 'submit', payload: sent });
+    return new Promise(function (ok) { setTimeout(function () { ok(new Response('{"ok":true}', { status: 200, headers: { 'Content-Type': 'application/json' } })); }, 700); });
+  };
+  window.gtag = function () { tell({ kind: 'gtag', args: Array.prototype.slice.call(arguments) }); };
+  var lastNote = 0;
+  window.addEventListener('click', function (e) {
+    var a = e.composedPath().filter(function (n) { return n && n.tagName === 'A' && n.hasAttribute('href'); })[0]; if (!a) return;
+    var href = a.getAttribute('href'); if (href === '#') return;                      // in-page buttons of the landing script
+    if (/chat\.beautyblossom\.kr/.test(href)) return;                                 // the variant opens the chat window above
+    e.preventDefault();
+    var kind = /^tel:/i.test(href) ? '전화 걸기' : /wa\.me|whatsapp/i.test(href) ? 'WhatsApp 대화창' : /line\.me|lin\.ee/i.test(href) ? 'LINE 대화창' : /zalo/i.test(href) ? 'Zalo 대화창' : /^#wechat|weixin/i.test(href) ? '위챗 QR 창' : /privacy|policy/i.test(href) ? '개인정보 처리방침(새 창)' : '';
+    if (Date.now() - lastNote < 250) return; lastNote = Date.now();
+    toast(kind ? '실제 사이트에서는 <b>' + kind + '</b>이 열립니다' : '이 링크는 랜딩을 벗어납니다 → <b>' + esc(href.slice(0, 60)) + '</b>');
+    tell({ kind: 'click', label: (a.textContent || a.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 40), href: href, what: kind, leave: !kind });
+  }, true);
+
+  /* ── the address the visitor arrives with: the post's own address plus the ad parameters ── */
+  var ad = 'utm_source=google&utm_medium=display&utm_campaign=gdn_' + D.c + '_lifting&gclid=TEST-GCLID-' + D.short + '-0001';
+  try { history.replaceState(null, '', D.path + '?' + (D.query ? D.query + '&' : '') + ad); } catch (e) { /* file:// preview: the script will not start */ }
+
+  var s = doc.createElement('script'); s.src = base + (v === 'current' ? 'landing.current.js' : 'landing.gdn.js');
+  s.onload = function () {
+    tell({ kind: 'ready', on: !!(window.__bbEventLanding && window.__bbEventLanding.on), address: location.pathname + location.search });
+    // Imweb moves the page to the board by itself when the address carries t=board (measured on the live en / jp posts: 45px on phones, 92px on desktop, about 1.7s after loading)
+    if (D.platform === 'imweb' && /(^|&)t=board(&|$)/.test(D.query)) {
+      var touched = false; ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (n) { window.addEventListener(n, function () { touched = true; }, { passive: true, once: true }); });
+      setTimeout(function () { if (!touched) window.scrollTo(0, window.innerWidth >= 1024 ? 92 : 45); }, 1700);
+    }
+  };
+  body.appendChild(s);
+})();
+</script>
+</body>
+</html>

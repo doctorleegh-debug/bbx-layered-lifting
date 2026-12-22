@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>해외 GDN 이벤트 랜딩 — 변형 목업 | Beauty Blossom</title>
+<style>
+  :root{--ink:#212121;--muted:#6b6b6b;--line:#e3e3e3;--bg:#f4f2f1;--tint:#fbeceb;--deep:#a8524e;--ok:#1f7a4d;--warn:#b4541a}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#363636;background:var(--bg);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+  .bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line)}
+  .ttl{margin-right:auto;min-width:0}
+  .ttl b{display:block;font-size:16px;color:var(--ink);letter-spacing:-.01em}
+  .ttl span{font-size:12.5px;color:var(--muted)}
+  .seg{display:inline-flex;padding:3px;border-radius:999px;background:#eeecea}
+  .seg button{min-height:36px;padding:0 13px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:600;color:#555;white-space:nowrap}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .seg.cmp button[aria-pressed="true"]{background:var(--deep)}
+  .again{min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13.5px;color:#444}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px;align-items:start;padding:20px;max-width:1720px;margin:0 auto}
+  .stage{min-width:0}
+  .what{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;font-size:14px}
+  .what b{font-size:15px;color:var(--ink)}
+  .what .tag{padding:2px 9px;border-radius:999px;background:var(--tint);color:var(--deep);font-size:12.5px;font-weight:700}
+  .what .tag.now{background:#e9e9e9;color:#444}
+  .what a{color:var(--muted);font-size:13px}
+  .frame{position:relative;margin:0 auto;background:#fff;box-shadow:0 14px 40px rgba(33,33,33,.14)}
+  .frame.m{width:402px;padding:6px;border-radius:34px;background:#1d1d1f}
+  .frame.m iframe{display:block;width:390px;height:min(780px,calc(100vh - 190px));min-height:520px;border:0;border-radius:28px;background:#fff}
+  .frame.pc{border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+  .frame.pc .chrome{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#ebebeb;border-bottom:1px solid var(--line);font-size:12px;color:#777;overflow:hidden;white-space:nowrap}
+  .frame.pc .chrome i{flex:none;width:9px;height:9px;border-radius:50%;background:#cfcfcf}
+  .frame.pc .chrome span{margin-left:8px;overflow:hidden;text-overflow:ellipsis}
+  .frame.pc .clip{overflow:hidden}
+  .frame.pc iframe{display:block;width:1366px;height:800px;border:0;transform-origin:0 0;background:#fff}
+  .panel{position:sticky;top:72px;max-height:calc(100vh - 92px);display:flex;flex-direction:column;border-radius:16px;background:#fff;border:1px solid var(--line);overflow:hidden}
+  .tabs{display:flex;border-bottom:1px solid var(--line);background:#faf9f8}
+  .tabs button{flex:1;min-height:44px;padding:0 6px;border:0;border-bottom:2px solid transparent;background:none;font-size:13.5px;font-weight:600;color:#666}
+  .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink);background:#fff}
+  .tabs button em{font-style:normal;margin-left:4px;padding:0 6px;border-radius:999px;background:var(--deep);color:#fff;font-size:11.5px}
+  .pane{overflow:auto;padding:16px 18px 20px;font-size:14px}
+  .pane[hidden]{display:none}
+  .pane h3{margin:18px 0 6px;font-size:14.5px;color:var(--ink)}
+  .pane h3:first-child{margin-top:0}
+  .pane p{margin:0 0 8px}
+  .pane ul{margin:0 0 8px;padding-left:18px}
+  .pane li{margin:0 0 4px}
+  .pane small,.pane .dim{color:var(--muted);font-size:12.5px}
+  .chg{margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+  .chg b{display:block;margin-bottom:4px;color:var(--ink)}
+  .chg dl{display:grid;grid-template-columns:58px 1fr;gap:3px 8px;margin:0;font-size:13.5px}
+  .chg dt{color:var(--muted)}
+  .chg dd{margin:0}
+  .chg dd.new{color:var(--ink);font-weight:600}
+  table{width:100%;border-collapse:collapse;margin:0 0 10px;font-size:13.5px}
+  th,td{padding:6px 8px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+  th{font-weight:600;color:var(--muted);font-size:12.5px;white-space:nowrap}
+  td code{font-size:12px;word-break:normal;white-space:nowrap}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;color:var(--ink)}
+  .big{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;padding:12px 14px;border-radius:12px;background:#fff6ec;color:var(--warn)}
+  .big b{flex:none;font-size:26px;line-height:1;white-space:nowrap;color:var(--warn)}
+  .ok{color:var(--ok);font-weight:600}
+  .no{padding:10px 12px;border-radius:10px;background:#f6f6f6;font-size:13px}
+  code{padding:1px 5px;border-radius:5px;background:#f1efee;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;word-break:break-all}
+  .log{margin:0;padding:0;list-style:none}
+  .log li{margin:0 0 8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px}
+  .log li b{color:var(--ink)}
+  .log .k{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:#eee;font-size:11.5px;font-weight:700;color:#444}
+  .log .k.s{background:#e3f3ea;color:var(--ok)}.log .k.g{background:#e6eefb;color:#2456a6}.log .k.x{background:#fdeadf;color:var(--warn)}
+  .log dl{display:grid;grid-template-columns:104px 1fr;gap:2px 8px;margin:6px 0 0}
+  .log dt{color:var(--muted)}.log dd{margin:0;word-break:break-all}
+  .log dd.hi{font-weight:700;color:var(--ink);background:#fff6ec}
+  .empty{color:var(--muted);font-size:13px}
+  @media (max-width:1180px){main{grid-template-columns:1fr}.panel{position:static;max-height:none}}
+  @media (max-width:520px){.bar{padding:10px 12px}main{padding:12px}.frame.m{width:100%;max-width:402px}.frame.m iframe{width:100%}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="ttl"><b>해외 GDN 이벤트 랜딩 — 변형 목업</b><span>운영 사이트에는 반영하지 않았습니다 · 2026-12-22 기준</span></div>
+  <div class="seg" id="segC" role="group" aria-label="국가"></div>
+  <div class="seg" id="segD" role="group" aria-label="화면"><button data-d="pc">PC</button><button data-d="m">모바일 390</button></div>
+  <div class="seg cmp" id="segV" role="group" aria-label="비교"><button data-v="current">현재 화면</button><button data-v="after">변형 후</button></div>
+  <button class="again" id="again" type="button">처음부터 다시</button>
+</header>
+<main>
+  <section class="stage">
+    <p class="what"><b id="wName"></b><span class="tag" id="wTag"></span><span id="wNote"></span><a id="wLive" target="_blank" rel="noopener">지금 운영 중인 글 열기 ↗</a></p>
+    <div class="frame" id="frame"></div>
+  </section>
+  <aside class="panel" aria-label="점검 패널">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="chg" aria-selected="true">달라지는 점</button>
+      <button role="tab" data-t="drug" aria-selected="false">약물 용어</button>
+      <button role="tab" data-t="log" aria-selected="false">추적·전송<em id="logN" hidden>0</em></button>
+      <button role="tab" data-t="how" aria-selected="false">반영할 곳</button>
+    </div>
+    <div class="pane" id="p-chg"></div>
+    <div class="pane" id="p-drug" hidden></div>
+    <div class="pane" id="p-log" hidden></div>
+    <div class="pane" id="p-how" hidden></div>
+  </aside>
+</main>
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.BBM_DATA, ORDER = ['en', 'jp', 'tw', 'hk', 'cn', 'th', 'vn'];
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var h = new URLSearchParams(location.hash.slice(1));
+  var st = { c: ORDER.indexOf(h.get('c')) >= 0 ? h.get('c') : 'hk', d: h.get('d') === 'pc' ? 'pc' : (h.get('d') === 'm' ? 'm' : (innerWidth >= 1100 ? 'pc' : 'm')), v: h.get('v') === 'current' ? 'current' : 'after' };
+  var log = [], MSG = { whatsapp: 'WhatsApp', line: 'LINE', wechat: '위챗', zalo: 'Zalo' }, PRIMARY = { en: 'whatsapp', jp: 'line', tw: 'line', hk: 'whatsapp', cn: 'wechat', th: 'line', vn: 'zalo' };
+
+  $('segC').innerHTML = ORDER.map(function (c) { return '<button data-c="' + c + '" title="' + D[c].label + '">' + D[c].short + '</button>'; }).join('');
+
+  function frame() {
+    var d = D[st.c], src = 'page.html?c=' + st.c + '&v=' + st.v + '&_=' + Date.now(), f = $('frame');
+    f.className = 'frame ' + st.d;
+    f.innerHTML = st.d === 'm' ? '<iframe title="랜딩 미리보기" src="' + src + '"></iframe>'
+      : '<div class="chrome"><i></i><i></i><i></i><span id="addr">https://' + esc(d.host + d.path) + '</span></div><div class="clip"><iframe title="랜딩 미리보기" src="' + src + '"></iframe></div>';
+    fit();
+  }
+  function fit() {
+    if (st.d !== 'pc') return; var f = $('frame'), i = f.querySelector('iframe'), clip = f.querySelector('.clip'); if (!i) return;
+    var s = Math.min(1, f.clientWidth / 1366); i.style.transform = 'scale(' + s + ')'; clip.style.height = Math.round(800 * s) + 'px';
+  }
+  window.addEventListener('resize', fit);
+
+  function head() {
+    var d = D[st.c];
+    $('wName').textContent = d.label + ' · ' + (d.platform === 'imweb' ? '아임웹' : 'Next.js') + ' 사이트';
+    $('wTag').textContent = st.v === 'after' ? '변형 후' : '현재 화면'; $('wTag').className = 'tag' + (st.v === 'after' ? '' : ' now');
+    $('wNote').textContent = st.v === 'after' ? '체크 · 신청 · 채팅 버튼을 직접 눌러 보세요 (실제로 보내지는 않습니다)' : '지금 운영 중인 스크립트 파일을 그대로, 같은 글과 포스터에 실행한 화면입니다';
+    $('wLive').href = d.live;
+    document.querySelectorAll('#segC button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.c === st.c)); });
+    document.querySelectorAll('#segD button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.d === st.d)); });
+    document.querySelectorAll('#segV button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === st.v)); });
+    history.replaceState(null, '', '#c=' + st.c + '&d=' + st.d + '&v=' + st.v);
+  }
+
+  /* ── 달라지는 점 ── */
+  function paneChg() {
+    var d = D[st.c], msg = MSG[PRIMARY[st.c]], imweb = d.platform === 'imweb';
+    var nowTop = d.quick.filter(function (q) { return /^tel:|wa\.me|line\.me|lin\.ee|zalo|#wechat/i.test(q.href); }).map(function (q) { return q.text; }).filter(function (t, i, a) { return a.indexOf(t) === i; }).join(' · ');
+    var item = function (t, now, after) { return '<div class="chg"><b>' + t + '</b><dl><dt>지금</dt><dd>' + now + '</dd><dt>변형 후</dt><dd class="new">' + after + '</dd></dl></div>'; };
+    $('p-chg').innerHTML =
+      item('1. 상단 바 — 나가는 링크 없애기', '로고(누르면 홈으로) · «' + esc(d.back ? d.back.text : '목록') + '» 목록 링크 · ' + esc(nowTop) + '. 제목 위에도 목록으로 가는 링크가 있습니다.', '로고(링크 없음) + 이벤트 이름 + ' + msg + ' 버튼 하나. 목록 링크는 두 곳 모두 없앱니다. 휴대폰에서는 처음엔 로고, 제목이 지나가면 이벤트 이름으로 바뀝니다.') +
+      (imweb ? item('2. 제목이 상단 바에 가려지는 문제', '주소에 <code>&amp;t=board</code> 가 붙어 있으면 아임웹이 열린 지 약 1.7초 뒤 스스로 화면을 내립니다(휴대폰 45px · PC 92px, 운영 글에서 잰 값). 그래서 PC 에서는 제목 윗부분 15px 이 바에 가려지고, 목록 링크는 바 뒤로 들어갑니다.', '그 한 번의 움직임을 되돌려 제목이 바 아래에 온전히 보입니다. 손님이 먼저 스크롤했으면 건드리지 않습니다. 광고 주소에서 <code>&amp;t=board</code> 를 빼도 같은 결과입니다.')
+             : item('2. 제목 가림', '이 사이트는 가려지지 않습니다(영어 · 일본 사이트에서만 생기는 문제).', '변화 없음. 제목 위 목록 링크만 없어집니다.')) +
+      item('3. 관심 시술 고르기 + 연락처', (d.formNow === 'form' ? '이름 · 연락처' + (st.c === 'jp' || st.c === 'tw' ? ' · LINE ID' : st.c === 'cn' ? ' · 위챗 ID' : '') + ' · 방문 시기 · 동의만 받습니다.' : '폼 없이 LINE 버튼과 전화번호만 있습니다(12월에 정한 방식).'), '연락처 칸 위에 시술 7개를 여러 개 고를 수 있는 칸이 생깁니다. 고른 이름은 신청 내용에 함께 저장됩니다(지금 접수 서버가 이미 받는 «items» 칸). 포스터 이미지는 그대로입니다.' + (d.formNow === 'form' ? '' : ' <span class="dim">태국은 요청대로 폼을 넣어 본 것입니다 — LINE 중심을 유지할지 정해 주세요.</span>')) +
+      item('4. 휴대폰 동선', '아래쪽 고정 줄: ' + esc(d.quick.filter(function (q) { return /^tel:|wa\.me|line\.me|lin\.ee|zalo|#wechat/i.test(q.href); }).map(function (q) { return q.text; }).filter(function (t, i, a) { return a.indexOf(t) === i; }).join(' · ')) + ' 아이콘 + 신청 버튼. 폼은 포스터를 거의 다 내려야 나옵니다.', '첫 포스터 바로 아래에 «시술 고르고 상담» 줄이 생기고, 아래쪽 고정 줄은 [연락처 남기기] [실시간 채팅] 두 버튼입니다. ' + msg + ' 는 상단 바에 항상 있습니다.') +
+      item('5. 구글 광고 값 유지', 'utm 값과 fbclid 만 신청 내용에 들어갑니다. gclid 는 버려집니다.', 'gclid · gbraid · wbraid 를 신청 내용과 채팅 주소에 함께 넣습니다. 신청이 끝나면 GA4 <code>lead_submit</code> 이 지금처럼 한 번 나갑니다. «추적·전송» 탭에서 바로 확인할 수 있습니다.') +
+      '<p class="dim">시술 이름 · 버튼 문구의 ' + d.label + ' 번역은 초안입니다. 각 언어 담당자 확인이 필요합니다.</p>';
+  }
+
+  /* ── 약물 용어 ── */
+  function paneDrug() {
+    var d = D[st.c], g = d.drug, imweb = d.platform === 'imweb';
+    var words = Object.keys(g.words).sort(function (a, b) { return g.words[b] - g.words[a]; });
+    var kw = (g.keywordsText.match(/[^,]*(botox|sculptra|ボトックス|スカルプトラ|exosome)[^,]*/gi) || []).map(function (s) { return s.trim(); });
+    var rows = [];
+    if (imweb) {
+      rows.push(['검색 키워드 칸(meta keywords)', g.keywords, kw.length ? '«' + kw.map(esc).join('», «') + '»' : '']);
+      rows.push(['접힌 전체 메뉴 <code>#bbFullMenu</code>', g.boxes['#bbFullMenu'] || 0, '화면에는 안 보이지만 원문에 있음']);
+      rows.push(['접힌 옆 메뉴 <code>#bbSideMenu</code>', g.boxes['#bbSideMenu'] || 0, '']);
+      rows.push(['휴대폰 메뉴 <code>#mobile_slide_menu_wrap</code>', g.boxes['#mobile_slide_menu_wrap'] || 0, '']);
+      rows.push(['페이지 안 스크립트', g.inline, '그중 시술 검색 목록(treatmentList) ' + g.treatmentList + '번']);
+      rows.push(['글 영역', g.boxes['.board_view'] || 0, (g.boxes['.board_view'] ? '공유 정보에 들어간 사이트 이름 «… - Botox, Filler, Lifting»' : '포스터는 이미지라 글자로 잡히지 않음')]);
+    } else {
+      rows.push(['접힌 전체 메뉴 <code>.full-menu</code>', g.boxes['.full-menu'] || 0, '화면에는 안 보이지만 원문에 있음']);
+      rows.push(['접힌 옆 메뉴 <code>.side-menu</code>', g.boxes['.side-menu'] || 0, '']);
+      rows.push(['페이지에 함께 실려 오는 데이터 스크립트', g.payload, '같은 메뉴가 한 번 더 들어 있음']);
+      rows.push(['글 영역', g.boxes['main.bb-event-post'] || 0, (g.boxes['main.bb-event-post'] ? '«이전 글 · 다음 글» 링크에 옆 이벤트 제목이 나옴' : '포스터는 이미지라 글자로 잡히지 않음')]);
+    }
+    $('p-drug').innerHTML =
+      '<div class="big"><b>' + g.total + '</b><span>번 — ' + d.label + ' 이벤트 글의 HTML 원문에 약물 이름이 들어 있는 횟수</span></div>' +
+      '<p>이 글은 약물이 아닌 시술 이벤트지만, 손님과 구글 로봇이 똑같이 받는 원문에는 아래처럼 남아 있습니다 <span class="dim">(2026-12-22, 원문 ' + Math.round(g.bytes / 1024) + 'KB 에서 셈)</span>.</p>' +
+      '<table><tr><th>단어</th><th>횟수</th></tr>' + words.map(function (w) { return '<tr><td>' + esc(w) + '</td><td class="n">' + g.words[w] + '</td></tr>'; }).join('') + '</table>' +
+      '<table><tr><th>들어 있는 곳</th><th>횟수</th><th></th></tr>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="n">' + r[1] + '</td><td class="dim">' + r[2] + '</td></tr>'; }).join('') + '</table>' +
+      '<p class="dim">제목 · 설명문(meta description)에는 ' + (g.title + g.description ? (g.title + g.description) + '번 있습니다.' : '없습니다.') + ' 센 단어: botox · botulinum · sculptra · exosome · xeomin · coretox 와 각 언어 표기. 어떤 단어를 제한하는지는 구글의 판정이며, 여기 숫자는 원문에 실제로 들어 있는 횟수입니다.</p>' +
+      '<h3>실제 반영 때 없애는 방법 — 두 가지 길</h3>' +
+      '<div class="chg"><b>가. 광고 전용 깨끗한 주소를 따로 둔다 (권장)</b><p>같은 포스터와 신청 칸만 있고 사이트 메뉴 · 상담 창 · 이전·다음 글이 처음부터 없는 주소를 광고 도착지로 씁니다. 모든 방문자와 로봇이 같은 HTML 을 받으므로 속임(클로킹)이 아닙니다.</p>' +
+        (imweb ? '<p>아임웹은 공통 코드(메뉴)가 모든 페이지에 들어가서 페이지 하나만 비울 수 없습니다. 영어 · 일본은 이미 운영 중인 광고 랜딩 서버(' + st.c + '.global.beautyblossom.kr 과 같은 서버)에 이벤트 주소를 추가하는 쪽이 확실합니다.</p>'
+                : '<p>이 사이트(Next.js)에는 <code>/lp/&lt;이벤트 주소&gt;</code> 같은 경로를 하나 추가하고, 메뉴 없는 얇은 틀로 같은 글을 보여 주면 됩니다. 기존 <code>/events/…</code> 글은 그대로 둡니다.</p>') + '</div>' +
+      '<div class="chg"><b>나. 지금 글 주소를 그대로 쓰고 원문을 청소한다</b>' +
+        (imweb ? '<ul><li>사이트 설정의 검색 키워드에서 약물 단어 삭제' + (kw.length ? ' (' + kw.map(esc).join(', ') + ')' : '') + '</li><li>사이트 이름에 들어간 «Botox» 삭제(공유 정보로 모든 글에 실림)</li><li>공통 코드의 접힌 메뉴 3개와 시술 검색 목록을, 메뉴를 열 때 불러오는 방식으로 변경 → 원문에서 사라짐</li></ul><p class="dim">사이트 전체에 적용되는 변경이라 검색 노출(메뉴 링크)에 영향이 있을 수 있습니다.</p>'
+                : '<ul><li>이벤트 글 화면에서는 전체 메뉴 · 옆 메뉴를 서버가 아예 내보내지 않게 함(데이터 스크립트에서도 함께 빠짐)</li><li>«이전 글 · 다음 글» 링크 제거</li></ul><p class="dim">요청문에 있던 «상담 창 드롭다운»은 이번에 받은 원문에서는 따로 잡히지 않았습니다. 메뉴와 데이터 스크립트에서만 확인됐습니다.</p>') + '</div>' +
+      '<p class="no"><b>하지 않는 것</b> — 구글 로봇인지, gclid 가 붙었는지에 따라 다른 HTML 을 주는 방식. 어느 길이든 모든 방문자가 같은 원문을 받습니다. 이 목업의 «변형 후» 화면은 화면 구성만 보여 주며, 원문 청소는 위 두 길 중 하나를 정한 뒤 작업합니다.</p>';
+  }
+
+  /* ── 추적 · 전송 ── */
+  function paneLog() {
+    var n = log.filter(function (m) { return m.kind !== 'ready'; }).length; $('logN').hidden = !n; $('logN').textContent = n;
+    var addr = log.filter(function (m) { return m.kind === 'ready'; }).slice(-1)[0];
+    var dl = function (o, hi) { return '<dl>' + Object.keys(o).map(function (k) { var v = o[k]; if (Array.isArray(v)) v = v.length ? v.join(' | ') : '(없음)'; return '<dt>' + esc(k) + '</dt><dd' + (hi.indexOf(k) >= 0 ? ' class="hi"' : '') + '>' + esc(v === '' ? '(빈 값)' : v) + '</dd>'; }).join('') + '</dl>'; };
+    $('p-log').innerHTML =
+      '<h3>손님이 도착한 주소</h3><p><code>' + esc(addr ? D[st.c].host + addr.address : '불러오는 중…') + '</code></p><p class="dim">광고에서 온 것처럼 utm 값과 gclid 를 붙여 두었습니다.</p>' +
+      '<h3>이 화면에서 일어난 일</h3>' + (n ? '<ul class="log">' + log.filter(function (m) { return m.kind !== 'ready'; }).slice().reverse().map(function (m) {
+        if (m.kind === 'submit') { var p = m.payload, o = { items: p.items || [], gclid: p.gclid === undefined ? '(이 칸 자체가 없음)' : p.gclid, gbraid: p.gbraid === undefined ? '(없음)' : p.gbraid, wbraid: p.wbraid === undefined ? '(없음)' : p.wbraid, utm_source: p.utm_source, utm_medium: p.utm_medium, utm_campaign: p.utm_campaign, source: p.source, lang: p.lang, page_slug: p.page_slug, name: p.name, phone: p.phone, messenger: p.messenger, visit: p.visit, message: String(p.message || '').replace(/https?:\/\/[^\/\s]+(?=\/(events|22)\b)/, 'https://' + D[st.c].host) };
+          return '<li><span class="k s">신청 전송</span><b>접수 서버로 보낼 내용</b> <span class="dim">(목업이라 실제로는 보내지 않음)</span>' + dl(o, ['items', 'gclid', 'gbraid', 'wbraid']) + '</li>'; }
+        if (m.kind === 'gtag') return '<li><span class="k g">GA4</span><b>' + esc(m.args[1]) + '</b> ' + esc(JSON.stringify(m.args[2] || {})) + '</li>';
+        if (m.kind === 'chat') return '<li><span class="k g">채팅</span><b>실시간 상담 창 열림</b>' + (m.href ? dl({ '새 창 주소': m.href }, ['새 창 주소']) : ' <span class="dim">(지금 화면에는 채팅 주소에 광고 값을 넘기는 버튼이 없음)</span>') + '</li>';
+        if (m.kind === 'click') return '<li><span class="k' + (m.leave ? ' x' : '') + '">' + (m.leave ? '이탈 링크' : '연락 버튼') + '</span><b>' + esc(m.label || m.what) + '</b> → ' + esc(m.href) + (m.leave ? ' <span class="dim">(누르면 랜딩을 떠남)</span>' : ' <span class="dim">(' + esc(m.what) + ')</span>') + '</li>';
+        return '';
+      }).join('') + '</ul>' : '<p class="empty">왼쪽 화면에서 시술을 고르고 신청하거나, 채팅 · 메신저 버튼을 눌러 보세요. 여기 바로 기록됩니다.</p>');
+  }
+
+  /* ── 반영할 곳 ── */
+  function paneHow() {
+    $('p-how').innerHTML =
+      '<p class="dim">아직 아무것도 고치지 않았습니다. 확정되면 아래 순서로 작업합니다.</p>' +
+      '<h3>공용 — 8개 사이트가 함께 쓰는 랜딩 스크립트</h3><ul><li><code>shared/event-landing/landing.v1.js</code> (원본 <code>event-landing.src.js</code>) 한 파일 교체로 화면 변경 1~5 가 전 국가에 반영됩니다. 이 목업의 «변형 후»가 그 후보 파일입니다.</li><li>한국 사이트도 같은 파일을 씁니다. 한국까지 바꿀지, 해외만 바꿀지 정해야 합니다.</li></ul>' +
+      '<h3>접수 서버 (bb-global-landing)</h3><ul><li><code>functions/api/lead.ts</code> — gclid · gbraid · wbraid 받기</li><li>D1 접수 표에 칸 3개, 구글 시트에 열 3개(시트 스크립트 포함)</li><li>고른 시술(items)은 지금도 저장됩니다. 서버 변경 없음.</li></ul>' +
+      '<h3>아임웹 (영어 · 일본)</h3><ul><li>광고 도착 주소에서 <code>&amp;t=board</code> 빼기 — 제목 가림이 설정만으로 사라짐(스크립트 보정도 함께 넣어 둠)</li><li>공통 코드 «Header 상단» 칸의 설치 한 줄은 그대로</li><li>약물 용어: «약물 용어» 탭의 가 / 나 중 정한 방식대로 — 사이트 설정(검색 키워드 · 사이트 이름), 공통 코드 Header · Body 칸의 메뉴 3개와 시술 검색 목록</li></ul>' +
+      '<h3>Next.js (대만 · 홍콩 · 중국 · 태국 · 베트남)</h3><ul><li><code>worker.ts</code> 의 불러오기 한 줄은 그대로(스크립트만 바뀜)</li><li>약물 용어 — 가: <code>src/app/(site)/lp/[slug]/page.tsx</code> 와 메뉴 없는 틀 추가 / 나: <code>src/app/(site)/layout.tsx</code> · <code>src/components/header/SiteHeader.tsx</code> 에서 이벤트 글일 때 메뉴를 내보내지 않기, <code>[slug]/[postSlug]/page.tsx</code> 의 이전·다음 글</li><li>태국: 폼을 넣을지 LINE 중심을 유지할지에 따라 스크립트 한 줄</li></ul>' +
+      '<h3>실시간 채팅 (bb-chat-link)</h3><ul><li><code>chat.beautyblossom.kr/&lt;언어&gt;/</code> 가 주소의 gclid · utm 값을 대화 정보에 남기도록 <code>src/app.js</code> 보완</li></ul>' +
+      '<h3>정해 주실 것</h3><ul><li>약물 용어를 없애는 길: 가(광고 전용 주소) / 나(지금 주소 청소)</li><li>태국에 폼을 넣을지</li><li>한국 사이트도 같이 바꿀지</li><li>아래쪽 두 번째 버튼: 실시간 채팅 / 나라별 메신저 중 무엇으로 할지(목업은 실시간 채팅, 메신저는 상단 바)</li></ul>';
+  }
+
+  function render(reload) { head(); if (reload) { log = []; frame(); } paneChg(); paneDrug(); paneLog(); paneHow(); }
+  document.querySelector('.bar').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.c) st.c = b.dataset.c; else if (b.dataset.d) st.d = b.dataset.d; else if (b.dataset.v) st.v = b.dataset.v; else if (b.id !== 'again') return;
+    render(true);
+  });
+  document.querySelector('.tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+    ['chg', 'drug', 'log', 'how'].forEach(function (t) { $('p-' + t).hidden = t !== b.dataset.t; });
+  });
+  window.addEventListener('message', function (e) {
+    var m = e.data; if (!m || !m.bbm || m.c !== st.c || m.v !== st.v) return;
+    log.push(m); paneLog();
+    if (m.kind === 'ready' && $('addr')) $('addr').textContent = 'https://' + D[st.c].host + m.address;
+  });
+  render(true);
+})();
+</script>
+</body>
+</html>
