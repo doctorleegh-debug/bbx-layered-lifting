@@ -328,7 +328,7 @@
      custom elements placed directly under <body> and the style sheet goes into <head>: React skips tags it does
      not expect there when it attaches to the page (a <div> would be mistaken for one of the site's own). The post
      itself (title, images) is only restyled, so its text and markup stay exactly as the server sent them. */
-  var NOFORM = { th: 'line' };                                  // Thailand: consultations run on LINE, so the page leads to LINE instead of a form
+  var NOFORM = {};                                              // a country listed here (e.g. th: 'line') leads to that messenger instead of a form; none at the moment
   var NEXT_CSS =
     'html[data-bbl-on] body>.banner-container,html[data-bbl-on] body>header.header,html[data-bbl-on] body>.full-menu,html[data-bbl-on] body>.menu-overlay,html[data-bbl-on] body>.mobile-header,html[data-bbl-on] body>.side-menu,html[data-bbl-on] body>.floating-banner,html[data-bbl-on] body>.custom-fixed-bottom-menu{display:none!important}' +
     'html[data-bbl-on] .bb-page{padding-top:0!important;margin-top:var(--bbl-snap,0px)!important}' +
