@@ -93,22 +93,74 @@
     '.submit{width:100%;height:56px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}.submit[disabled]{opacity:.6;cursor:default}' +
     '.done{text-align:center;padding:8px 0 2px}.badge{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--tint);color:var(--deep)}.badge svg{width:28px;height:28px}.done p{margin:0 0 18px;font-size:15px}' +
     '.ghost{height:46px;padding:0 24px;border:1px solid var(--field);border-radius:999px;background:#fff;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}' +
+    '.alt{margin:22px 0 0;padding:20px 0 0;border-top:1px solid var(--line);text-align:center}.alt-t{margin:0 0 4px;font-size:16px;line-height:1.4;font-weight:700;color:var(--ink)}.alt-s{margin:0 0 14px;font-size:14px;line-height:1.45;color:var(--muted)}.alt-s .pc{display:none}' +
+    '.qr{display:block;width:min(100%,260px);margin:0 auto;border-radius:14px;overflow:hidden;line-height:0;text-decoration:none;box-shadow:0 6px 18px rgba(33,33,33,.1)}.qr img{display:block;width:100%;height:auto;aspect-ratio:2/3;background:#f3f3f3}' +
+    '.done .submit.link{margin:0 0 16px}.done .qr{margin:0 auto 18px}@media (hover:hover) and (pointer:fine){.alt-s .m{display:none}.alt-s .pc{display:inline}}' +
     '.dock{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(33,33,33,.06);transition:transform .25s ease}' +
     '.dock.off{transform:translateY(110%)}.dico{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:54px;min-height:48px;padding:0 4px;font-size:11.5px;color:#363636;text-decoration:none;white-space:nowrap}.dico svg{width:22px;height:22px;color:var(--ink)}' +
     '.cta{flex:1;display:grid;place-items:center;height:48px;border-radius:999px;background:var(--ink);color:#fff;font-size:16px;font-weight:700;text-decoration:none}' +
     '.submit.link{display:grid;place-items:center;text-decoration:none}.tel{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:10px 0 0;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}.tel svg{width:18px;height:18px}' +
     '@media (min-width:1024px){.top{height:68px;padding:0 max(40px,calc((100vw - 1060px)/2))}.logo img{height:18px}.icons{display:none}.links{display:flex;align-items:center;gap:22px;font-size:15px}.links a{text-decoration:none;color:#363636}.links .strong{font-weight:700;color:var(--ink)}.links .pill{display:inline-flex;align-items:center;height:40px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:600}.links .go{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700}' +
       '.side .apply{padding:0;background:none}.side .card{max-height:calc(100vh - 108px);overflow:auto;padding:20px 22px 18px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(33,33,33,.08)}.side h2{font-size:19px}.side .ev{margin-bottom:12px;padding:7px 12px;font-size:13.5px}' +
-      '.side .field{margin-bottom:10px}.side .field label{margin-bottom:4px;font-size:14px}.side .field input,.side .field select{height:46px;font-size:15px}.side .check{margin:12px 0;padding:10px 12px;font-size:13.5px}.side .submit{height:50px;font-size:16px}.dock{display:none}}' +
+      '.side .field{margin-bottom:10px}.side .field label{margin-bottom:4px;font-size:14px}.side .field input,.side .field select{height:46px;font-size:15px}.side .check{margin:12px 0;padding:10px 12px;font-size:13.5px}.side .submit{height:50px;font-size:16px}.side .alt{margin-top:16px;padding-top:16px}.side .alt-t{font-size:15px}.side .alt-s{margin-bottom:10px;font-size:13.5px}.dock{display:none}}' +
     '@media (prefers-reduced-motion:reduce){.dock{transition:none}}';
   var KOREAN = (HOSTS[location.hostname] || HTML_LANG[(root.lang || '').toLowerCase()]) === 'ko';   // keep-all suits Korean only: it stops Japanese / Chinese sentences from wrapping
   var mountShadow = function (host, html) { var r = host.attachShadow({ mode: 'open' }); r.innerHTML = '<style>' + SHADOW_CSS + (KOREAN ? ':host{word-break:keep-all;overflow-wrap:break-word}' : '') + '</style>' + html; return r; };
+
+  /* Country consultation card under the submit button and on the thank-you panel (2026-12-23). The images are the
+     cards the homepage shows beside its own consultation button (bb-contact-qr-20261217.js). Hong Kong has no card of
+     its own and uses the English WhatsApp card (same number); Vietnam has none and keeps the plain form.
+     t = heading · m = line on touch screens · pc = line on mouse screens · done = text of the thank-you panel ·
+     btn = button on the thank-you panel · msg = message already typed in when that button opens the chat. */
+  var QR_BASE = 'https://cdn.beautyblossomth.kr/contact-qr/2026-12-07/';
+  var QR = {
+    th: { img: 'th-b95f9e319915.jpg', kind: 'line', href: 'https://lin.ee/qLmh2V4', id: '@070vhzud',
+      t: 'ปรึกษาผ่าน LINE ได้เช่นกัน', m: 'แตะที่ภาพเพื่อเพิ่มเพื่อนและส่งข้อความหาเรา', pc: 'สแกน QR Code เพื่อเพิ่มเพื่อน',
+      done: 'ส่งคำขอเรียบร้อยแล้ว กรุณากดปุ่มด้านล่างเพื่อส่งข้อความหาเราทาง LINE เพื่อให้เจ้าหน้าที่ตอบกลับคุณได้',
+      btn: 'ปรึกษาผ่าน LINE ทันที', msg: 'ส่งแบบฟอร์มขอปรึกษาแล้ว ชื่อ: {name} / กิจกรรม: {event}' },
+    tw: { img: 'tw-14081ed33270.jpg', kind: 'line', href: 'https://lin.ee/Sbkq5Apj', id: '@579biqwf',
+      t: '也可以直接用LINE諮詢', m: '點擊圖片加入好友，並傳送訊息給我們', pc: '掃描QR Code加入好友',
+      done: '已收到您的諮詢。請點選下方按鈕，透過LINE傳送訊息給我們，客服人員才能在LINE上回覆您。',
+      btn: '用LINE立即諮詢', msg: '您好，我已送出諮詢表單。姓名：{name}／活動：{event}' },
+    jp: { img: 'jp-69c543de19ba.jpg', kind: 'line', href: 'https://lin.ee/4auy7Cq', id: '@beautyblossom_jp',
+      t: 'LINEでもご相談いただけます', m: '画像をタップして友だち追加後、メッセージをお送りください', pc: 'QRコードを読み取って友だち追加してください',
+      done: '送信が完了しました。下のボタンからLINEでメッセージをお送りください。LINEでご返信できるようになります。',
+      btn: 'LINEで相談を続ける', msg: '相談フォームを送信しました。お名前：{name}／イベント：{event}' },
+    en: { img: 'en-8be4553008e2.jpg', kind: 'whatsapp', href: 'https://wa.me/821072157511',
+      t: 'You can also reach us on WhatsApp', m: 'Tap the image to message us', pc: 'Scan the QR code to message us',
+      done: "We've received your request. You can also message us on WhatsApp now.",
+      btn: 'Message us on WhatsApp', msg: "Hi, I've sent a consultation request. Name: {name} / Event: {event}" },
+    hk: { img: 'en-8be4553008e2.jpg', kind: 'whatsapp', href: 'https://wa.me/821072157511',
+      t: '亦可透過WhatsApp查詢', m: '點按圖片傳送訊息給我們', pc: '掃描QR Code傳送訊息給我們',
+      done: '已收到你的查詢。你亦可按下方按鈕，透過WhatsApp傳送訊息給我們。',
+      btn: '以WhatsApp聯絡', msg: '你好，我已提交查詢表格。姓名：{name}／活動：{event}' },
+    ko: { img: 'ko-5d8a887451cb.jpg', kind: 'kakao', href: 'https://pf.kakao.com/_yrHCn',
+      t: '카카오톡으로도 상담하실 수 있습니다', m: '이미지를 누르면 카카오톡 상담으로 연결됩니다', pc: 'QR코드를 스캔해 주세요',
+      done: '신청이 접수되었습니다. 카카오톡으로도 상담하실 수 있습니다.', btn: '카카오톡 상담하기' },
+    cn: { img: 'cn-024324887d03.jpg', kind: 'wechat',                 // WeChat: the picture only, read by a long press or a scan
+      t: '也可以通过微信咨询', m: '长按图片识别二维码，添加微信', pc: '请用微信扫描二维码',
+      done: '已收到您的咨询。请扫描或长按二维码添加微信，方便我们回复您。' }
+  };
+  var FINE = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);   // mouse screen: the card is scanned rather than tapped
+  function qrCard(q, place) {
+    var img = '<img src="' + QR_BASE + q.img + '" alt="' + esc(q.t) + '" width="378" height="567" loading="lazy" decoding="async">';
+    return q.href ? '<a class="qr" data-c="' + place + '" href="' + esc(q.href) + '" target="_blank" rel="noopener">' + img + '</a>' : '<span class="qr">' + img + '</span>';
+  }
+  /* the chat with the request already typed in. WhatsApp takes the text everywhere; LINE only in its app, so on a mouse
+     screen the button leads to the add-friend page like the card does. */
+  function chatHref(q, name, title) {
+    var msg = q.msg ? q.msg.replace('{name}', function () { return name; }).replace('{event}', function () { return title; }) : '';
+    if (msg && q.kind === 'whatsapp') return q.href + '?text=' + encodeURIComponent(msg);
+    if (msg && q.kind === 'line' && !FINE) return 'https://line.me/R/oaMessage/' + encodeURIComponent(q.id) + '/?' + encodeURIComponent(msg);
+    return q.href;
+  }
 
   /* ── the form (same fields, wording and consent text as the live landing form) ── */
   function buildForm(host, ctx, variant) {
     var L = DATA.locales[ctx.lang], t = L.t, openedAt = Date.now(), eventId = '';
     var iso = L.defaultIso || (function () { var m = /-([A-Za-z]{2})$/.exec(navigator.language || ''); var g = m ? m[1].toUpperCase() : ''; return DATA.countries.some(function (c) { return c[0] === g; }) ? g : 'US'; })();
-    var msgrLabel = L.messenger === 'wechat' ? 'WeChat ID' : 'LINE ID';
+    var qr = QR[ctx.lang];
+    var wechat = L.messenger === 'wechat';                        // LINE ID is not asked any more: the clinic's official LINE account cannot write to a customer first
     var domestic = ctx.lang === 'ko';                           // Korea: mobile number only, no country code, no visit timing
     var privacy = ctx.privacy || ('https://' + L.host + '/privacy');
     var rootEl = mountShadow(host, '<div class="' + variant + '"><section class="apply"><div class="card"><form novalidate>' +
@@ -119,18 +171,28 @@
         : '<div class="field"><label for="p">' + esc(t.phWhatsApp) + '</label><div class="row"><select name="cc" aria-label="' + esc(t.phWhatsApp) + '">' +
           DATA.countries.map(function (c) { return '<option value="' + c[2] + '" data-iso="' + c[0] + '"' + (c[0] === iso ? ' selected' : '') + '>+' + c[2] + ' ' + esc(c[1]) + '</option>'; }).join('') +
           '</select><input id="p" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20"></div><p class="err" id="ep" role="alert"></p></div>') +
-      (L.messenger !== 'none' ? '<div class="field"><label for="m">' + msgrLabel + '</label><input id="m" name="messenger" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="' + esc(t.phMessenger || msgrLabel) + '"></div>' : '') +
+      (wechat ? '<div class="field"><label for="m">WeChat ID</label><input id="m" name="messenger" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="' + esc(t.phMessenger || 'WeChat ID') + '"></div>' : '') +
       (domestic ? '' : '<div class="field"><label for="v">' + esc(t.visitLabel) + '</label><select id="v" name="visit"><option value="">' + esc(t.visitPlaceholder) + '</option>' +
         ['now', '1m', '1-3m', 'research'].map(function (k) { return '<option value="' + k + '">' + esc(t.visitOptions[k]) + '</option>'; }).join('') + '</select></div>') +
       '<label class="check"><input type="checkbox" name="consent" id="c"><span>' + esc(t.consentShort) + ' <a href="' + esc(privacy) + '" target="_blank" rel="noopener">' + esc(t.consentLink) + '</a></span></label>' +
       '<div class="hp" aria-hidden="true"><label>Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>' +
       '<button class="submit" type="submit">' + esc(t.formSubmit) + '</button><p class="fail" role="alert" hidden></p>' +
-      '</form><div class="done" hidden><div class="badge">' + ICON.check + '</div><h2 tabindex="-1">' + esc(t.doneTitle) + '</h2><p>' + esc(t.doneBody) + '</p><button class="ghost" type="button">' + esc(t.formDoneClose) + '</button></div></div></section></div>');
+      (qr ? '<div class="alt"><p class="alt-t">' + esc(qr.t) + '</p><p class="alt-s"><span class="m">' + esc(qr.m) + '</span><span class="pc">' + esc(qr.pc) + '</span></p>' + qrCard(qr, 'form-card') + '</div>' : '') +
+      '</form><div class="done" hidden><div class="badge">' + ICON.check + '</div><h2 tabindex="-1">' + esc(t.doneTitle) + '</h2><p>' + esc(qr ? qr.done : t.doneBody) + '</p>' +
+      (qr && qr.btn ? '<a class="submit link chat" data-c="done-button" href="' + esc(qr.href) + '" target="_blank" rel="noopener">' + esc(qr.btn) + '</a>' : '') + (qr ? qrCard(qr, 'done-card') : '') +
+      '<button class="ghost" type="button">' + esc(t.formDoneClose) + '</button></div></div></section></div>');
     var ev = rootEl.querySelector('.ev'); ev.appendChild(doc.createTextNode(ctx.title)); if (ctx.period) { var pi = doc.createElement('i'); pi.textContent = ' · ' + ctx.period; ev.appendChild(pi); }
 
     var form = rootEl.querySelector('form'), done = rootEl.querySelector('.done'), fail = rootEl.querySelector('.fail'), btn = rootEl.querySelector('.submit');
     var nameEl = rootEl.getElementById('n'), phoneEl = rootEl.getElementById('p'), visitEl = rootEl.getElementById('v'), consentEl = rootEl.getElementById('c'), checkEl = rootEl.querySelector('.check');
     var mark = function (el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); };
+    // a tap on the card or on the thank-you button is counted, once per tap; no name or number goes with it
+    rootEl.querySelectorAll('a[data-c]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        try { if (typeof window.gtag === 'function') window.gtag('event', 'contact_click', { channel: qr.kind, place: a.getAttribute('data-c'), lang: ctx.lang, source: 'homepage_event' }); } catch (x) { /* analytics must never break the form */ }
+        try { if (typeof window.fbq === 'function') window.fbq('track', 'Contact'); } catch (x) { /* same */ }
+      });
+    });
     var phoneOf = function () {                                   // same rule as the landing (lib/phone.ts composePhone)
       var s = phoneEl.value.trim(); if (s.charAt(0) === '+') return '+' + s.replace(/\D/g, '');
       var d = s.replace(/\D/g, '').replace(/^0+/, ''); return d ? '+' + (domestic ? '82' : form.elements.cc.value) + d : '';
@@ -168,6 +230,7 @@
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
         .then(function (res) {
           if (res.j && res.j.ok) {
+            var chat = done.querySelector('.chat'); if (chat) chat.href = chatHref(qr, name, ctx.title);   // the request is stored by now; the app is never opened by itself
             form.hidden = true; done.hidden = false; done.querySelector('h2').focus({ preventScroll: true }); restore('');
             try { if (typeof window.gtag === 'function') window.gtag('event', 'lead_submit', { source: 'homepage_event', lang: ctx.lang }); } catch (x) { /* analytics must never break the form */ }
           } else if (res.status === 429) restore(t.formFailRate);
