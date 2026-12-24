@@ -156,6 +156,33 @@
   }
 
   /* ── the form (same fields, wording and consent text as the live landing form) ── */
+
+  // This flag limits new funnel metrics to the five campaign sites.
+  function campaignPage(ctx) {
+    return HOSTS[location.hostname] === ctx.lang && /^(en|jp|hk|tw|th)$/.test(ctx.lang);
+  }
+  function measure(ctx, event) {
+    if (!campaignPage(ctx)) {
+      if (event === 'lead_submit') {
+        try { if (typeof window.gtag === 'function') window.gtag('event', event, { source: 'homepage_event', lang: ctx.lang }); }
+        catch (ignore) { /* preserve non-campaign behavior */ }
+      }
+      return;
+    }
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', event, { form_origin: 'homepage_event', lang: ctx.lang,
+          page_location: location.origin + location.pathname });
+      }
+    } catch (ignore) { /* analytics cannot prevent saving */ }
+  }
+  function adsAllowed(ctx) {
+    // Contact permission is separate from advertising consent. No CMP signal = no ad event.
+    try {
+      return campaignPage(ctx) && typeof window.bbMetaLeadConsent === 'function' &&
+        window.bbMetaLeadConsent() === true;
+    } catch (ignore) { return false; }
+  }
   function buildForm(host, ctx, variant) {
     var L = DATA.locales[ctx.lang], t = L.t, openedAt = Date.now(), eventId = '';
     var iso = L.defaultIso || (function () { var m = /-([A-Za-z]{2})$/.exec(navigator.language || ''); var g = m ? m[1].toUpperCase() : ''; return DATA.countries.some(function (c) { return c[0] === g; }) ? g : 'US'; })();
@@ -185,6 +212,26 @@
 
     var form = rootEl.querySelector('form'), done = rootEl.querySelector('.done'), fail = rootEl.querySelector('.fail'), btn = rootEl.querySelector('.submit');
     var nameEl = rootEl.getElementById('n'), phoneEl = rootEl.getElementById('p'), visitEl = rootEl.getElementById('v'), consentEl = rootEl.getElementById('c'), checkEl = rootEl.querySelector('.check');
+    var viewed = false, began = false, seenForm;
+    function viewForm() {
+      if (viewed) return;
+      viewed = true;
+      if (seenForm) seenForm.disconnect();
+      measure(ctx, 'bb_form_view');
+    }
+    function firstInput(e) {
+      if (began || !e.target || e.target.name === 'company') return;
+      viewForm(); began = true;
+      measure(ctx, 'bb_form_start');
+    }
+    form.addEventListener('input', firstInput);
+    form.addEventListener('change', firstInput);
+    if (campaignPage(ctx) && 'IntersectionObserver' in window) {
+      seenForm = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting && entry.intersectionRatio >= 0.5; })) viewForm();
+      }, { threshold: [0.5] });
+      seenForm.observe(nameEl);
+    }
     var mark = function (el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); };
     // a tap on the card or on the thank-you button is counted, once per tap; no name or number goes with it
     rootEl.querySelectorAll('a[data-c]').forEach(function (a) {
@@ -208,11 +255,13 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault(); if (btn.disabled) return;
+      measure(ctx, 'bb_submit_click');
       var name = nameEl.value.trim(), phone = phoneOf();
       var okName = !!name, okPhone = domestic ? /^\+8210\d{7,8}$|^\+821[16789]\d{7,8}$/.test(phone) : /^\+?\d{8,15}$/.test(phone), okVisit = !visitEl || !!visitEl.value, okConsent = consentEl.checked;
       mark(nameEl, !okName); mark(phoneEl, !okPhone); if (visitEl) mark(visitEl, !okVisit); checkEl.classList.toggle('bad', !okConsent);
       rootEl.getElementById('ep').textContent = okPhone ? '' : phoneMsg;
       fail.hidden = true;
+      if (!okName || !okPhone || !okVisit || !okConsent) measure(ctx, 'bb_form_invalid');
       if (!okName) return nameEl.focus(); if (!okPhone) return phoneEl.focus(); if (!okVisit) return visitEl.focus(); if (!okConsent) return consentEl.focus();
       var q = new URLSearchParams(location.search), g = function (k) { return (q.get(k) || '').slice(0, 150); };
       eventId = eventId || (window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'ev-' + Date.now() + '-' + Math.random().toString(16).slice(2, 10));
@@ -224,20 +273,29 @@
         utm_source: g('utm_source'), utm_medium: g('utm_medium'), utm_campaign: g('utm_campaign'), utm_content: g('utm_content'), utm_term: g('utm_term'),
         fbclid: (q.get('fbclid') || '').slice(0, 200), referrer: (doc.referrer || '').slice(0, 300), page: location.href.slice(0, 500)
       };
+      if (payload.utm_source === 'meta' && payload.utm_medium === 'paid_social' &&
+          payload.utm_campaign === 'home_2701_' + ctx.lang && payload.fbclid && adsAllowed(ctx)) {
+        payload.meta_ads_consent = true;
+      }
       btn.disabled = true; btn.textContent = t.formSending;
+      measure(ctx, 'bb_submit_sent');
       var restore = function (msg) { btn.disabled = false; btn.textContent = t.formSubmit; if (msg) { fail.textContent = msg; fail.hidden = false; } };
       fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
         .then(function (res) {
-          if (res.j && res.j.ok) {
+          var acknowledged = res.j && res.j.ok === true && (!campaignPage(ctx) ||
+            (res.status >= 200 && res.status < 300 && res.j.event_id === eventId));
+          if (!acknowledged) measure(ctx, 'bb_submit_error');
+          if (acknowledged) {
             var chat = done.querySelector('.chat'); if (chat) chat.href = chatHref(qr, name, ctx.title);   // the request is stored by now; the app is never opened by itself
             form.hidden = true; done.hidden = false; done.querySelector('h2').focus({ preventScroll: true }); restore('');
-            try { if (typeof window.gtag === 'function') window.gtag('event', 'lead_submit', { source: 'homepage_event', lang: ctx.lang }); } catch (x) { /* analytics must never break the form */ }
+            // D1 replies to duplicates with the original request ID. A honeypot has no receipt.
+            measure(ctx, campaignPage(ctx) && res.j.dup ? 'bb_duplicate' : 'lead_submit');
           } else if (res.status === 429) restore(t.formFailRate);
           else if (res.j && res.j.error === 'bad_phone') { restore(''); mark(phoneEl, true); rootEl.getElementById('ep').textContent = phoneMsg; phoneEl.focus(); }
           else restore(t.formFail);
         })
-        .catch(function () { restore(t.formFail); });
+        .catch(function () { measure(ctx, 'bb_submit_error'); restore(t.formFail); });
     });
     done.querySelector('.ghost').addEventListener('click', function () { form.reset(); eventId = ''; openedAt = Date.now(); done.hidden = true; form.hidden = false; });
     return rootEl;
@@ -273,7 +331,7 @@
     var r = mountShadow(host, '<nav class="dock">' + quick.filter(function (o) { return o.kind !== ctx.ctaKind; }).map(function (o) { return '<a class="dico" data-k="' + o.kind + '" href="' + esc(o.href) + '"' + blank(o.kind) + '>' + iconOf(o.kind) + esc(o.label) + '</a>'; }).join('') + '<a class="cta" href="#">' + esc(ctx.ctaLabel || t.formSubmit) + '</a></nav>');
     var dock = r.querySelector('.dock');
     wire(r, quick);
-    r.querySelector('.cta').addEventListener('click', function (e) { e.preventDefault(); onCta(); });
+    r.querySelector('.cta').addEventListener('click', function (e) { e.preventDefault(); if (!ctx.ctaKind) measure(ctx, 'bb_form_cta'); onCta(); });
     var io = null;
     // phone widths: while the form is on screen the live-chat widget's closed button steps aside (rule in BASE_CSS); its open window stays
     var chatAside = function (on) { root.toggleAttribute('data-bbl-form-visible', !!on); };
