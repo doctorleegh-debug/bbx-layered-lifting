@@ -13,7 +13,7 @@
   if (window.__bbEventLanding) return;
   window.__bbEventLanding = { v: '1' };
 
-  var DATA = {"locales":{"en":{"html":"en","host":"global.beautyblossom.kr","defaultIso":"","messenger":"none","t":{"formTitle":"Leave your contact details","phName":"Name","phWhatsApp":"WhatsApp number","phMessenger":"","visitLabel":"When are you planning to visit Korea?","visitPlaceholder":"When are you planning to visit Korea?","visitOptions":{"now":"I'm in Korea now","1m":"Within 1 month","1-3m":"1–3 months","research":"Just researching"},"consentShort":"I agree to be contacted by Beauty Blossom Clinic via WhatsApp about my inquiry.","consentLink":"Privacy Policy","formSubmit":"Send request","formSending":"Sending…","doneTitle":"Thank you!","doneBody":"Our English-speaking coordinator will contact you on WhatsApp within 24 hours.","formDoneClose":"OK","formFailTitle":"Submission failed","formFail":"Sending failed. Please try again in a moment — your entries have been kept.","formFailRate":"Up to 3 requests per 5 minutes. Please try again shortly.","formFailPhone":"Please check the WhatsApp number (8–15 digits, include your country code)."}},"ko":{"html":"ko","host":"ko.global.beautyblossom.kr","defaultIso":"KR","messenger":"none","t":{"formTitle":"연락처를 남겨주세요","phName":"이름","phWhatsApp":"휴대폰 번호","phMessenger":"","visitLabel":"방문 예정 시기","visitPlaceholder":"언제 방문 예정이신가요?","visitOptions":{"now":"지금 한국에 있어요","1m":"1개월 이내","1-3m":"1~3개월","research":"알아보는 중"},"consentShort":"문의 내용에 대해 뷰티블라썸의원이 카카오톡 또는 전화로 연락하는 것에 동의합니다.","consentLink":"개인정보처리방침","formSubmit":"상담 신청","formSending":"전송 중…","doneTitle":"감사합니다!","doneBody":"담당자가 24시간 이내에 카카오톡 또는 전화로 연락드립니다.","formDoneClose":"확인","formFailTitle":"전송 실패","formFail":"전송에 실패했습니다. 잠시 후 다시 시도해주세요. 입력한 내용은 그대로 남아 있습니다.","formFailRate":"5분에 최대 3회까지 신청할 수 있습니다. 잠시 후 다시 시도해주세요.","formFailPhone":"휴대폰 번호를 확인해주세요 (국가번호 포함 8~15자리)."}},"jp":{"html":"ja","host":"jp.global.beautyblossom.kr","defaultIso":"JP","messenger":"line","t":{"formTitle":"ご連絡先をお知らせください","phName":"お名前","phWhatsApp":"携帯電話番号","phMessenger":"LINE ID（任意）","visitLabel":"韓国へのご訪問予定は？","visitPlaceholder":"韓国へのご訪問予定は？","visitOptions":{"now":"いま韓国にいます","1m":"1か月以内","1-3m":"1〜3か月","research":"情報収集中"},"consentShort":"お問い合わせ内容について、ビューティーブロッサムからLINEまたは電話で連絡を受けることに同意します。","consentLink":"プライバシーポリシー","formSubmit":"送信する","formSending":"送信中…","doneTitle":"ありがとうございます！","doneBody":"日本語担当コーディネーターが24時間以内にLINEまたはお電話でご連絡します。","formDoneClose":"OK","formFailTitle":"送信できませんでした","formFail":"送信に失敗しました。しばらくしてからもう一度お試しください。入力内容はそのまま残っています。","formFailRate":"送信は5分間に3回までです。しばらくしてからもう一度お試しください。","formFailPhone":"電話番号をご確認ください（国番号を含む8〜15桁）。"}},"cn":{"html":"zh-CN","host":"cn.global.beautyblossom.kr","defaultIso":"CN","messenger":"wechat","t":{"formTitle":"留下您的联系方式","phName":"姓名","phWhatsApp":"手机号码","phMessenger":"微信号（选填）","visitLabel":"您计划何时来韩国？","visitPlaceholder":"您计划何时来韩国？","visitOptions":{"now":"现在在韩国","1m":"1个月内","1-3m":"1–3个月","research":"先了解看看"},"consentShort":"我同意丽朵皮肤科通过微信或电话就本次咨询与我联系。","consentLink":"隐私政策","formSubmit":"提交咨询","formSending":"提交中…","doneTitle":"感谢您的咨询！","doneBody":"中文客服将在24小时内通过微信或电话与您联系。","formDoneClose":"确定","formFailTitle":"提交失败","formFail":"提交失败，请稍后再试。您填写的内容已保留。","formFailRate":"每5分钟最多提交3次，请稍后再试。","formFailPhone":"请检查手机号码（含国家代码，8–15位数字）。"}},"tw":{"html":"zh-TW","host":"tw.global.beautyblossom.kr","defaultIso":"TW","messenger":"line","t":{"formTitle":"留下您的聯絡方式","phName":"姓名","phWhatsApp":"手機號碼","phMessenger":"LINE ID（選填）","visitLabel":"您預計什麼時候來韓國？","visitPlaceholder":"您預計什麼時候來韓國？","visitOptions":{"now":"現在人在韓國","1m":"1個月內","1-3m":"1–3個月","research":"先了解看看"},"consentShort":"我同意麗朵皮膚科透過LINE、Email或電話就本次諮詢與我聯繫。","consentLink":"隱私權政策","formSubmit":"送出諮詢","formSending":"傳送中…","doneTitle":"感謝您的諮詢！","doneBody":"中文客服將於24小時內透過LINE或電話與您聯繫。","formDoneClose":"確定","formFailTitle":"送出失敗","formFail":"送出失敗，請稍後再試。您填寫的內容已保留。","formFailRate":"每5分鐘最多送出3次，請稍後再試。","formFailPhone":"請確認手機號碼（含國碼，8–15位數字）。"}},"th":{"html":"th","host":"th.global.beautyblossom.kr","defaultIso":"TH","messenger":"line","t":{"formTitle":"ฝากข้อมูลติดต่อของคุณ","phName":"ชื่อ","phWhatsApp":"เบอร์โทรศัพท์","phMessenger":"LINE ID (ไม่บังคับ)","visitLabel":"คุณวางแผนมาเกาหลีเมื่อไหร่?","visitPlaceholder":"คุณวางแผนมาเกาหลีเมื่อไหร่?","visitOptions":{"now":"ตอนนี้อยู่เกาหลี","1m":"ภายใน 1 เดือน","1-3m":"1–3 เดือน","research":"กำลังหาข้อมูล"},"consentShort":"ฉันยินยอมให้ Beauty Blossom Clinic ติดต่อกลับทาง LINE หรือ WhatsApp เกี่ยวกับการสอบถามของฉัน","consentLink":"นโยบายความเป็นส่วนตัว","formSubmit":"ส่งคำขอ","formSending":"กำลังส่ง…","doneTitle":"ขอบคุณค่ะ!","doneBody":"เจ้าหน้าที่ภาษาไทยจะติดต่อกลับทาง LINE หรือ WhatsApp ภายใน 24 ชั่วโมง","formDoneClose":"ตกลง","formFailTitle":"ส่งไม่สำเร็จ","formFail":"ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้งในอีกสักครู่ — ข้อมูลที่กรอกไว้ยังคงอยู่","formFailRate":"ส่งคำขอได้ไม่เกิน 3 ครั้งต่อ 5 นาที กรุณาลองใหม่อีกสักครู่","formFailPhone":"กรุณาตรวจสอบเบอร์โทรศัพท์ (8–15 หลัก รวมรหัสประเทศ)"}},"hk":{"html":"zh-HK","host":"hk.global.beautyblossom.kr","defaultIso":"HK","messenger":"none","t":{"formTitle":"留下你的聯絡資料","phName":"姓名","phWhatsApp":"WhatsApp 號碼","phMessenger":"","visitLabel":"你預計何時到訪韓國？","visitPlaceholder":"你預計何時到訪韓國？","visitOptions":{"now":"現在人在韓國","1m":"1個月內","1-3m":"1–3個月","research":"先了解看看"},"consentShort":"我同意 Beauty Blossom 醫學美容診所透過WhatsApp或電話就本次查詢聯絡我。","consentLink":"私隱政策","formSubmit":"提交查詢","formSending":"提交中…","doneTitle":"多謝你的查詢！","doneBody":"中文客服將於24小時內透過WhatsApp或電話聯絡你。","formDoneClose":"確定","formFailTitle":"提交失敗","formFail":"提交失敗，請稍後再試。你填寫的資料已保留。","formFailRate":"每5分鐘最多提交3次，請稍後再試。","formFailPhone":"請檢查WhatsApp號碼（含國家區號，8–15位數字）。"}},"vn":{"html":"vi","host":"vn.global.beautyblossom.kr","defaultIso":"VN","messenger":"none","t":{"formTitle":"Để lại thông tin liên hệ","phName":"Họ tên","phWhatsApp":"Số WhatsApp / Zalo","phMessenger":"","visitLabel":"Bạn dự định đến Hàn Quốc khi nào?","visitPlaceholder":"Khi nào đến Hàn Quốc?","visitOptions":{"now":"Tôi đang ở Hàn Quốc","1m":"Trong vòng 1 tháng","1-3m":"1–3 tháng nữa","research":"Đang tìm hiểu"},"consentShort":"Tôi đồng ý để Beauty Blossom Clinic liên hệ với tôi qua WhatsApp hoặc Zalo về yêu cầu tư vấn của mình.","consentLink":"Chính sách bảo mật","formSubmit":"Gửi yêu cầu","formSending":"Đang gửi…","doneTitle":"Cảm ơn bạn!","doneBody":"Điều phối viên nói tiếng Việt của chúng tôi sẽ liên hệ với bạn qua WhatsApp hoặc Zalo trong vòng 24 giờ.","formDoneClose":"OK","formFailTitle":"Gửi không thành công","formFail":"Gửi không thành công. Vui lòng thử lại sau giây lát — thông tin bạn đã nhập vẫn được giữ nguyên.","formFailRate":"Tối đa 3 yêu cầu trong 5 phút. Vui lòng thử lại sau ít phút.","formFailPhone":"Vui lòng kiểm tra lại số điện thoại (8–15 chữ số, gồm cả mã quốc gia)."}}},"countries":[["AU","Australia","61"],["AT","Austria","43"],["BH","Bahrain","973"],["BD","Bangladesh","880"],["BE","Belgium","32"],["BR","Brazil","55"],["BN","Brunei","673"],["KH","Cambodia","855"],["CA","Canada","1"],["CL","Chile","56"],["CN","China","86"],["CO","Colombia","57"],["CZ","Czechia","420"],["DK","Denmark","45"],["EG","Egypt","20"],["FI","Finland","358"],["FR","France","33"],["DE","Germany","49"],["GR","Greece","30"],["HK","Hong Kong","852"],["HU","Hungary","36"],["IN","India","91"],["ID","Indonesia","62"],["IE","Ireland","353"],["IL","Israel","972"],["IT","Italy","39"],["JP","Japan","81"],["KZ","Kazakhstan","7"],["KW","Kuwait","965"],["LA","Laos","856"],["MO","Macao","853"],["MY","Malaysia","60"],["MX","Mexico","52"],["MN","Mongolia","976"],["MM","Myanmar","95"],["NP","Nepal","977"],["NL","Netherlands","31"],["NZ","New Zealand","64"],["NG","Nigeria","234"],["NO","Norway","47"],["OM","Oman","968"],["PK","Pakistan","92"],["PE","Peru","51"],["PH","Philippines","63"],["PL","Poland","48"],["PT","Portugal","351"],["QA","Qatar","974"],["RO","Romania","40"],["RU","Russia","7"],["SA","Saudi Arabia","966"],["SG","Singapore","65"],["ZA","South Africa","27"],["KR","South Korea","82"],["ES","Spain","34"],["LK","Sri Lanka","94"],["SE","Sweden","46"],["CH","Switzerland","41"],["TW","Taiwan","886"],["TH","Thailand","66"],["TR","Türkiye","90"],["UA","Ukraine","380"],["AE","United Arab Emirates","971"],["GB","United Kingdom","44"],["US","United States","1"],["UZ","Uzbekistan","998"],["VN","Vietnam","84"]]};                                  // { locales: { ko: { html, host, defaultIso, messenger, t } ... }, countries: [[iso, name, dial] ...] }
+  var DATA = {"locales":{"en":{"html":"en","host":"global.beautyblossom.kr","defaultIso":"","messenger":"none","t":{"formTitle":"Ask about event pricing","phName":"Name","phWhatsApp":"WhatsApp number","phMessenger":"","visitLabel":"When are you planning to visit Korea?","visitPlaceholder":"When are you planning to visit Korea?","visitOptions":{"now":"I'm in Korea now","1m":"Within 1 month","1-3m":"1–3 months","research":"Just researching"},"consentShort":"I agree to be contacted by Beauty Blossom Clinic via WhatsApp about my inquiry.","consentLink":"Privacy Policy","formSubmit":"Request a consultation","formSending":"Sending…","doneTitle":"Thank you!","doneBody":"Our English-speaking coordinator will contact you on WhatsApp within 24 hours.","formDoneClose":"OK","formFailTitle":"Submission failed","formFail":"Sending failed. Please try again in a moment — your entries have been kept.","formFailRate":"Up to 3 requests per 5 minutes. Please try again shortly.","formFailPhone":"Please check the WhatsApp number (8–15 digits, include your country code).","replyNote":"We reply within 24 hours","chatNow":"Chat now, no phone number needed","dockChat":"Live chat"}},"ko":{"html":"ko","host":"ko.global.beautyblossom.kr","defaultIso":"KR","messenger":"none","t":{"formTitle":"이벤트 가격 문의하기","phName":"이름","phWhatsApp":"휴대폰 번호","phMessenger":"","visitLabel":"방문 예정 시기","visitPlaceholder":"언제 방문 예정이신가요?","visitOptions":{"now":"지금 한국에 있어요","1m":"1개월 이내","1-3m":"1~3개월","research":"알아보는 중"},"consentShort":"문의 내용에 대해 뷰티블라썸의원이 카카오톡 또는 전화로 연락하는 것에 동의합니다.","consentLink":"개인정보처리방침","formSubmit":"상담 신청하기","formSending":"전송 중…","doneTitle":"감사합니다!","doneBody":"담당자가 24시간 이내에 카카오톡 또는 전화로 연락드립니다.","formDoneClose":"확인","formFailTitle":"전송 실패","formFail":"전송에 실패했습니다. 잠시 후 다시 시도해주세요. 입력한 내용은 그대로 남아 있습니다.","formFailRate":"5분에 최대 3회까지 신청할 수 있습니다. 잠시 후 다시 시도해주세요.","formFailPhone":"휴대폰 번호를 확인해주세요 (국가번호 포함 8~15자리).","replyNote":"24시간 이내에 답변드립니다","chatNow":"연락처 없이 채팅으로 문의하기","dockChat":"실시간 상담"}},"jp":{"html":"ja","host":"jp.global.beautyblossom.kr","defaultIso":"JP","messenger":"line","t":{"formTitle":"イベント価格を相談する","phName":"お名前","phWhatsApp":"携帯電話番号","phMessenger":"LINE ID（任意）","visitLabel":"韓国へのご訪問予定は？","visitPlaceholder":"韓国へのご訪問予定は？","visitOptions":{"now":"いま韓国にいます","1m":"1か月以内","1-3m":"1〜3か月","research":"情報収集中"},"consentShort":"お問い合わせ内容について、ビューティーブロッサムからLINEまたは電話で連絡を受けることに同意します。","consentLink":"プライバシーポリシー","formSubmit":"相談を申し込む","formSending":"送信中…","doneTitle":"ありがとうございます！","doneBody":"日本語担当コーディネーターが24時間以内にLINEまたはお電話でご連絡します。","formDoneClose":"OK","formFailTitle":"送信できませんでした","formFail":"送信に失敗しました。しばらくしてからもう一度お試しください。入力内容はそのまま残っています。","formFailRate":"送信は5分間に3回までです。しばらくしてからもう一度お試しください。","formFailPhone":"電話番号をご確認ください（国番号を含む8〜15桁）。","replyNote":"24時間以内にご返信します","chatNow":"電話番号なしでチャット相談","dockChat":"チャット相談"}},"cn":{"html":"zh-CN","host":"cn.global.beautyblossom.kr","defaultIso":"CN","messenger":"wechat","t":{"formTitle":"咨询活动价格","phName":"姓名","phWhatsApp":"手机号码","phMessenger":"微信号（选填）","visitLabel":"您计划何时来韩国？","visitPlaceholder":"您计划何时来韩国？","visitOptions":{"now":"现在在韩国","1m":"1个月内","1-3m":"1–3个月","research":"先了解看看"},"consentShort":"我同意丽朵皮肤科通过微信或电话就本次咨询与我联系。","consentLink":"隐私政策","formSubmit":"我要咨询","formSending":"提交中…","doneTitle":"感谢您的咨询！","doneBody":"中文客服将在24小时内通过微信或电话与您联系。","formDoneClose":"确定","formFailTitle":"提交失败","formFail":"提交失败，请稍后再试。您填写的内容已保留。","formFailRate":"每5分钟最多提交3次，请稍后再试。","formFailPhone":"请检查手机号码（含国家代码，8–15位数字）。","replyNote":"24小时内回复","chatNow":"无需留电话，直接在线咨询","dockChat":"在线咨询"}},"tw":{"html":"zh-TW","host":"tw.global.beautyblossom.kr","defaultIso":"TW","messenger":"line","t":{"formTitle":"諮詢活動價格","phName":"姓名","phWhatsApp":"手機號碼","phMessenger":"LINE ID（選填）","visitLabel":"您預計什麼時候來韓國？","visitPlaceholder":"您預計什麼時候來韓國？","visitOptions":{"now":"現在人在韓國","1m":"1個月內","1-3m":"1–3個月","research":"先了解看看"},"consentShort":"我同意麗朵皮膚科透過LINE、Email或電話就本次諮詢與我聯繫。","consentLink":"隱私權政策","formSubmit":"我要諮詢","formSending":"傳送中…","doneTitle":"感謝您的諮詢！","doneBody":"中文客服將於24小時內透過LINE或電話與您聯繫。","formDoneClose":"確定","formFailTitle":"送出失敗","formFail":"送出失敗，請稍後再試。您填寫的內容已保留。","formFailRate":"每5分鐘最多送出3次，請稍後再試。","formFailPhone":"請確認手機號碼（含國碼，8–15位數字）。","replyNote":"24小時內回覆","chatNow":"不用留電話，直接線上諮詢","dockChat":"即時諮詢"}},"th":{"html":"th","host":"th.global.beautyblossom.kr","defaultIso":"TH","messenger":"line","t":{"formTitle":"สอบถามราคาโปรโมชั่น","phName":"ชื่อ","phWhatsApp":"เบอร์โทรศัพท์","phMessenger":"LINE ID (ไม่บังคับ)","visitLabel":"คุณวางแผนมาเกาหลีเมื่อไหร่?","visitPlaceholder":"คุณวางแผนมาเกาหลีเมื่อไหร่?","visitOptions":{"now":"ตอนนี้อยู่เกาหลี","1m":"ภายใน 1 เดือน","1-3m":"1–3 เดือน","research":"กำลังหาข้อมูล"},"consentShort":"ฉันยินยอมให้ Beauty Blossom Clinic ติดต่อกลับทาง LINE หรือ WhatsApp เกี่ยวกับการสอบถามของฉัน","consentLink":"นโยบายความเป็นส่วนตัว","formSubmit":"ขอรับคำปรึกษา","formSending":"กำลังส่ง…","doneTitle":"ขอบคุณค่ะ!","doneBody":"เจ้าหน้าที่ภาษาไทยจะติดต่อกลับทาง LINE หรือ WhatsApp ภายใน 24 ชั่วโมง","formDoneClose":"ตกลง","formFailTitle":"ส่งไม่สำเร็จ","formFail":"ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้งในอีกสักครู่ — ข้อมูลที่กรอกไว้ยังคงอยู่","formFailRate":"ส่งคำขอได้ไม่เกิน 3 ครั้งต่อ 5 นาที กรุณาลองใหม่อีกสักครู่","formFailPhone":"กรุณาตรวจสอบเบอร์โทรศัพท์ (8–15 หลัก รวมรหัสประเทศ)","replyNote":"ตอบกลับภายใน 24 ชั่วโมง","chatNow":"แชทได้เลย ไม่ต้องใส่เบอร์โทร","dockChat":"แชทปรึกษา"}},"hk":{"html":"zh-HK","host":"hk.global.beautyblossom.kr","defaultIso":"HK","messenger":"none","t":{"formTitle":"查詢活動價錢","phName":"姓名","phWhatsApp":"WhatsApp 號碼","phMessenger":"","visitLabel":"你預計何時到訪韓國？","visitPlaceholder":"你預計何時到訪韓國？","visitOptions":{"now":"現在人在韓國","1m":"1個月內","1-3m":"1–3個月","research":"先了解看看"},"consentShort":"我同意 Beauty Blossom 醫學美容診所透過WhatsApp或電話就本次查詢聯絡我。","consentLink":"私隱政策","formSubmit":"我要查詢","formSending":"提交中…","doneTitle":"多謝你的查詢！","doneBody":"中文客服將於24小時內透過WhatsApp或電話聯絡你。","formDoneClose":"確定","formFailTitle":"提交失敗","formFail":"提交失敗，請稍後再試。你填寫的資料已保留。","formFailRate":"每5分鐘最多提交3次，請稍後再試。","formFailPhone":"請檢查WhatsApp號碼（含國家區號，8–15位數字）。","replyNote":"24小時內回覆","chatNow":"毋須留電話，即時對話","dockChat":"即時查詢"}},"vn":{"html":"vi","host":"vn.global.beautyblossom.kr","defaultIso":"VN","messenger":"none","t":{"formTitle":"Hỏi giá ưu đãi","phName":"Họ tên","phWhatsApp":"Số WhatsApp / Zalo","phMessenger":"","visitLabel":"Bạn dự định đến Hàn Quốc khi nào?","visitPlaceholder":"Khi nào đến Hàn Quốc?","visitOptions":{"now":"Tôi đang ở Hàn Quốc","1m":"Trong vòng 1 tháng","1-3m":"1–3 tháng nữa","research":"Đang tìm hiểu"},"consentShort":"Tôi đồng ý để Beauty Blossom Clinic liên hệ với tôi qua WhatsApp hoặc Zalo về yêu cầu tư vấn của mình.","consentLink":"Chính sách bảo mật","formSubmit":"Đăng ký tư vấn","formSending":"Đang gửi…","doneTitle":"Cảm ơn bạn!","doneBody":"Điều phối viên nói tiếng Việt của chúng tôi sẽ liên hệ với bạn qua WhatsApp hoặc Zalo trong vòng 24 giờ.","formDoneClose":"OK","formFailTitle":"Gửi không thành công","formFail":"Gửi không thành công. Vui lòng thử lại sau giây lát — thông tin bạn đã nhập vẫn được giữ nguyên.","formFailRate":"Tối đa 3 yêu cầu trong 5 phút. Vui lòng thử lại sau ít phút.","formFailPhone":"Vui lòng kiểm tra lại số điện thoại (8–15 chữ số, gồm cả mã quốc gia).","replyNote":"Phản hồi trong vòng 24 giờ","chatNow":"Chat ngay, không cần số điện thoại","dockChat":"Chat tư vấn"}}},"countries":[["AU","Australia","61"],["AT","Austria","43"],["BH","Bahrain","973"],["BD","Bangladesh","880"],["BE","Belgium","32"],["BR","Brazil","55"],["BN","Brunei","673"],["KH","Cambodia","855"],["CA","Canada","1"],["CL","Chile","56"],["CN","China","86"],["CO","Colombia","57"],["CZ","Czechia","420"],["DK","Denmark","45"],["EG","Egypt","20"],["FI","Finland","358"],["FR","France","33"],["DE","Germany","49"],["GR","Greece","30"],["HK","Hong Kong","852"],["HU","Hungary","36"],["IN","India","91"],["ID","Indonesia","62"],["IE","Ireland","353"],["IL","Israel","972"],["IT","Italy","39"],["JP","Japan","81"],["KZ","Kazakhstan","7"],["KW","Kuwait","965"],["LA","Laos","856"],["MO","Macao","853"],["MY","Malaysia","60"],["MX","Mexico","52"],["MN","Mongolia","976"],["MM","Myanmar","95"],["NP","Nepal","977"],["NL","Netherlands","31"],["NZ","New Zealand","64"],["NG","Nigeria","234"],["NO","Norway","47"],["OM","Oman","968"],["PK","Pakistan","92"],["PE","Peru","51"],["PH","Philippines","63"],["PL","Poland","48"],["PT","Portugal","351"],["QA","Qatar","974"],["RO","Romania","40"],["RU","Russia","7"],["SA","Saudi Arabia","966"],["SG","Singapore","65"],["ZA","South Africa","27"],["KR","South Korea","82"],["ES","Spain","34"],["LK","Sri Lanka","94"],["SE","Sweden","46"],["CH","Switzerland","41"],["TW","Taiwan","886"],["TH","Thailand","66"],["TR","Türkiye","90"],["UA","Ukraine","380"],["AE","United Arab Emirates","971"],["GB","United Kingdom","44"],["US","United States","1"],["UZ","Uzbekistan","998"],["VN","Vietnam","84"]],"zones":{"AU":"Australia/Lord_Howe,Antarctica/Macquarie,Australia/Hobart,Australia/Melbourne,Australia/Sydney,Australia/Broken_Hill,Australia/Brisbane,Australia/Lindeman,Australia/Adelaide,Australia/Darwin,Australia/Perth,Australia/Eucla","AT":"Europe/Vienna","BH":"Asia/Bahrain","BD":"Asia/Dhaka","BE":"Europe/Brussels","BR":"America/Noronha,America/Belem,America/Fortaleza,America/Recife,America/Araguaina,America/Maceio,America/Bahia,America/Sao_Paulo,America/Campo_Grande,America/Cuiaba,America/Santarem,America/Porto_Velho,America/Boa_Vista,America/Manaus,America/Eirunepe,America/Rio_Branco","BN":"Asia/Brunei","KH":"Asia/Phnom_Penh","CA":"America/St_Johns,America/Halifax,America/Glace_Bay,America/Moncton,America/Goose_Bay,America/Blanc-Sablon,America/Toronto,America/Iqaluit,America/Atikokan,America/Winnipeg,America/Resolute,America/Rankin_Inlet,America/Regina,America/Swift_Current,America/Edmonton,America/Cambridge_Bay,America/Inuvik,America/Creston,America/Dawson_Creek,America/Fort_Nelson,America/Whitehorse,America/Dawson,America/Vancouver,America/Montreal,America/Coral_Harbour","CL":"America/Santiago,America/Coyhaique,America/Punta_Arenas,Pacific/Easter","CN":"Asia/Shanghai,Asia/Urumqi","CO":"America/Bogota","CZ":"Europe/Prague","DK":"Europe/Copenhagen","EG":"Africa/Cairo","FI":"Europe/Helsinki","FR":"Europe/Paris","DE":"Europe/Berlin,Europe/Busingen","GR":"Europe/Athens","HK":"Asia/Hong_Kong","HU":"Europe/Budapest","IN":"Asia/Kolkata,Asia/Calcutta","ID":"Asia/Jakarta,Asia/Pontianak,Asia/Makassar,Asia/Jayapura","IE":"Europe/Dublin","IL":"Asia/Jerusalem","IT":"Europe/Rome","JP":"Asia/Tokyo","KZ":"Asia/Almaty,Asia/Qyzylorda,Asia/Qostanay,Asia/Aqtobe,Asia/Aqtau,Asia/Atyrau,Asia/Oral","KW":"Asia/Kuwait","LA":"Asia/Vientiane","MO":"Asia/Macau","MY":"Asia/Kuala_Lumpur,Asia/Kuching","MX":"America/Mexico_City,America/Cancun,America/Merida,America/Monterrey,America/Matamoros,America/Chihuahua,America/Ciudad_Juarez,America/Ojinaga,America/Mazatlan,America/Bahia_Banderas,America/Hermosillo,America/Tijuana","MN":"Asia/Ulaanbaatar,Asia/Hovd","MM":"Asia/Yangon,Asia/Rangoon","NP":"Asia/Kathmandu,Asia/Katmandu","NL":"Europe/Amsterdam","NZ":"Pacific/Auckland,Pacific/Chatham","NG":"Africa/Lagos","NO":"Europe/Oslo","OM":"Asia/Muscat","PK":"Asia/Karachi","PE":"America/Lima","PH":"Asia/Manila","PL":"Europe/Warsaw","PT":"Europe/Lisbon,Atlantic/Madeira,Atlantic/Azores","QA":"Asia/Qatar","RO":"Europe/Bucharest","RU":"Europe/Kaliningrad,Europe/Moscow,Europe/Kirov,Europe/Volgograd,Europe/Astrakhan,Europe/Saratov,Europe/Ulyanovsk,Europe/Samara,Asia/Yekaterinburg,Asia/Omsk,Asia/Novosibirsk,Asia/Barnaul,Asia/Tomsk,Asia/Novokuznetsk,Asia/Krasnoyarsk,Asia/Irkutsk,Asia/Chita,Asia/Yakutsk,Asia/Khandyga,Asia/Vladivostok,Asia/Ust-Nera,Asia/Magadan,Asia/Sakhalin,Asia/Srednekolymsk,Asia/Kamchatka,Asia/Anadyr","SA":"Asia/Riyadh","SG":"Asia/Singapore","ZA":"Africa/Johannesburg","KR":"Asia/Seoul","ES":"Europe/Madrid,Africa/Ceuta,Atlantic/Canary","LK":"Asia/Colombo","SE":"Europe/Stockholm","CH":"Europe/Zurich","TW":"Asia/Taipei","TH":"Asia/Bangkok","TR":"Europe/Istanbul","UA":"Europe/Simferopol,Europe/Kyiv,Europe/Kiev","AE":"Asia/Dubai","GB":"Europe/London","US":"America/New_York,America/Detroit,America/Kentucky/Louisville,America/Kentucky/Monticello,America/Indiana/Indianapolis,America/Indiana/Vincennes,America/Indiana/Winamac,America/Indiana/Marengo,America/Indiana/Petersburg,America/Indiana/Vevay,America/Chicago,America/Indiana/Tell_City,America/Indiana/Knox,America/Menominee,America/North_Dakota/Center,America/North_Dakota/New_Salem,America/North_Dakota/Beulah,America/Denver,America/Boise,America/Phoenix,America/Los_Angeles,America/Anchorage,America/Juneau,America/Sitka,America/Metlakatla,America/Yakutat,America/Nome,America/Adak,Pacific/Honolulu,America/Indianapolis,America/Louisville","UZ":"Asia/Samarkand,Asia/Tashkent","VN":"Asia/Ho_Chi_Minh,Asia/Saigon"}};                                  // { locales: { ko: { html, host, defaultIso, messenger, t } ... }, countries: [[iso, name, dial] ...], zones: { US: "America/New_York,..." } }
   var API = 'https://global.beautyblossom.kr/api/lead';
   var me = document.currentScript;
   var PATHS = ((me && me.getAttribute('data-paths')) || '/22').split(',').map(function (s) { return s.trim().replace(/\/+$/, ''); });
@@ -27,6 +27,13 @@
   var TAGS = false;                                             // Next.js sites: our elements are custom elements, see mountNext
   var mk = function (name) { var el = doc.createElement(TAGS ? name : 'div'); el.className = name; return el; };
   var PERIOD = /\((\d{1,2}\.\d{1,2})\s*[–—~-]\s*(\d{1,2}\.\d{1,2})\)/;
+  /* the live-chat widget (bb-home-chat) is loaded by the site itself and may arrive after this script: buttons that open it stay hidden until it is there */
+  var chatOn = false, chatWaiters = [];
+  var chatCheck = function () {
+    if (chatOn || !(window.__bbHome2026 || doc.querySelector('bb-home-chat'))) return;
+    chatOn = true; chatWaiters.splice(0).forEach(function (f) { try { f(); } catch (e) { /* a button that cannot be shown stays hidden */ } });
+  };
+  var whenChat = function (cb) { if (chatOn) cb(); else { chatWaiters.push(cb); chatCheck(); } };
   var titleOf = function (raw, per) { return raw.replace(per ? per[0] : '', '').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim(); };
 
   function langOf(explicit) {
@@ -38,7 +45,9 @@
     tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.7l1.4 3.9-1.9 1.5a12 12 0 0 0 6.3 6.3l1.5-1.9 3.9 1.4v2.7a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>',
     talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c4.7 0 8.5 3 8.5 6.8s-3.8 6.8-8.5 6.8c-.7 0-1.4-.1-2-.2L6 20.5l.8-3.6c-2-1.2-3.3-3.2-3.3-5.6 0-3.800 3.800-6.800 8.500-6.800z"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
-    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    whatsapp: '<svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>',
+    line: '<svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M311 196.8v81.3c0 2.1-1.6 3.7-3.7 3.7h-13c-1.3 0-2.4-.7-3-1.5l-37.3-50.3v48.2c0 2.1-1.6 3.7-3.7 3.7h-13c-2.1 0-3.7-1.6-3.7-3.7V196.9c0-2.1 1.6-3.7 3.7-3.7h12.9c1.1 0 2.4 .6 3 1.6l37.3 50.3V196.9c0-2.1 1.6-3.7 3.7-3.7h13c2.1-.1 3.8 1.6 3.8 3.5zm-93.7-3.7h-13c-2.1 0-3.7 1.6-3.7 3.7v81.3c0 2.1 1.6 3.7 3.7 3.7h13c2.1 0 3.7-1.6 3.7-3.7V196.8c0-1.9-1.6-3.7-3.7-3.7zm-31.4 68.1H150.3V196.8c0-2.1-1.6-3.7-3.7-3.7h-13c-2.1 0-3.7 1.6-3.7 3.7v81.3c0 1 .3 1.8 1 2.5c.7 .6 1.5 1 2.5 1h52.2c2.1 0 3.7-1.6 3.7-3.7v-13c0-1.9-1.6-3.7-3.5-3.7zm193.7-68.1H327.3c-1.9 0-3.7 1.6-3.7 3.7v81.3c0 1.9 1.6 3.7 3.7 3.7h52.2c2.1 0 3.7-1.6 3.7-3.7V265c0-2.1-1.6-3.7-3.7-3.7H344V247.7h35.5c2.1 0 3.7-1.6 3.7-3.7V230.9c0-2.1-1.6-3.7-3.7-3.7H344V213.5h35.5c2.1 0 3.7-1.6 3.7-3.7v-13c-.1-1.9-1.7-3.7-3.7-3.7zM512 93.4V419.4c-.1 51.2-42.1 92.7-93.4 92.6H92.6C41.4 511.9-.1 469.8 0 418.6V92.6C.1 41.4 42.2-.1 93.4 0H419.4c51.2 .1 92.7 42.1 92.6 93.4zM441.6 233.5c0-83.4-83.7-151.3-186.4-151.3s-186.4 67.9-186.4 151.3c0 74.7 66.3 137.4 155.9 149.3c21.8 4.7 19.3 12.7 14.4 42.1c-.8 4.7-3.8 18.4 16.1 10.1s107.3-63.2 146.5-108.2c27-29.7 39.9-59.8 39.9-93.1z"/></svg>'
   };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
@@ -63,6 +72,14 @@
   }
   var blank = function (k) { return k === 'tel' ? '' : ' target="_blank" rel="noopener"'; };
   var iconOf = function (k) { return k === 'tel' ? ICON.tel : ICON.talk; };
+  /* the bar's messenger button: the brand mark for WhatsApp and LINE, otherwise the icon the site's own menu shows for that channel */
+  var brandIcon = function (o) {
+    if (o.kind !== 'tel' && ICON[o.kind]) return ICON[o.kind];
+    var pic = o.el && o.el.querySelector('svg, img'), tag = pic ? pic.tagName.toLowerCase() : '';
+    if (tag === 'img' && pic.src) return '<img src="' + esc(pic.src) + '" alt="">';
+    if (tag === 'svg') { var c = pic.cloneNode(true); ['width', 'height', 'class', 'style'].forEach(function (a) { c.removeAttribute(a); }); c.setAttribute('aria-hidden', 'true'); return c.outerHTML; }
+    return ICON.talk;
+  };
   /* Next.js sites: a contact button presses the site's own button instead of following the link itself. The site
      opens its own WeChat / Zalo QR window there and counts the click; this keeps both. */
   var press = function (o) { if (o.el && o.el.isConnected) o.el.click(); else window.open(o.href, '_blank', 'noopener'); };
@@ -90,6 +107,11 @@
     '.err,.fail{margin:6px 0 0;font-size:13px;color:var(--danger)}.err:empty{display:none}.fail{margin:12px 0 0;text-align:center;font-size:14px}' +
     '.check{display:flex;align-items:flex-start;gap:10px;margin:18px 0;padding:14px;border-radius:12px;background:#fafafa;font-size:14.5px;cursor:pointer}.check input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink)}.check a{text-decoration:underline;text-underline-offset:3px}.check.bad{box-shadow:inset 0 0 0 1px var(--danger)}' +
     '.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
+    '.lbl{display:block;margin:0 0 6px;font-size:15px;font-weight:700;color:var(--ink)}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
+    '.opt{min-height:48px;margin:0;padding:6px 10px;border:1px solid var(--field);border-radius:12px;background:#fff;font:inherit;font-size:15px;line-height:1.25;color:var(--ink);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.opt[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff;font-weight:700}.opts[aria-invalid="true"] .opt{border-color:var(--danger)}' +
+    '.reply{margin:0 0 10px;font-size:14px;line-height:1.4;font-weight:600;color:var(--deep);text-align:center}' +
+    '.chatnow{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin:10px 0 0;padding:6px 12px;border:1px solid var(--ink);border-radius:999px;font-size:14.5px;line-height:1.25;font-weight:700;color:var(--ink);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}.chatnow svg{flex:none;width:20px;height:20px}' +
     '.submit{width:100%;height:56px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}.submit[disabled]{opacity:.6;cursor:default}' +
     '.done{text-align:center;padding:8px 0 2px}.badge{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--tint);color:var(--deep)}.badge svg{width:28px;height:28px}.done p{margin:0 0 18px;font-size:15px}' +
     '.ghost{height:46px;padding:0 24px;border:1px solid var(--field);border-radius:999px;background:#fff;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}' +
@@ -97,12 +119,13 @@
     '.qr{display:block;width:min(100%,260px);margin:0 auto;border-radius:14px;overflow:hidden;line-height:0;text-decoration:none;box-shadow:0 6px 18px rgba(33,33,33,.1)}.qr img{display:block;width:100%;height:auto;aspect-ratio:2/3;background:#f3f3f3}' +
     '.done .submit.link{margin:0 0 16px}.done .qr{margin:0 auto 18px}@media (hover:hover) and (pointer:fine){.alt-s .m{display:none}.alt-s .pc{display:inline}}' +
     '.dock{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(33,33,33,.06);transition:transform .25s ease}' +
-    '.dock.off{transform:translateY(110%)}.dico{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:54px;min-height:48px;padding:0 4px;font-size:11.5px;color:#363636;text-decoration:none;white-space:nowrap}.dico svg{width:22px;height:22px;color:var(--ink)}' +
-    '.cta{flex:1;display:grid;place-items:center;height:48px;border-radius:999px;background:var(--ink);color:#fff;font-size:16px;font-weight:700;text-decoration:none}' +
+    '.dock.off,.dock.typing{transform:translateY(110%)}.dico{flex:none;display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--field);border-radius:50%;color:var(--ink);text-decoration:none}.dico svg,.dico img{display:block;width:24px;height:24px}.dico[data-k="whatsapp"]{color:#1faa53}.dico[data-k="line"]{color:#06c755}' +
+    '.cta,.dchat{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 10px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;line-height:1.15;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.dchat{position:relative;background:#ad1e56}.dchat i{display:none;position:absolute;top:7px;right:12px;width:10px;height:10px;border-radius:50%;background:#ffd84d;box-shadow:0 0 0 2px #ad1e56}.dchat.unread i{display:block}' +
     '.submit.link{display:grid;place-items:center;text-decoration:none}.tel{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:10px 0 0;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}.tel svg{width:18px;height:18px}' +
     '@media (min-width:1024px){.top{height:68px;padding:0 max(40px,calc((100vw - 1060px)/2))}.logo img{height:18px}.icons{display:none}.links{display:flex;align-items:center;gap:22px;font-size:15px}.links a{text-decoration:none;color:#363636}.links .strong{font-weight:700;color:var(--ink)}.links .pill{display:inline-flex;align-items:center;height:40px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:600}.links .go{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700}' +
       '.side .apply{padding:0;background:none}.side .card{max-height:calc(100vh - 108px);overflow:auto;padding:20px 22px 18px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(33,33,33,.08)}.side h2{font-size:19px}.side .ev{margin-bottom:12px;padding:7px 12px;font-size:13.5px}' +
-      '.side .field{margin-bottom:10px}.side .field label{margin-bottom:4px;font-size:14px}.side .field input,.side .field select{height:46px;font-size:15px}.side .check{margin:12px 0;padding:10px 12px;font-size:13.5px}.side .submit{height:50px;font-size:16px}.side .alt{margin-top:16px;padding-top:16px}.side .alt-t{font-size:15px}.side .alt-s{margin-bottom:10px;font-size:13.5px}.dock{display:none}}' +
+      '.side .field{margin-bottom:10px}.side .field label{margin-bottom:4px;font-size:14px}.side .field input,.side .field select{height:46px;font-size:15px}.side .check{margin:12px 0;padding:10px 12px;font-size:13.5px}.side .submit{height:50px;font-size:16px}.side .alt{margin-top:16px;padding-top:16px}.side .alt-t{font-size:15px}.side .alt-s{margin-bottom:10px;font-size:13.5px}.side .lbl{margin-bottom:4px;font-size:14px}.side .opt{min-height:42px;font-size:14px}.side .reply{margin-bottom:8px;font-size:13.5px}.side .chatnow{min-height:46px;font-size:14px}.dock{display:none}}' +
     '@media (prefers-reduced-motion:reduce){.dock{transition:none}}';
   var KOREAN = (HOSTS[location.hostname] || HTML_LANG[(root.lang || '').toLowerCase()]) === 'ko';   // keep-all suits Korean only: it stops Japanese / Chinese sentences from wrapping
   var mountShadow = function (host, html) { var r = host.attachShadow({ mode: 'open' }); r.innerHTML = '<style>' + SHADOW_CSS + (KOREAN ? ':host{word-break:keep-all;overflow-wrap:break-word}' : '') + '</style>' + html; return r; };
@@ -183,15 +206,26 @@
         window.bbMetaLeadConsent() === true;
     } catch (ignore) { return false; }
   }
+  /* Default country code on a site without a fixed one (the English site). The device's time zone says where the visitor
+     is (a visitor in London or Singapore often has a US-English browser); the browser language's region is the fallback. */
+  function placeIso() {
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* no time zone: the language decides */ }
+    if (tz && DATA.zones) for (var k in DATA.zones) if ((',' + DATA.zones[k] + ',').indexOf(',' + tz + ',') >= 0) return k;
+    var m = /-([A-Za-z]{2})$/.exec(navigator.language || ''), g = m ? m[1].toUpperCase() : '';
+    return DATA.countries.some(function (c) { return c[0] === g; }) ? g : 'US';
+  }
   function buildForm(host, ctx, variant) {
     var L = DATA.locales[ctx.lang], t = L.t, openedAt = Date.now(), eventId = '';
-    var iso = L.defaultIso || (function () { var m = /-([A-Za-z]{2})$/.exec(navigator.language || ''); var g = m ? m[1].toUpperCase() : ''; return DATA.countries.some(function (c) { return c[0] === g; }) ? g : 'US'; })();
+    var iso = L.defaultIso || placeIso();
     var qr = QR[ctx.lang];
     var wechat = L.messenger === 'wechat';                        // LINE ID is not asked any more: the clinic's official LINE account cannot write to a customer first
     var domestic = ctx.lang === 'ko';                           // Korea: mobile number only, no country code, no visit timing
     var privacy = ctx.privacy || ('https://' + L.host + '/privacy');
     var rootEl = mountShadow(host, '<div class="' + variant + '"><section class="apply"><div class="card"><form novalidate>' +
       '<h2>' + esc(t.formTitle) + '</h2><p class="ev"></p>' +
+      (domestic ? '' : '<div class="field"><span class="lbl" id="vl">' + esc(t.visitLabel) + '</span><div class="opts" role="group" aria-labelledby="vl">' +
+        ['now', '1m', '1-3m', 'research'].map(function (k) { return '<button class="opt" type="button" aria-pressed="false" data-v="' + k + '">' + esc(t.visitOptions[k]) + '</button>'; }).join('') +
+        '</div><input id="v" name="visit" type="hidden" value=""></div>') +
       '<div class="field"><label for="n">' + esc(t.phName) + '</label><input id="n" name="name" type="text" autocomplete="name" maxlength="80"></div>' +
       (domestic
         ? '<div class="field"><label for="p">' + esc(t.phWhatsApp) + '</label><input id="p" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"><p class="err" id="ep" role="alert"></p></div>'
@@ -199,11 +233,10 @@
           DATA.countries.map(function (c) { return '<option value="' + c[2] + '" data-iso="' + c[0] + '"' + (c[0] === iso ? ' selected' : '') + '>+' + c[2] + ' ' + esc(c[1]) + '</option>'; }).join('') +
           '</select><input id="p" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20"></div><p class="err" id="ep" role="alert"></p></div>') +
       (wechat ? '<div class="field"><label for="m">WeChat ID</label><input id="m" name="messenger" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="' + esc(t.phMessenger || 'WeChat ID') + '"></div>' : '') +
-      (domestic ? '' : '<div class="field"><label for="v">' + esc(t.visitLabel) + '</label><select id="v" name="visit"><option value="">' + esc(t.visitPlaceholder) + '</option>' +
-        ['now', '1m', '1-3m', 'research'].map(function (k) { return '<option value="' + k + '">' + esc(t.visitOptions[k]) + '</option>'; }).join('') + '</select></div>') +
       '<label class="check"><input type="checkbox" name="consent" id="c"><span>' + esc(t.consentShort) + ' <a href="' + esc(privacy) + '" target="_blank" rel="noopener">' + esc(t.consentLink) + '</a></span></label>' +
       '<div class="hp" aria-hidden="true"><label>Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>' +
-      '<button class="submit" type="submit">' + esc(t.formSubmit) + '</button><p class="fail" role="alert" hidden></p>' +
+      '<p class="reply">' + esc(t.replyNote) + '</p><button class="submit" type="submit">' + esc(t.formSubmit) + '</button><p class="fail" role="alert" hidden></p>' +
+      '<bb-consultation class="chatnow" role="button" tabindex="0" hidden>' + ICON.talk + '<span>' + esc(t.chatNow) + '</span></bb-consultation>' +
       (qr ? '<div class="alt"><p class="alt-t">' + esc(qr.t) + '</p><p class="alt-s"><span class="m">' + esc(qr.m) + '</span><span class="pc">' + esc(qr.pc) + '</span></p>' + qrCard(qr, 'form-card') + '</div>' : '') +
       '</form><div class="done" hidden><div class="badge">' + ICON.check + '</div><h2 tabindex="-1">' + esc(t.doneTitle) + '</h2><p>' + esc(qr ? qr.done : t.doneBody) + '</p>' +
       (qr && qr.btn ? '<a class="submit link chat" data-c="done-button" href="' + esc(qr.href) + '" target="_blank" rel="noopener">' + esc(qr.btn) + '</a>' : '') + (qr ? qrCard(qr, 'done-card') : '') +
@@ -212,6 +245,7 @@
 
     var form = rootEl.querySelector('form'), done = rootEl.querySelector('.done'), fail = rootEl.querySelector('.fail'), btn = rootEl.querySelector('.submit');
     var nameEl = rootEl.getElementById('n'), phoneEl = rootEl.getElementById('p'), visitEl = rootEl.getElementById('v'), consentEl = rootEl.getElementById('c'), checkEl = rootEl.querySelector('.check');
+    var visitBox = rootEl.querySelector('.opts'), chatNow = rootEl.querySelector('.chatnow');
     var viewed = false, began = false, seenForm;
     function viewForm() {
       if (viewed) return;
@@ -230,7 +264,8 @@
       seenForm = new IntersectionObserver(function (entries) {
         if (entries.some(function (entry) { return entry.isIntersecting && entry.intersectionRatio >= 0.5; })) viewForm();
       }, { threshold: [0.5] });
-      seenForm.observe(nameEl);
+      // counted only once the picture above the form has arrived: a form still on its way down is not one the visitor saw
+      (ctx.steady || function (cb) { cb(); })(function () { if (!viewed) seenForm.observe(nameEl); });
     }
     var mark = function (el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); };
     // a tap on the card or on the thank-you button is counted, once per tap; no name or number goes with it
@@ -250,7 +285,14 @@
       if (domestic) { var d = phoneEl.value.replace(/\D/g, '').slice(0, 11); phoneEl.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7); }
       mark(phoneEl, false); rootEl.getElementById('ep').textContent = '';
     });
-    if (visitEl) visitEl.addEventListener('change', function () { if (visitEl.value) mark(visitEl, false); });
+    var pickVisit = function (v) { visitEl.value = v; Array.prototype.forEach.call(visitBox.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); }); };
+    if (visitBox) visitBox.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.opt') : null; if (!b) return;
+      pickVisit(b.getAttribute('data-v')); mark(visitBox, false); firstInput({ target: visitEl });
+    });
+    // "chat without leaving contact details": opens the site's live-chat window (the widget listens for clicks on this element)
+    chatNow.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chatNow.click(); } });
+    whenChat(function () { chatNow.hidden = false; });
     consentEl.addEventListener('change', function () { if (consentEl.checked) checkEl.classList.remove('bad'); });
 
     form.addEventListener('submit', function (e) {
@@ -258,11 +300,11 @@
       measure(ctx, 'bb_submit_click');
       var name = nameEl.value.trim(), phone = phoneOf();
       var okName = !!name, okPhone = domestic ? /^\+8210\d{7,8}$|^\+821[16789]\d{7,8}$/.test(phone) : /^\+?\d{8,15}$/.test(phone), okVisit = !visitEl || !!visitEl.value, okConsent = consentEl.checked;
-      mark(nameEl, !okName); mark(phoneEl, !okPhone); if (visitEl) mark(visitEl, !okVisit); checkEl.classList.toggle('bad', !okConsent);
+      mark(nameEl, !okName); mark(phoneEl, !okPhone); if (visitBox) mark(visitBox, !okVisit); checkEl.classList.toggle('bad', !okConsent);
       rootEl.getElementById('ep').textContent = okPhone ? '' : phoneMsg;
       fail.hidden = true;
       if (!okName || !okPhone || !okVisit || !okConsent) measure(ctx, 'bb_form_invalid');
-      if (!okName) return nameEl.focus(); if (!okPhone) return phoneEl.focus(); if (!okVisit) return visitEl.focus(); if (!okConsent) return consentEl.focus();
+      if (!okVisit) return visitBox.querySelector('.opt').focus(); if (!okName) return nameEl.focus(); if (!okPhone) return phoneEl.focus(); if (!okConsent) return consentEl.focus();
       var q = new URLSearchParams(location.search), g = function (k) { return (q.get(k) || '').slice(0, 150); };
       eventId = eventId || (window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'ev-' + Date.now() + '-' + Math.random().toString(16).slice(2, 10));
       var payload = {
@@ -297,7 +339,7 @@
         })
         .catch(function () { measure(ctx, 'bb_submit_error'); restore(t.formFail); });
     });
-    done.querySelector('.ghost').addEventListener('click', function () { form.reset(); eventId = ''; openedAt = Date.now(); done.hidden = true; form.hidden = false; });
+    done.querySelector('.ghost').addEventListener('click', function () { form.reset(); if (visitBox) pickVisit(''); eventId = ''; openedAt = Date.now(); done.hidden = true; form.hidden = false; });
     return rootEl;
   }
 
@@ -325,19 +367,59 @@
     wire(r, quick);
     return host;
   }
+  var BAR_CHANNEL = { ko: 'kakao', en: 'whatsapp', hk: 'whatsapp', jp: 'line', tw: 'line', th: 'line', cn: 'wechat', vn: 'zalo' };   // the messenger each country's bar shows when the site's menu has it
   function buildDock(ctx, quick, formHost, onCta) {
     var host = mk('bbl-dock'); doc.body.appendChild(host);
     var t = DATA.locales[ctx.lang].t;
-    var r = mountShadow(host, '<nav class="dock">' + quick.filter(function (o) { return o.kind !== ctx.ctaKind; }).map(function (o) { return '<a class="dico" data-k="' + o.kind + '" href="' + esc(o.href) + '"' + blank(o.kind) + '>' + iconOf(o.kind) + esc(o.label) + '</a>'; }).join('') + '<a class="cta" href="#">' + esc(ctx.ctaLabel || t.formSubmit) + '</a></nav>');
-    var dock = r.querySelector('.dock');
+    /* one messenger icon, then live chat and the request button at the same size. The live-chat widget's own floating
+       button is hidden on these pages at phone widths (BASE_CSS); the chat button here opens the same window. */
+    var chans = quick.filter(function (o) { return o.kind !== 'tel' && o.kind !== ctx.ctaKind; });
+    var first = chans.filter(function (o) { return o.kind === BAR_CHANNEL[ctx.lang]; })[0] || chans[0];
+    var r = mountShadow(host, '<nav class="dock">' +
+      (first ? '<a class="dico" data-k="' + first.kind + '" href="' + esc(first.href) + '"' + blank(first.kind) + ' aria-label="' + esc(first.label) + '">' + brandIcon(first) + '</a>' : '') +
+      '<bb-consultation class="dchat" role="button" tabindex="0" hidden><span>' + esc(t.dockChat) + '</span><i></i></bb-consultation>' +
+      '<a class="cta" href="#">' + esc(ctx.ctaLabel || t.formSubmit) + '</a></nav>');
+    var dock = r.querySelector('.dock'), chat = r.querySelector('.dchat');
     wire(r, quick);
     r.querySelector('.cta').addEventListener('click', function (e) { e.preventDefault(); if (!ctx.ctaKind) measure(ctx, 'bb_form_cta'); onCta(); });
-    var io = null;
-    // phone widths: while the form is on screen the live-chat widget's closed button steps aside (rule in BASE_CSS); its open window stays
-    var chatAside = function (on) { root.toggleAttribute('data-bbl-form-visible', !!on); };
-    if ('IntersectionObserver' in window) { io = new IntersectionObserver(function (en) { dock.classList.toggle('off', en[0].isIntersecting); chatAside(en[0].isIntersecting); }, { rootMargin: '-25% 0px -25% 0px' }); io.observe(formHost); }
-    host.__stop = function () { if (io) io.disconnect(); chatAside(false); };
+    chat.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chat.click(); } });
+    var io = null, seen = null, tries = 0;
+    // an unread reply is flagged on the widget's own button, which is hidden here: the same dot goes on this one
+    var follow = function () {
+      var w = doc.querySelector('bb-home-chat'), b = w && w.shadowRoot && w.shadowRoot.querySelector('.bbw-launcher');
+      if (!b) { if (tries++ < 30) setTimeout(follow, tries < 12 ? 250 : 1500); return; }
+      var sync = function () { chat.classList.toggle('unread', b.hasAttribute('data-unread')); };
+      sync(); if ('MutationObserver' in window) { seen = new MutationObserver(sync); seen.observe(b, { attributes: true, attributeFilter: ['data-unread'] }); }
+    };
+    whenChat(function () { chat.hidden = false; follow(); });
+    if ('IntersectionObserver' in window) { io = new IntersectionObserver(function (en) { dock.classList.toggle('off', en[0].isIntersecting); }, { rootMargin: '-25% 0px -25% 0px' }); io.observe(formHost); }
+    // typing: the bar leaves, so the field being filled in is not covered when the keyboard pushes the bar up
+    var typing = function () {
+      var a = formHost.shadowRoot && formHost.shadowRoot.activeElement, vv = window.visualViewport;
+      dock.classList.toggle('typing', !!(a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && a.type !== 'checkbox') || !!(vv && vv.height < window.innerHeight - 160));
+    };
+    var leave = function () { setTimeout(typing, 60); };
+    formHost.addEventListener('focusin', typing); formHost.addEventListener('focusout', leave);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', typing);
+    host.__stop = function () {
+      if (io) io.disconnect(); if (seen) seen.disconnect(); tries = 99;
+      formHost.removeEventListener('focusin', typing); formHost.removeEventListener('focusout', leave);
+      if (window.visualViewport) window.visualViewport.removeEventListener('resize', typing);
+    };
     return host;
+  }
+  /* The form sits under the first picture. Where that picture carries no size of its own (Imweb posts) room for it is kept from
+     the start: the posters are 1080 × 1350, and the real proportion replaces that as soon as the file's header has arrived. */
+  function reserve(img) {
+    if (!img || (img.complete && img.naturalWidth) || (img.getAttribute('width') && img.getAttribute('height'))) return;
+    img.style.aspectRatio = '4 / 5';
+    var n = 0, fix = function () { if (!img.naturalWidth || !img.naturalHeight) return false; img.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight; return true; };
+    (function poll() { if (!fix() && !img.complete && n++ < 150) setTimeout(poll, 100); })();
+    img.addEventListener('load', fix); img.addEventListener('error', function () { img.style.aspectRatio = ''; });
+  }
+  function steady(img, cb) {
+    var done = false, go = function () { if (done) return; done = true; setTimeout(cb, 50); };
+    if (!img || img.complete) go(); else { img.addEventListener('load', go); img.addEventListener('error', go); }
   }
   var scrollToForm = function (formHost) { var y = formHost.getBoundingClientRect().top + window.scrollY - (window.innerWidth >= 1024 ? 84 : 60); window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); };
 
@@ -362,7 +444,8 @@
     if (!TAGS) { doc.head.appendChild(s); return s; }
     var holder = mk('bbl-css'); holder.hidden = true; holder.appendChild(s); doc.body.appendChild(holder); return holder;
   }
-  var BASE_CSS = '@media (max-width:1023.98px){html[data-bbl-on][data-bbl-form-visible] bb-home-chat:not([data-open]){visibility:hidden!important}}' +
+  /* phone widths: the live-chat widget's floating button would sit on the pictures, so it is hidden and the bottom bar carries the chat button; its open window stays */
+  var BASE_CSS = '@media (max-width:1023.98px){html[data-bbl-on] bb-home-chat:not([data-open]){visibility:hidden!important}}' +
     'html[data-bbl-on] .bbl-hide{display:none!important}@media (max-width:1023px){html[data-bbl-on] body{padding-bottom:64px}}';
 
   /* ───────── Imweb: read the post view of the event board ───────── */
@@ -413,7 +496,7 @@
     if (ctx.listLabel === '←') back.setAttribute('aria-label', 'Back');
     h1.parentNode.insertBefore(back, h1);
     if (ctx.period) { var chip = doc.createElement('p'); chip.className = 'bbl-period'; chip.textContent = ctx.period; h1.parentNode.insertBefore(chip, h1.nextSibling); }
-    root.setAttribute('data-bbl-on', '1');
+    root.setAttribute('data-bbl-on', '1'); root.setAttribute('data-bbl-event', ctx.title);   // the live-chat widget offers this event as the visitor's first choice
     sweep(hidden);
     // Where <html> and <body> both set overflow, <body> becomes a scroll box that never scrolls and position:sticky stops working
     // (Japanese site). Keep the horizontal clipping but let the page itself be the scroller.
@@ -422,8 +505,9 @@
     }
 
     var formHost = doc.createElement('div'); formHost.className = 'bbl-form';
-    var last = shots[shots.length - 1];
-    body.insertBefore(formHost, shots.length > 1 ? last : last.nextSibling);   // just before the last image
+    var firstImg = shots[0].querySelector('img');
+    reserve(firstImg); ctx.steady = function (cb) { steady(firstImg, cb); };
+    body.insertBefore(formHost, shots[0].nextSibling);          // phone widths: right under the first picture (wide screens place it beside the post: the grid above)
     body.style.setProperty('--bbl-rows', body.children.length + 1);
     buildForm(formHost, ctx, 'side');
     var go = function () { scrollToForm(formHost); };
@@ -464,6 +548,7 @@
     'html[data-bbl-on] main.bb-event-post>figure.bb-t-imagefull img{display:block!important;width:100%!important;height:auto!important;border-radius:0!important}' +
     'html[data-bbl-on] main.bb-event-post>section:not(.bb-t-hero){margin-top:0!important;margin-bottom:0!important}' +
     '@media (min-width:640px) and (max-width:1023px){html[data-bbl-on] .bbl-form{max-width:620px;margin:0 auto}}' +
+    '@media (max-width:1023.98px){html[data-bbl-on] .bbl-form[data-inline]{position:absolute;top:var(--bbl-form-y,0px);left:0;right:0;z-index:5}}' +
     '@media (min-width:1024px){html[data-bbl-on]{--bbl-w:min(1060px,calc(100vw - 96px));--bbl-x:calc((100vw - var(--bbl-w))/2)}' +
       'html[data-bbl-on] main.bb-event-post{max-width:none!important;width:calc(var(--bbl-w) - 440px)!important;margin:0 0 48px var(--bbl-x)!important;padding:92px 0 0!important}' +
       'html[data-bbl-on] main.bb-event-post>.bb-t-hero{padding:2px 0 16px!important}html[data-bbl-on] main.bb-event-post h1{font-size:28px!important}' +
@@ -490,10 +575,16 @@
       ctx.ctaKind = mode; ctx.ctaLabel = (same && same.textContent.replace(/\s+/g, ' ').trim().slice(0, 40)) || ctaLink.label;
     }
 
-    var style = null, hosts = [], formHost = null, keep = null;
+    var style = null, hosts = [], formHost = null, keep = null, ro = null;
+    // phone widths: the form is shown right under the first picture. It stays outside the part of the page React owns: the
+    // picture's block gets a bottom margin as tall as the form (a style rule of ours, nothing is written into that markup)
+    // and the form is laid over that room.
+    var firstImg = main.querySelector('figure.bb-t-imagefull img, .bb-t-code img'), anchor = firstImg && (firstImg.closest('figure') || firstImg.parentElement);
+    if (ctaLink || (anchor && (anchor === main || !main.contains(anchor)))) anchor = null;
+    ctx.steady = function (cb) { steady(firstImg, cb); };
     try {
       style = addStyle(BASE_CSS + NEXT_CSS);
-      root.setAttribute('data-bbl-on', '1');
+      root.setAttribute('data-bbl-on', '1'); root.setAttribute('data-bbl-event', ctx.title);
       // the site keeps room above the page for its fixed header: close whatever is left of it
       var snap = function () { root.style.setProperty('--bbl-snap', '0px'); var off = Math.round(page.getBoundingClientRect().top + window.scrollY); root.style.setProperty('--bbl-snap', (off ? -off : 0) + 'px'); };
       snap();
@@ -502,6 +593,21 @@
       if (ctaLink) { go = function () { press(ctaLink); }; buildContact(formHost, ctx, quick, go); }
       else { go = function () { scrollToForm(formHost); }; buildForm(formHost, ctx, 'side'); }
       hosts = [formHost, buildTop(ctx, quick, !!ctaLink, go), buildDock(ctx, quick, formHost, go)];
+      var rule = doc.createElement('style'), lastPath = ''; style.appendChild(rule);
+      var place = function () {
+        if (!anchor) return;
+        var parts = []; for (var n = anchor; n && n !== main; n = n.parentElement) parts.unshift(':nth-child(' + (Array.prototype.indexOf.call(n.parentElement.children, n) + 1) + ')');
+        var path = parts.join('>');
+        if (path !== lastPath) { lastPath = path; rule.textContent = '@media (max-width:1023.98px){html[data-bbl-on][data-bbl-on] main.bb-event-post>' + path + '{margin-bottom:var(--bbl-form-h,0px)!important}}'; }
+        // the form starts at the picture's own lower edge; a block that is a little taller than its picture (a paragraph's line gap) gives that much less margin
+        var edge = firstImg.getBoundingClientRect().bottom, gap = Math.max(0, Math.round(anchor.getBoundingClientRect().bottom - edge));
+        root.style.setProperty('--bbl-form-h', Math.max(0, formHost.offsetHeight - gap) + 'px');
+        root.style.setProperty('--bbl-form-y', Math.round(edge + window.scrollY) + 'px');
+      };
+      if (anchor) {
+        formHost.setAttribute('data-inline', ''); place();
+        if ('ResizeObserver' in window) { ro = new ResizeObserver(place); ro.observe(main); ro.observe(formHost); }
+      }
       // wide screens: the form is fixed beside the post; lift it when the site footer comes up so the two never overlap
       var footer = doc.querySelector('footer.bb-site-footer'), tick = 0;
       var clamp = function () {
@@ -511,23 +617,24 @@
         formHost.style.transform = over > 0 ? 'translateY(' + -Math.round(over) + 'px)' : '';
       };
       window.addEventListener('scroll', function () { if (!tick) tick = window.requestAnimationFrame(clamp); }, { passive: true });
-      var settle = function () { snap(); clamp(); };
+      var settle = function () { snap(); place(); clamp(); };
       window.addEventListener('resize', settle); window.addEventListener('load', settle);
       if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', settle);
       // if the site rebuilds <html> (it drops attributes it does not know), put the marker back
       if ('MutationObserver' in window) {
         keep = new MutationObserver(function () {
           if (!root.hasAttribute('data-bbl-on')) root.setAttribute('data-bbl-on', '1');
-          if (!root.style.getPropertyValue('--bbl-snap')) snap();
+          if (!root.hasAttribute('data-bbl-event')) root.setAttribute('data-bbl-event', ctx.title);
+          if (!root.style.getPropertyValue('--bbl-snap')) { snap(); place(); }
         });
-        keep.observe(root, { attributes: true, attributeFilter: ['data-bbl-on', 'style'] });
+        keep.observe(root, { attributes: true, attributeFilter: ['data-bbl-on', 'data-bbl-event', 'style'] });
       }
       return true;
     } catch (e) {                                               // anything unexpected: give the page back untouched
-      if (keep) keep.disconnect();
+      if (keep) keep.disconnect(); if (ro) ro.disconnect();
       hosts.concat(formHost ? [formHost] : []).forEach(function (h) { if (h && h.__stop) h.__stop(); if (h && h.parentNode) h.parentNode.removeChild(h); });
       if (style && style.parentNode) style.parentNode.removeChild(style);
-      root.removeAttribute('data-bbl-on'); root.style.removeProperty('--bbl-snap');
+      root.removeAttribute('data-bbl-on'); root.removeAttribute('data-bbl-event'); root.style.removeProperty('--bbl-snap'); root.style.removeProperty('--bbl-form-h'); root.style.removeProperty('--bbl-form-y');
       return false;
     }
   }
@@ -535,7 +642,10 @@
   function start() {
     var done = false;
     try { done = mountImweb() || mountNext(); } catch (e) { done = false; }
-    if (done) window.__bbEventLanding.on = true;
+    if (done) {
+      window.__bbEventLanding.on = true;
+      [0, 500, 1500, 4000, 9000].forEach(function (ms) { setTimeout(chatCheck, ms); }); window.addEventListener('load', chatCheck);
+    }
     reveal();
   }
   /* Run as soon as the post has been parsed, not at the end of the page: the visitor should not see the old header
