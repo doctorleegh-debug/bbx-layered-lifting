@@ -206,6 +206,15 @@
         window.bbMetaLeadConsent() === true;
     } catch (ignore) { return false; }
   }
+  /* Meta "Lead": one for each new request the intake has confirmed, on the five advertised countries' own sites.
+     Not tied to campaignPage(), which is the GA4 funnel's list and has no Vietnam. A duplicate is answered with dup and a
+     request stopped as spam without an id, so neither gets here. The request id is all that goes along. */
+  function sendLead(ctx, res, eventId) {
+    if (HOSTS[location.hostname] !== ctx.lang || !/^(en|tw|hk|vn|th)$/.test(ctx.lang)) return;
+    if (res.status < 200 || res.status > 299 || res.j.dup || res.j.event_id !== eventId) return;
+    try { if (typeof window.fbq === 'function') window.fbq('track', 'Lead', {}, { eventID: eventId }); }
+    catch (ignore) { /* an ad signal must not get in the way of the thank-you screen */ }
+  }
   /* Default country code on a site without a fixed one (the English site). The device's time zone says where the visitor
      is (a visitor in London or Singapore often has a US-English browser); the browser language's region is the fallback. */
   function placeIso() {
@@ -333,6 +342,7 @@
             form.hidden = true; done.hidden = false; done.querySelector('h2').focus({ preventScroll: true }); restore('');
             // D1 replies to duplicates with the original request ID. A honeypot has no receipt.
             measure(ctx, campaignPage(ctx) && res.j.dup ? 'bb_duplicate' : 'lead_submit');
+            sendLead(ctx, res, eventId);
           } else if (res.status === 429) restore(t.formFailRate);
           else if (res.j && res.j.error === 'bad_phone') { restore(''); mark(phoneEl, true); rootEl.getElementById('ep').textContent = phoneMsg; phoneEl.focus(); }
           else restore(t.formFail);
