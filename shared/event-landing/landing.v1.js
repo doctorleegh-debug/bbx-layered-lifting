@@ -135,32 +135,32 @@
      its own and uses the English WhatsApp card (same number); Vietnam has none and keeps the plain form.
      t = heading · m = line on touch screens · pc = line on mouse screens · done = text of the thank-you panel ·
      btn = button on the thank-you panel · msg = message already typed in when that button opens the chat. */
-  var QR_BASE = 'https://cdn.beautyblossomth.kr/contact-qr/2026-12-07/';
+  var QR_BASE = 'https://cdn.beautyblossomth.kr/contact-qr/';   // tw · th · jp cards replaced 2026-12-31 (new LINE accounts)
   var QR = {
-    th: { img: 'th-b95f9e319915.jpg', kind: 'line', href: 'https://lin.ee/qLmh2V4', id: '@070vhzud',
+    th: { img: '2026-12-31/th-96603480157a.jpg', kind: 'line', href: 'https://line.me/R/ti/p/@beautyblossom.th', id: '@261pvjug',
       t: 'ปรึกษาผ่าน LINE ได้เช่นกัน', m: 'แตะที่ภาพเพื่อเพิ่มเพื่อนและส่งข้อความหาเรา', pc: 'สแกน QR Code เพื่อเพิ่มเพื่อน',
       done: 'ส่งคำขอเรียบร้อยแล้ว กรุณากดปุ่มด้านล่างเพื่อส่งข้อความหาเราทาง LINE เพื่อให้เจ้าหน้าที่ตอบกลับคุณได้',
       btn: 'ปรึกษาผ่าน LINE ทันที', msg: 'ส่งแบบฟอร์มขอปรึกษาแล้ว ชื่อ: {name} / กิจกรรม: {event}' },
-    tw: { img: 'tw-14081ed33270.jpg', kind: 'line', href: 'https://lin.ee/Sbkq5Apj', id: '@579biqwf',
+    tw: { img: '2026-12-31/tw-ee68d1b33954.jpg', kind: 'line', href: 'https://line.me/R/ti/p/@beautyblossom.tw', id: '@581zrfjm',
       t: '也可以直接用LINE諮詢', m: '點擊圖片加入好友，並傳送訊息給我們', pc: '掃描QR Code加入好友',
       done: '已收到您的諮詢。請點選下方按鈕，透過LINE傳送訊息給我們，客服人員才能在LINE上回覆您。',
       btn: '用LINE立即諮詢', msg: '您好，我已送出諮詢表單。姓名：{name}／活動：{event}' },
-    jp: { img: 'jp-69c543de19ba.jpg', kind: 'line', href: 'https://lin.ee/4auy7Cq', id: '@beautyblossom_jp',
+    jp: { img: '2026-12-31/jp-7dc510c1f9e1.jpg', kind: 'line', href: 'https://line.me/R/ti/p/@beautyblossom.jp', id: '@091oetun',
       t: 'LINEでもご相談いただけます', m: '画像をタップして友だち追加後、メッセージをお送りください', pc: 'QRコードを読み取って友だち追加してください',
       done: '送信が完了しました。下のボタンからLINEでメッセージをお送りください。LINEでご返信できるようになります。',
       btn: 'LINEで相談を続ける', msg: '相談フォームを送信しました。お名前：{name}／イベント：{event}' },
-    en: { img: 'en-8be4553008e2.jpg', kind: 'whatsapp', href: 'https://wa.me/821072157511',
+    en: { img: '2026-12-07/en-8be4553008e2.jpg', kind: 'whatsapp', href: 'https://wa.me/821072157511',
       t: 'You can also reach us on WhatsApp', m: 'Tap the image to message us', pc: 'Scan the QR code to message us',
       done: "We've received your request. You can also message us on WhatsApp now.",
       btn: 'Message us on WhatsApp', msg: "Hi, I've sent a consultation request. Name: {name} / Event: {event}" },
-    hk: { img: 'en-8be4553008e2.jpg', kind: 'whatsapp', href: 'https://wa.me/821072157511',
+    hk: { img: '2026-12-07/en-8be4553008e2.jpg', kind: 'whatsapp', href: 'https://wa.me/821072157511',
       t: '亦可透過WhatsApp查詢', m: '點按圖片傳送訊息給我們', pc: '掃描QR Code傳送訊息給我們',
       done: '已收到你的查詢。你亦可按下方按鈕，透過WhatsApp傳送訊息給我們。',
       btn: '以WhatsApp聯絡', msg: '你好，我已提交查詢表格。姓名：{name}／活動：{event}' },
-    ko: { img: 'ko-5d8a887451cb.jpg', kind: 'kakao', href: 'https://pf.kakao.com/_yrHCn',
+    ko: { img: '2026-12-07/ko-5d8a887451cb.jpg', kind: 'kakao', href: 'https://pf.kakao.com/_yrHCn',
       t: '카카오톡으로도 상담하실 수 있습니다', m: '이미지를 누르면 카카오톡 상담으로 연결됩니다', pc: 'QR코드를 스캔해 주세요',
       done: '신청이 접수되었습니다. 카카오톡으로도 상담하실 수 있습니다.', btn: '카카오톡 상담하기' },
-    cn: { img: 'cn-024324887d03.jpg', kind: 'wechat',                 // WeChat: the picture only, read by a long press or a scan
+    cn: { img: '2026-12-07/cn-024324887d03.jpg', kind: 'wechat',                 // WeChat: the picture only, read by a long press or a scan
       t: '也可以通过微信咨询', m: '长按图片识别二维码，添加微信', pc: '请用微信扫描二维码',
       done: '已收到您的咨询。请扫描或长按二维码添加微信，方便我们回复您。' }
   };
